@@ -142,7 +142,7 @@ Cualquier componente interactivo **debe** contemplar los siguientes estados visu
 ### 3.7. "Pregúntale" (opcional)
 * Botón flotante abajo a la derecha: pill `--primary` / `--on-primary`, alto 48px, borde de 1px `--border-subtle` en lugar de sombra.
 * Panel: `--bg-surface`, borde `--border-subtle`, `radius-lg`, ancho 330px (máx. `100vw - 48px`). Título, una frase, preguntas sugeridas que enlazan a secciones y un enlace `mailto` de respaldo.
-* Abre y cierra con el botón o `Escape`; el foco vuelve al botón. Nunca tapa el contenido de forma permanente. Sin JavaScript el botón no se muestra.
+* Usa el atributo HTML `popover`: abre y cierra con el botón, `Escape` o un clic fuera, y el foco vuelve al botón, también sin JavaScript. Seguir una pregunta sugerida cierra el panel. Nunca tapa el contenido de forma permanente.
 
 ---
 

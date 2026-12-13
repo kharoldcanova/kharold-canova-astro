@@ -1,0 +1,45 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+import '../styles/tokens.css';
+import '../styles/global.css';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import Seo from '../components/Seo.astro';
+import { getUi, type Locale } from '../lib/content';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ui = getUi(locale);
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Before first paint: mark JS as available and apply a stored dark choice (light by default). -->
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        root.classList.add('js');
+        try {
+          if (localStorage.getItem('theme') === 'dark') root.setAttribute('data-theme', 'dark');
+        } catch {
+          // Storage unavailable: stay light.
+        }
+      })();
+    </script>
+    <Seo locale={locale} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{ui.skipLink}</a>
+    <Header locale={locale} />
+    <slot />
+    <Footer locale={locale} />
+  </body>
+</html>

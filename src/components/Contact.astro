@@ -1,0 +1,111 @@
+---
+// Contact block (DESIGN.md 3.6): accent fill in light, elevated surface in dark.
+import { getProfile, getUi, type Locale } from '../lib/content';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const profile = getProfile(locale);
+const ui = getUi(locale);
+const { contact } = profile;
+const channels = [
+  { label: 'LinkedIn', href: contact.linkedin },
+  { label: 'GitHub', href: contact.github },
+  ...(contact.medium ? [{ label: 'Medium', href: contact.medium }] : []),
+];
+---
+
+<section id="contact" class="container contact-wrap" aria-labelledby="contact-title">
+  <div class="contact">
+    <div class="intro">
+      <h2 id="contact-title" class="section-title">{ui.sections.contact}</h2>
+      <p class="lead">{ui.contactLead}</p>
+    </div>
+    <div class="channels">
+      <a class="email" href={`mailto:${contact.email}`}>{contact.email}</a>
+      <ul class="links">
+        {
+          channels.map((channel) => (
+            <li>
+              <a href={channel.href}>{channel.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="line">{contact.line}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact-wrap {
+    padding-block: var(--space-2xl);
+  }
+
+  .contact {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-xl);
+    padding: var(--space-xl);
+    border-radius: var(--radius-lg);
+    background: var(--primary);
+    color: var(--on-primary);
+  }
+
+  :global([data-theme='dark']) .contact {
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+  }
+
+  .intro {
+    flex: 1 1 320px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .intro .section-title {
+    margin-bottom: 0;
+  }
+
+  .lead {
+    max-width: 480px;
+  }
+
+  .channels {
+    flex: 1 1 280px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .contact a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-min);
+    color: inherit;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  .email {
+    font-size: var(--text-h3);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-lg);
+  }
+
+  .line {
+    font-size: var(--text-caption);
+  }
+
+  .contact :focus-visible {
+    outline-color: currentColor;
+  }
+</style>

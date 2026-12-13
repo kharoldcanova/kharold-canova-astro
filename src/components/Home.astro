@@ -1,0 +1,30 @@
+---
+// The home page for one language. Section order: DESIGN.md 3.3.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import type { Locale } from '../lib/content';
+import AskPanel from './AskPanel.astro';
+import Contact from './Contact.astro';
+import Experience from './Experience.astro';
+import Hero from './Hero.astro';
+import NowLearning from './NowLearning.astro';
+import ProjectTiles from './ProjectTiles.astro';
+import StackRow from './StackRow.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<BaseLayout locale={locale}>
+  <main id="main" data-lens="all" tabindex="-1">
+    <Hero locale={locale} />
+    <ProjectTiles locale={locale} />
+    <NowLearning locale={locale} />
+    <Experience locale={locale} />
+    <StackRow locale={locale} />
+    <Contact locale={locale} />
+  </main>
+  <AskPanel locale={locale} />
+</BaseLayout>

@@ -1,0 +1,117 @@
+---
+import { getProfile, getUi, localePath, type Locale } from '../lib/content';
+import ThemeToggle from './ThemeToggle.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const other: Locale = locale === 'es' ? 'en' : 'es';
+const profile = getProfile(locale);
+const ui = getUi(locale);
+---
+
+<header class="site-header">
+  <div class="container bar">
+    <a class="brand" href={localePath(locale)}>
+      <span class="monogram" aria-hidden="true">{profile.monogram}</span>
+      <strong class="name">{profile.name}</strong>
+    </a>
+    <nav class="nav">
+      <a class="nav-link" href="#work">{ui.nav.work}</a>
+      <a class="nav-link" href="#stack">{ui.nav.stack}</a>
+      <a class="nav-link" href={profile.cv}>{ui.nav.cv}</a>
+      <a class="nav-link lang" href={localePath(other)} hreflang={other} data-lang-switch>
+        {ui.language.label}<span class="visually-hidden" lang={other}> · {ui.language.name}</span>
+      </a>
+      <ThemeToggle label={ui.theme} />
+      <a class="btn-primary" href={`mailto:${profile.contact.email}`}>{ui.nav.write}</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  // The language switch keeps the section the reader is on.
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-lang-switch]')) {
+    link.addEventListener('click', () => {
+      if (location.hash) link.hash = location.hash;
+    });
+  }
+</script>
+
+<style>
+  .site-header {
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm) var(--space-md);
+    padding-block: var(--space-md);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: var(--touch-min);
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+
+  .monogram {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-sm);
+    background: var(--primary);
+    color: var(--on-primary);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .name {
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  @media (max-width: 479px) {
+    .name {
+      display: none;
+    }
+  }
+
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs) var(--space-md);
+    font-size: var(--text-body);
+  }
+
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-min);
+    color: var(--text-secondary);
+    text-decoration: none;
+  }
+
+  .nav-link:hover {
+    color: var(--text-primary);
+    text-decoration: underline;
+  }
+
+  .lang {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    font-weight: 500;
+  }
+</style>

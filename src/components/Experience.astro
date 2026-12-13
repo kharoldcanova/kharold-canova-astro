@@ -1,0 +1,129 @@
+---
+// Experience timeline, then education and certifications (DESIGN.md 3.6).
+import { getProfile, getUi, type Locale } from '../lib/content';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const profile = getProfile(locale);
+const ui = getUi(locale);
+---
+
+<section id="experience" class="section container" aria-labelledby="experience-title">
+  <h2 id="experience-title" class="section-title">{ui.sections.experience}</h2>
+  <ol class="timeline">
+    {
+      profile.experience.map((job) => (
+        <li class="job">
+          <p class="label-mono">{job.period}</p>
+          <h3 class="role">{job.role}</h3>
+          <p class="company">
+            {job.company} <span class="where">· {job.location}</span>
+          </p>
+          <ul class="highlights">
+            {job.highlights.map((line) => (
+              <li>{line}</li>
+            ))}
+          </ul>
+        </li>
+      ))
+    }
+  </ol>
+
+  <h2 class="section-title education-title">{ui.sections.education}</h2>
+  <ul class="education">
+    {
+      profile.education.map((item) => (
+        <li>
+          <span class="label-mono">{item.period}</span>
+          <span>
+            {item.degree} · {item.school}
+          </span>
+        </li>
+      ))
+    }
+    {
+      profile.certifications.map((item) => (
+        <li>
+          <span class="label-mono">{item.year}</span>
+          <span>
+            {item.issuer} · {item.title}
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+  }
+
+  .job {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    max-width: 760px;
+  }
+
+  .role {
+    font-size: var(--text-h3);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .company {
+    color: var(--primary);
+    font-weight: 500;
+  }
+
+  .where {
+    color: var(--text-secondary);
+    font-weight: 400;
+  }
+
+  .highlights {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    margin-top: var(--space-sm);
+    padding-left: 1.1em;
+    list-style: disc;
+    color: var(--text-primary);
+    font-size: var(--text-body-lg);
+  }
+
+  .highlights li::marker {
+    color: var(--text-secondary);
+  }
+
+  .education-title {
+    margin-top: var(--space-2xl);
+  }
+
+  .education {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    max-width: 760px;
+  }
+
+  .education li {
+    display: grid;
+    grid-template-columns: 88px 1fr;
+    gap: var(--space-md);
+    align-items: baseline;
+  }
+
+  @media (max-width: 479px) {
+    .education li {
+      grid-template-columns: 1fr;
+      gap: var(--space-xs);
+    }
+  }
+</style>

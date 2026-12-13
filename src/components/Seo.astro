@@ -1,0 +1,16 @@
+---
+// Per-language title and description. Task 5.1 extends this with canonical, Open Graph and hreflang.
+import { getProfile, type Locale } from '../lib/content';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const profile = getProfile(locale);
+---
+
+<title>{profile.seo.title}</title>
+<meta name="description" content={profile.seo.description} />
+<link rel="icon" type="image/png" href="/favicon.png" />
+<link rel="apple-touch-icon" href="/icon-192.png" />
