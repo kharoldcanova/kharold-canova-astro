@@ -7,8 +7,8 @@
   summary:
     es: "La app con la que los clientes de un estudio legal de EE.UU. siguen su caso; la rehice con Clean Architecture y BLoC y automaticé sus releases."
     en: "The app a US law firm's clients use to follow their case; I rebuilt it with Clean Architecture and BLoC and automated its releases."
-  big: "1 día → auto"
-  bigLabel: { es: "publicación en App Store y Google Play, sin Mac", en: "release to App Store and Google Play, no Mac" }
+  big: "1 d → 0"
+  bigLabel: { es: "de trabajo manual por publicación en App Store y Google Play, sin Mac", en: "of manual work per App Store and Google Play release, no Mac" }
   lenses: [mobile, devops]
   stack: [Flutter, BLoC, Firebase, GitHub Actions]
   featured: true
@@ -21,8 +21,8 @@
   summary:
     es: "Inventario en GLPI, alta de usuarios de Google Workspace y reportes automáticos al chat de finanzas por webhooks."
     en: "GLPI inventory, Google Workspace user setup and automated reports to the finance chat through webhooks."
-  big: "3 flujos"
-  bigLabel: { es: "automatizados con Apps Script", en: "automated with Apps Script" }
+  big: "3"
+  bigLabel: { es: "flujos de TI automatizados con Apps Script", en: "IT workflows automated with Apps Script" }
   lenses: [devops, ai]
   stack: [Google Apps Script, GLPI, Google Chat webhooks]
   order: 40
@@ -45,8 +45,8 @@
   summary:
     es: "Un catálogo compartido por dos apps Flutter de TECLEAR, con Firebase para login y datos en tiempo real."
     en: "A catalog shared by two TECLEAR Flutter apps, with Firebase for sign-in and real-time data."
-  big: "1 sem → 2–3 d"
-  bigLabel: { es: "por pantalla nueva", en: "per new screen" }
+  big: "2–3 d"
+  bigLabel: { es: "por pantalla nueva, antes una semana", en: "per new screen, down from a week" }
   lenses: [mobile]
   stack: [Flutter, Firebase, Firestore]
   order: 50

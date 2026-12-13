@@ -1,0 +1,718 @@
+[
+  {
+    "name": "ai-job-search",
+    "description": "AI-powered job application framework built on Claude Code. Fork it, fill in your profile, and let Claude evaluate jobs, tailor CVs, write cover letters, and prepare you for interviews.",
+    "url": "https://github.com/kharoldcanova/ai-job-search",
+    "homepage": "",
+    "isFork": true,
+    "isArchived": false,
+    "pushedAt": "2026-07-07T04:28:59Z",
+    "stars": 0,
+    "languages": [
+      "TypeScript",
+      "Python",
+      "TeX"
+    ],
+    "topics": []
+  },
+  {
+    "name": "alma",
+    "description": "",
+    "url": "https://github.com/kharoldcanova/alma",
+    "homepage": "",
+    "isFork": false,
+    "isArchived": false,
+    "pushedAt": "2026-08-06T03:51:18Z",
+    "stars": 0,
+    "languages": [
+      "Python"
+    ],
+    "topics": []
+  },
+  {
+    "name": "analizarWeb",
+    "description": "Aplicacion basica para analizar las tecnologias usadas en una pagina web.",
+    "url": "https://github.com/kharoldcanova/analizarWeb",
+    "homepage": "",
+    "isFork": false,
+    "isArchived": false,
+    "pushedAt": "2022-03-21T04:09:42Z",
+    "stars": 0,
+    "languages": [
+      "Python"
+    ],
+    "topics": []
+  },
+  {
+    "name": "asistente",
+    "description": "Un asistente de voz en progreso pendiente de agregar muchas funcionalidades,",
+    "url": "https://github.com/kharoldcanova/asistente",
+    "homepage": "",
+    "isFork": false,
+    "isArchived": false,
+    "pushedAt": "2026-07-08T03:21:54Z",
+    "stars": 0,
+    "languages": [
+      "Python"
+    ],
+    "topics": []
+  },
+  {
+    "name": "asistenteVoz",
+    "description": "Un asistente de voz basico con reonocimiento de voz que realiza tareas sencillas",
+    "url": "https://github.com/kharoldcanova/asistenteVoz",
+    "homepage": "",
+    "isFork": false,
+    "isArchived": false,
+    "pushedAt": "2022-03-22T01:33:31Z",
+    "stars": 0,
+    "languages": [
+      "Python"
+    ],
+    "topics": []
+  },
+  {
+    "name": "automation",
+    "description": "",
+    "url": "https://github.com/kharoldcanova/automation",
+    "homepage": "",
+    "isFork": false,
+    "isArchived": false,
+    "pushedAt": "2023-08-31T21:10:51Z",
+    "stars": 0,
+    "languages": [
+      "Python"
+    ],
+    "topics": []
+  },
+  {
+    "name": "backup-glpi-drive",
+    "description": "Respaldo automatizado de bases de datos MySQL/MariaDB con subida a Google Drive via rclone",
+    "url": "https://github.com/kharoldcanova/backup-glpi-drive",
+    "homepage": "",
+    "isFork": false,
+    "isArchived": false,
+    "pushedAt": "2026-10-22T15:38:47Z",
+    "stars": 0,
+    "languages": [
+      "Shell"
+    ],
+    "topics": []
+  },
+  {
+    "name": "busquedaWikipedia",
+    "description": "En este pequeño codigo trato de usar las librerias de Wikipedia como gTTS para realizar una busqueda de teto a voz.",
+    "url": "https://github.com/kharoldcanova/busquedaWikipedia",
+    "homepage": "",
+    "isFork": false,
+    "isArchived": false,
+    "pushedAt": "2022-03-21T03:45:20Z",
+    "stars": 0,
+    "languages": [
+      "Python"
+    ],
+    "topics": []
+  },
+  {
+    "name": "chatbot_flutter",
+    "description": "",
+    "url": "https://github.com/kharoldcanova/chatbot_flutter",
+    "homepage": "",
+    "isFork": false,
+    "isArchived": false,
+    "pushedAt": "2023-03-25T15:18:33Z",
+    "stars": 0,
+    "languages": [
+      "C++",
+      "CMake",
+      "Dart",
+      "HTML",
+      "C"
+    ],
+    "topics": []
+  },
+  {
+    "name": "conexionJSAPI",
+    "description": "Proyecto de finalizacion de fundamentos de Javascript de Escalab Academy que integra validacion y API",
+    "url": "https://github.com/kharoldcanova/conexionJSAPI",
+    "homepage": "",
+    "isFork": false,
+    "isArchived": false,
+    "pushedAt": "2022-04-15T05:16:50Z",
+    "stars": 0,
+    "languages": [
+      "CSS",
+      "HTML",
+      "JavaScript"
+    ],
+    "topics": []
+  },
+  {
+    "name": "design-md",
+    "description": "Skill para agentes de IA que define el sistema visual de un proyecto (paleta, tipografía, tokens) y genera un DESIGN.md verificado.",
+    "url": "https://github.com/kharoldcanova/design-md",
+    "homepage": "",
+    "isFork": false,
+    "isArchived": false,
+    "pushedAt": "2026-10-21T21:41:55Z",
+    "stars": 0,
+    "languages": [
+      "HTML",
+      "JavaScript"
+    ],
+    "topics": [
+      "agent-skills",
+      "ai",
+      "claude-skills",
+      "design-system",
+      "design-tokens",
+      "opencode",
+      "skills"
+    ]
+  },
+  {
+    "name": "devtalls_mobile",
+    "description": "",
+    "url": "https://github.com/kharoldcanova/devtalls_mobile",
+    "homepage": "",
+    "isFork": false,
+    "isArchived": false,
+    "pushedAt": "2023-06-02T21:06:41Z",
+    "stars": 0,
+    "languages": [
+      "C++",
+      "CMake",
+      "Dart",
+      "HTML",
+      "Swift"
+    ],
+    "topics": []
+  },
+  {
+    "name": "docmind",
+    "description": "",
+    "url": "https://github.com/kharoldcanova/docmind",
+    "homepage": "",
+    "isFork": false,
+    "isArchived": false,
+    "pushedAt": "2026-07-19T04:01:58Z",
+    "stars": 0,
+    "languages": [],
+    "topics": []
+  },
+  {
+    "name": "editImage",
+    "description": "Probando filtros para imágenes con la librería Pillow",
+    "url": "https://github.com/kharoldcanova/editImage",
+    "homepage": "",
+    "isFork": false,
+    "isArchived": false,
+    "pushedAt": "2023-02-02T07:03:16Z",
+    "stars": 0,
+    "languages": [
+      "Python"
+    ],
+    "topics": []
+  },
+  {
+    "name": "extension",
+    "description": "",
+    "url": "https://github.com/kharoldcanova/extension",
+    "homepage": "",
+    "isFork": false,
+    "isArchived": false,
+    "pushedAt": "2023-03-25T15:14:58Z",
+    "stars": 0,
+    "languages": [
+      "JavaScript",
+      "HTML",
+      "CSS"
+    ],
+    "topics": []
+  },
+  {
+    "name": "flutter_platzi",
+    "description": "Mi primer proyecto en Flutter siguiendo el curso básico de Flutter.",
+    "url": "https://github.com/kharoldcanova/flutter_platzi",
+    "homepage": "",
+    "isFork": false,
+    "isArchived": false,
+    "pushedAt": "2022-08-22T20:13:23Z",
+    "stars": 0,
+    "languages": [
+      "C++",
+      "Dart",
+      "CMake",
+      "HTML",
+      "C"
+    ],
+    "topics": [
+      "flutter"
+    ]
+  },
+  {
+    "name": "hermes-agent",
+    "description": "The agent that grows with you",
+    "url": "https://github.com/kharoldcanova/hermes-agent",
+    "homepage": "https://hermes-agent.nousresearch.com",
+    "isFork": true,
+    "isArchived": false,
+    "pushedAt": "2026-07-09T00:09:11Z",
+    "stars": 0,
+    "languages": [
+      "Python",
+      "TypeScript",
+      "TeX",
+      "JavaScript",
+      "Shell"
+    ],
+    "topics": []
+  },
+  {
+    "name": "horus",
+    "description": "Horus — heartbeat detection through rubble using smartphone sensors for urban search and rescue",
+    "url": "https://github.com/kharoldcanova/horus",
+    "homepage": "",
+    "isFork": false,
+    "isArchived": false,
+    "pushedAt": "2026-06-28T17:01:32Z",
+    "stars": 0,
+    "languages": [
+      "Dart",
+      "Python",
+      "Kotlin",
+      "Swift",
+      "Objective-C"
+    ],
+    "topics": []
+  },
+  {
+    "name": "ia-sql",
+    "description": "",
+    "url": "https://github.com/kharoldcanova/ia-sql",
+    "homepage": "",
+    "isFork": false,
+    "isArchived": false,
+    "pushedAt": "2026-08-13T18:41:17Z",
+    "stars": 0,
+    "languages": [
+      "Python"
+    ],
+    "topics": []
+  },
+  {
+    "name": "kharold_canova",
+    "description": "Portafolio profesional hecho con el framework de React con estilos de bootstrap.",
+    "url": "https://github.com/kharoldcanova/kharold_canova",
+    "homepage": "",
+    "isFork": false,
+    "isArchived": false,
+    "pushedAt": "2023-01-12T05:08:01Z",
+    "stars": 0,
+    "languages": [
+      "JavaScript",
+      "CSS",
+      "TypeScript",
+      "Shell",
+      "HTML"
+    ],
+    "topics": [
+      "bootstrap",
+      "javascript",
+      "react"
+    ]
+  },
+  {
+    "name": "kharold-canova",
+    "description": "",
+    "url": "https://github.com/kharoldcanova/kharold-canova",
+    "homepage": "",
+    "isFork": false,
+    "isArchived": false,
+    "pushedAt": "2026-11-25T19:06:01Z",
+    "stars": 0,
+    "languages": [
+      "HTML",
+      "Dart",
+      "JavaScript"
+    ],
+    "topics": []
+  },
+  {
+    "name": "kharoldcanova",
+    "description": "",
+    "url": "https://github.com/kharoldcanova/kharoldcanova",
+    "homepage": "",
+    "isFork": false,
+    "isArchived": false,
+    "pushedAt": "2026-10-26T15:28:17Z",
+    "stars": 0,
+    "languages": [],
+    "topics": []
+  },
+  {
+    "name": "kharoldcanova.github.io",
+    "description": "",
+    "url": "https://github.com/kharoldcanova/kharoldcanova.github.io",
+    "homepage": "",
+    "isFork": false,
+    "isArchived": false,
+    "pushedAt": "2026-11-25T19:07:11Z",
+    "stars": 0,
+    "languages": [
+      "JavaScript",
+      "HTML"
+    ],
+    "topics": []
+  },
+  {
+    "name": "kipu-privacy",
+    "description": "Official privacy policy and legal information for Kipu",
+    "url": "https://github.com/kharoldcanova/kipu-privacy",
+    "homepage": "",
+    "isFork": false,
+    "isArchived": false,
+    "pushedAt": "2026-11-25T21:10:03Z",
+    "stars": 0,
+    "languages": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "topics": []
+  },
+  {
+    "name": "lain",
+    "description": "Asistente de IA local multimodal 100% offline (Whisper STT → MiniCPM LLM → Kokoro TTS) con consciencia funcional y fine-tuning QLoRA/Unsloth en español.",
+    "url": "https://github.com/kharoldcanova/lain",
+    "homepage": "",
+    "isFork": false,
+    "isArchived": false,
+    "pushedAt": "2026-11-05T17:24:13Z",
+    "stars": 0,
+    "languages": [
+      "Dart",
+      "Python",
+      "C",
+      "Kotlin",
+      "Shell"
+    ],
+    "topics": [
+      "applied-ai",
+      "edge-ai",
+      "flutter",
+      "local-llm",
+      "offline-first",
+      "python",
+      "tts",
+      "whisper"
+    ]
+  },
+  {
+    "name": "llama2-test",
+    "description": "Probando el modelo de Llama 2 para computadoras comunes.",
+    "url": "https://github.com/kharoldcanova/llama2-test",
+    "homepage": "",
+    "isFork": false,
+    "isArchived": false,
+    "pushedAt": "2023-08-22T21:12:54Z",
+    "stars": 0,
+    "languages": [
+      "Jupyter Notebook"
+    ],
+    "topics": []
+  },
+  {
+    "name": "llms-webbrowser",
+    "description": "Laboratorio para probar runonweb: ML on-device en el navegador (WebGPU/WASM) con HTML, CSS y un único app.js",
+    "url": "https://github.com/kharoldcanova/llms-webbrowser",
+    "homepage": "",
+    "isFork": false,
+    "isArchived": false,
+    "pushedAt": "2026-10-27T18:30:56Z",
+    "stars": 0,
+    "languages": [
+      "CSS",
+      "JavaScript",
+      "HTML"
+    ],
+    "topics": []
+  },
+  {
+    "name": "login_flutter",
+    "description": "Un login realizado en Flutter con Firebase",
+    "url": "https://github.com/kharoldcanova/login_flutter",
+    "homepage": "",
+    "isFork": false,
+    "isArchived": false,
+    "pushedAt": "2023-03-11T14:58:21Z",
+    "stars": 2,
+    "languages": [
+      "Dart",
+      "C++",
+      "CMake",
+      "HTML",
+      "C"
+    ],
+    "topics": []
+  },
+  {
+    "name": "modeloEntrenamiento-1",
+    "description": "Este modelo de entrenamiento con una neurona es capaz de predecir con un pequeño margen de error el resultado de convertir grados centígrados a Fahrenheit.",
+    "url": "https://github.com/kharoldcanova/modeloEntrenamiento-1",
+    "homepage": "",
+    "isFork": false,
+    "isArchived": false,
+    "pushedAt": "2022-03-23T19:04:29Z",
+    "stars": 0,
+    "languages": [
+      "Jupyter Notebook"
+    ],
+    "topics": []
+  },
+  {
+    "name": "myagent",
+    "description": "",
+    "url": "https://github.com/kharoldcanova/myagent",
+    "homepage": "",
+    "isFork": false,
+    "isArchived": false,
+    "pushedAt": "2026-10-24T02:57:09Z",
+    "stars": 0,
+    "languages": [
+      "Python"
+    ],
+    "topics": []
+  },
+  {
+    "name": "pandora",
+    "description": "Construye tu propia IA desde cero, en español y sin saber nada del tema. Basado en MiniMind.",
+    "url": "https://github.com/kharoldcanova/pandora",
+    "homepage": "",
+    "isFork": false,
+    "isArchived": false,
+    "pushedAt": "2026-12-06T18:37:03Z",
+    "stars": 0,
+    "languages": [
+      "Python"
+    ],
+    "topics": [
+      "espanol",
+      "inteligencia-artificial",
+      "llm",
+      "minimind",
+      "pytorch",
+      "transformer",
+      "tutorial"
+    ]
+  },
+  {
+    "name": "portafolio_flutter",
+    "description": "",
+    "url": "https://github.com/kharoldcanova/portafolio_flutter",
+    "homepage": "",
+    "isFork": false,
+    "isArchived": false,
+    "pushedAt": "2023-06-17T00:04:18Z",
+    "stars": 0,
+    "languages": [
+      "JavaScript",
+      "Dart",
+      "C++",
+      "CMake",
+      "HTML"
+    ],
+    "topics": []
+  },
+  {
+    "name": "pqc-flutter-demo",
+    "description": "Demo en Flutter de criptografía poscuántica (ML-KEM-768 + ML-DSA-65, NIST FIPS 203/204) frente a los avances de la IA en criptoanálisis",
+    "url": "https://github.com/kharoldcanova/pqc-flutter-demo",
+    "homepage": "",
+    "isFork": false,
+    "isArchived": false,
+    "pushedAt": "2026-12-08T17:50:15Z",
+    "stars": 0,
+    "languages": [
+      "Dart"
+    ],
+    "topics": [
+      "cryptography",
+      "dart",
+      "flutter",
+      "ml-dsa",
+      "ml-kem",
+      "nist",
+      "post-quantum-cryptography",
+      "security"
+    ]
+  },
+  {
+    "name": "PruebaFullStackDeveloper",
+    "description": "",
+    "url": "https://github.com/kharoldcanova/PruebaFullStackDeveloper",
+    "homepage": "",
+    "isFork": false,
+    "isArchived": false,
+    "pushedAt": "2023-01-12T16:55:41Z",
+    "stars": 0,
+    "languages": [],
+    "topics": []
+  },
+  {
+    "name": "rag-chatbot",
+    "description": "Chatbot RAG para consultar documentos, hojas de cálculo y bases SQL con Claude, OpenAI u Ollama",
+    "url": "https://github.com/kharoldcanova/rag-chatbot",
+    "homepage": "",
+    "isFork": false,
+    "isArchived": false,
+    "pushedAt": "2026-12-05T18:40:19Z",
+    "stars": 0,
+    "languages": [
+      "Python",
+      "JavaScript",
+      "CSS",
+      "HTML",
+      "Dockerfile"
+    ],
+    "topics": []
+  },
+  {
+    "name": "react-todo",
+    "description": "Primera aplicación en React que lista una serie de tareas.",
+    "url": "https://github.com/kharoldcanova/react-todo",
+    "homepage": "",
+    "isFork": false,
+    "isArchived": false,
+    "pushedAt": "2022-12-25T01:39:52Z",
+    "stars": 0,
+    "languages": [
+      "JavaScript",
+      "HTML"
+    ],
+    "topics": [
+      "react"
+    ]
+  },
+  {
+    "name": "resume_flutter",
+    "description": "Probando diseño responsivo para pagina web creada en flutter con la libreria velocity x.",
+    "url": "https://github.com/kharoldcanova/resume_flutter",
+    "homepage": "",
+    "isFork": false,
+    "isArchived": false,
+    "pushedAt": "2022-12-22T19:35:25Z",
+    "stars": 0,
+    "languages": [
+      "C++",
+      "CMake",
+      "Dart",
+      "HTML",
+      "C"
+    ],
+    "topics": [
+      "flutter"
+    ]
+  },
+  {
+    "name": "simba",
+    "description": "SIMBA: asistente de IA modular con memoria asociativa y cerebro de especialistas enrutados (Mixture of Experts a nivel sistema).",
+    "url": "https://github.com/kharoldcanova/simba",
+    "homepage": "",
+    "isFork": false,
+    "isArchived": false,
+    "pushedAt": "2026-07-13T04:49:56Z",
+    "stars": 0,
+    "languages": [
+      "Python"
+    ],
+    "topics": [
+      "ai",
+      "llm",
+      "local-ai",
+      "mixture-of-experts",
+      "ollama",
+      "rag"
+    ]
+  },
+  {
+    "name": "telegram-ollama-bot",
+    "description": "",
+    "url": "https://github.com/kharoldcanova/telegram-ollama-bot",
+    "homepage": "",
+    "isFork": false,
+    "isArchived": false,
+    "pushedAt": "2025-12-28T20:50:52Z",
+    "stars": 0,
+    "languages": [],
+    "topics": []
+  },
+  {
+    "name": "toktik_app_flutter",
+    "description": "",
+    "url": "https://github.com/kharoldcanova/toktik_app_flutter",
+    "homepage": "",
+    "isFork": false,
+    "isArchived": false,
+    "pushedAt": "2023-06-20T02:47:35Z",
+    "stars": 0,
+    "languages": [
+      "C++",
+      "CMake",
+      "Dart",
+      "HTML",
+      "Swift"
+    ],
+    "topics": []
+  },
+  {
+    "name": "traductorBasico",
+    "description": "Un traductor de españo, a ingles con deep translate",
+    "url": "https://github.com/kharoldcanova/traductorBasico",
+    "homepage": "",
+    "isFork": false,
+    "isArchived": false,
+    "pushedAt": "2023-01-29T05:18:35Z",
+    "stars": 0,
+    "languages": [
+      "Python"
+    ],
+    "topics": []
+  },
+  {
+    "name": "widgets_app",
+    "description": "",
+    "url": "https://github.com/kharoldcanova/widgets_app",
+    "homepage": "",
+    "isFork": false,
+    "isArchived": false,
+    "pushedAt": "2023-06-24T19:54:02Z",
+    "stars": 0,
+    "languages": [
+      "C++",
+      "CMake",
+      "Dart",
+      "HTML",
+      "Swift"
+    ],
+    "topics": []
+  },
+  {
+    "name": "yes_no_app",
+    "description": "Una chatbot basico que consume una API para responder con imagenes.",
+    "url": "https://github.com/kharoldcanova/yes_no_app",
+    "homepage": "",
+    "isFork": false,
+    "isArchived": false,
+    "pushedAt": "2023-06-09T18:51:48Z",
+    "stars": 0,
+    "languages": [
+      "C++",
+      "CMake",
+      "Dart",
+      "HTML",
+      "Swift"
+    ],
+    "topics": []
+  }
+]

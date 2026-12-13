@@ -17,6 +17,54 @@ contact:
     es: "Piura, Perú (UTC−5) · remoto o híbrido en Lima · español e inglés (B1)"
     en: "Piura, Peru (UTC−5) · remote or hybrid in Lima · Spanish and English (B1)"
 
+# Page title and description for search engines and link previews.
+seo:
+  title: { es: "Kharold Canova · Full stack, IA, DevOps y mobile", en: "Kharold Canova · Full stack, AI, DevOps and mobile" }
+  description:
+    es: "Ingeniero de Sistemas en Piura, Perú. Hago apps Flutter, APIs con Laravel y FastAPI, IA aplicada que corre en local y pipelines de CI/CD."
+    en: "Systems engineer in Piura, Peru. I build Flutter apps, Laravel and FastAPI APIs, applied AI that runs locally, and CI/CD pipelines."
+
+# Interface text: navigation, buttons, section titles and labels. Every visible word comes from content/.
+ui:
+  skipLink: { es: "Saltar al contenido", en: "Skip to content" }
+  nav:
+    work: { es: "Trabajo", en: "Work" }
+    stack: { es: "Stack", en: "Stack" }
+    cv: { es: "CV.pdf", en: "CV.pdf" }
+    write: { es: "Escribirme", en: "Email me" }
+  language:
+    label: { es: "EN", en: "ES" }
+    name: { es: "Read this page in English", en: "Leer esta página en español" }
+  theme: { es: "Modo oscuro", en: "Dark mode" }
+  lensPanel: { es: "Estoy contratando para…", en: "I'm hiring for…" }
+  cases:
+    one: { es: "caso", en: "case" }
+    other: { es: "casos", en: "cases" }
+  sections:
+    work: { es: "Trabajo", en: "Work" }
+    learning: { es: "Ahora estoy aprendiendo", en: "What I'm learning now" }
+    experience: { es: "Experiencia", en: "Experience" }
+    education: { es: "Formación y certificaciones", en: "Education and certifications" }
+    stack: { es: "Stack", en: "Stack" }
+    contact: { es: "Hablemos", en: "Let's talk" }
+  contactLead:
+    es: "Si buscas a alguien para tu equipo, escríbeme y lo conversamos."
+    en: "If you're looking for someone for your team, write to me and let's talk."
+  present: { es: "hoy", en: "present" }
+  ask:
+    button: { es: "Pregúntale", en: "Ask me" }
+    close: { es: "Cerrar", en: "Close" }
+    title: { es: "Pregúntale a mi portafolio", en: "Ask my portfolio" }
+    lead:
+      es: "Todavía no responde solo. Estas preguntas te llevan a la respuesta:"
+      en: "It doesn't answer on its own yet. These questions take you to the answer:"
+    questions:
+      - { text: { es: "¿En qué proyectos usaste IA?", en: "Which projects use AI?" }, target: work }
+      - { text: { es: "¿Dónde has trabajado?", en: "Where have you worked?" }, target: experience }
+      - { text: { es: "¿Con qué tecnologías trabajas?", en: "What do you work with?" }, target: stack }
+      - { text: { es: "¿Cómo te contacto?", en: "How do I reach you?" }, target: contact }
+    fallback: { es: "¿Otra pregunta? Escríbeme", en: "Another question? Email me" }
+
 # Order here is the order of the buttons. `all` must stay first.
 lenses:
   - id: all

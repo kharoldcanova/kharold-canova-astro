@@ -1,0 +1,1149 @@
+{
+  "profile": {
+    "name": "Kharold Canova",
+    "monogram": "kc",
+    "location": {
+      "es": "Piura, Perú",
+      "en": "Piura, Peru"
+    },
+    "availability": {
+      "es": "Disponible · Piura, Perú · remoto",
+      "en": "Available · Piura, Peru · remote"
+    },
+    "cv": {
+      "es": "/cv-kharold-canova.pdf",
+      "en": "/cv-kharold-canova-en.pdf"
+    },
+    "jobTitles": [
+      "Full Stack Developer",
+      "AI Engineer",
+      "DevOps Engineer",
+      "Mobile Developer"
+    ],
+    "contact": {
+      "email": "kharoldcanova@gmail.com",
+      "github": "https://github.com/kharoldcanova",
+      "linkedin": "https://linkedin.com/in/kharoldcanova",
+      "medium": "https://medium.com/@kharoldcanova",
+      "line": {
+        "es": "Piura, Perú (UTC−5) · remoto o híbrido en Lima · español e inglés (B1)",
+        "en": "Piura, Peru (UTC−5) · remote or hybrid in Lima · Spanish and English (B1)"
+      }
+    },
+    "seo": {
+      "title": {
+        "es": "Kharold Canova · Full stack, IA, DevOps y mobile",
+        "en": "Kharold Canova · Full stack, AI, DevOps and mobile"
+      },
+      "description": {
+        "es": "Ingeniero de Sistemas en Piura, Perú. Hago apps Flutter, APIs con Laravel y FastAPI, IA aplicada que corre en local y pipelines de CI/CD.",
+        "en": "Systems engineer in Piura, Peru. I build Flutter apps, Laravel and FastAPI APIs, applied AI that runs locally, and CI/CD pipelines."
+      }
+    },
+    "ui": {
+      "skipLink": {
+        "es": "Saltar al contenido",
+        "en": "Skip to content"
+      },
+      "nav": {
+        "work": {
+          "es": "Trabajo",
+          "en": "Work"
+        },
+        "stack": {
+          "es": "Stack",
+          "en": "Stack"
+        },
+        "cv": {
+          "es": "CV.pdf",
+          "en": "CV.pdf"
+        },
+        "write": {
+          "es": "Escribirme",
+          "en": "Email me"
+        }
+      },
+      "language": {
+        "label": {
+          "es": "EN",
+          "en": "ES"
+        },
+        "name": {
+          "es": "Read this page in English",
+          "en": "Leer esta página en español"
+        }
+      },
+      "theme": {
+        "es": "Modo oscuro",
+        "en": "Dark mode"
+      },
+      "lensPanel": {
+        "es": "Estoy contratando para…",
+        "en": "I'm hiring for…"
+      },
+      "cases": {
+        "one": {
+          "es": "caso",
+          "en": "case"
+        },
+        "other": {
+          "es": "casos",
+          "en": "cases"
+        }
+      },
+      "sections": {
+        "work": {
+          "es": "Trabajo",
+          "en": "Work"
+        },
+        "learning": {
+          "es": "Ahora estoy aprendiendo",
+          "en": "What I'm learning now"
+        },
+        "experience": {
+          "es": "Experiencia",
+          "en": "Experience"
+        },
+        "education": {
+          "es": "Formación y certificaciones",
+          "en": "Education and certifications"
+        },
+        "stack": {
+          "es": "Stack",
+          "en": "Stack"
+        },
+        "contact": {
+          "es": "Hablemos",
+          "en": "Let's talk"
+        }
+      },
+      "contactLead": {
+        "es": "Si buscas a alguien para tu equipo, escríbeme y lo conversamos.",
+        "en": "If you're looking for someone for your team, write to me and let's talk."
+      },
+      "present": {
+        "es": "hoy",
+        "en": "present"
+      },
+      "ask": {
+        "button": {
+          "es": "Pregúntale",
+          "en": "Ask me"
+        },
+        "close": {
+          "es": "Cerrar",
+          "en": "Close"
+        },
+        "title": {
+          "es": "Pregúntale a mi portafolio",
+          "en": "Ask my portfolio"
+        },
+        "lead": {
+          "es": "Todavía no responde solo. Estas preguntas te llevan a la respuesta:",
+          "en": "It doesn't answer on its own yet. These questions take you to the answer:"
+        },
+        "questions": [
+          {
+            "text": {
+              "es": "¿En qué proyectos usaste IA?",
+              "en": "Which projects use AI?"
+            },
+            "target": "work"
+          },
+          {
+            "text": {
+              "es": "¿Dónde has trabajado?",
+              "en": "Where have you worked?"
+            },
+            "target": "experience"
+          },
+          {
+            "text": {
+              "es": "¿Con qué tecnologías trabajas?",
+              "en": "What do you work with?"
+            },
+            "target": "stack"
+          },
+          {
+            "text": {
+              "es": "¿Cómo te contacto?",
+              "en": "How do I reach you?"
+            },
+            "target": "contact"
+          }
+        ],
+        "fallback": {
+          "es": "¿Otra pregunta? Escríbeme",
+          "en": "Another question? Email me"
+        }
+      }
+    },
+    "lenses": [
+      {
+        "id": "all",
+        "label": {
+          "es": "Todo el perfil",
+          "en": "Full profile"
+        },
+        "short": {
+          "es": "completo",
+          "en": "full profile"
+        },
+        "hint": {
+          "es": "Full stack, IA, DevOps y mobile en una persona.",
+          "en": "Full stack, AI, DevOps and mobile in one person."
+        },
+        "headline": {
+          "es": "Construyo el producto completo: la app, la API, el modelo y el pipeline.",
+          "en": "I build the whole product: the app, the API, the model and the pipeline."
+        },
+        "sub": {
+          "es": "Ingeniero de Sistemas con 4 años en producción. Tres en remoto para un equipo de EE.UU., a cargo de una app Flutter de punta a punta.",
+          "en": "Systems engineer with 4 years shipping to production. Three of them remote for a US team, owning a Flutter app end to end."
+        },
+        "stats": [
+          {
+            "value": {
+              "es": "4 años",
+              "en": "4 years"
+            },
+            "label": {
+              "es": "apps y APIs en producción",
+              "en": "apps and APIs in production"
+            }
+          },
+          {
+            "value": {
+              "es": "3 años",
+              "en": "3 years"
+            },
+            "label": {
+              "es": "remoto con EE.UU.",
+              "en": "remote with a US team"
+            }
+          },
+          {
+            "value": {
+              "es": "2 tiendas",
+              "en": "2 stores"
+            },
+            "label": {
+              "es": "App Store y Google Play",
+              "en": "App Store and Google Play"
+            }
+          }
+        ],
+        "stack": [
+          "Flutter",
+          "Laravel",
+          "FastAPI",
+          "Python",
+          "Ollama",
+          "LlamaIndex",
+          "GitHub Actions",
+          "Docker",
+          "MySQL",
+          "Vue.js",
+          "React",
+          "Linux"
+        ]
+      },
+      {
+        "id": "ai",
+        "label": {
+          "es": "AI Engineer",
+          "en": "AI Engineer"
+        },
+        "short": {
+          "es": "IA",
+          "en": "AI"
+        },
+        "hint": {
+          "es": "RAG, LLMs locales, agentes, MCP y n8n.",
+          "en": "RAG, local LLMs, agents, MCP and n8n."
+        },
+        "headline": {
+          "es": "IA aplicada que corre donde tiene que correr: en tu servidor o en el teléfono.",
+          "en": "Applied AI that runs where it should: on your server or on the phone."
+        },
+        "sub": {
+          "es": "RAG sobre datos propios, NL→SQL con guardas, modelos multimodales offline y agentes que automatizan trabajo real.",
+          "en": "RAG over your own data, guarded NL→SQL, offline multimodal models and agents that automate real work."
+        },
+        "stats": [
+          {
+            "value": {
+              "es": "~3 GB",
+              "en": "~3 GB"
+            },
+            "label": {
+              "es": "RAM para visión + voz offline",
+              "en": "RAM for offline vision + voice"
+            }
+          },
+          {
+            "value": {
+              "es": "0 nube",
+              "en": "0 cloud"
+            },
+            "label": {
+              "es": "en LAIN",
+              "en": "in LAIN"
+            }
+          },
+          {
+            "value": {
+              "es": "OpenAI → Ollama",
+              "en": "OpenAI → Ollama"
+            },
+            "label": {
+              "es": "ia-sql pasó a modelos locales",
+              "en": "ia-sql moved to local models"
+            }
+          }
+        ],
+        "stack": [
+          "Python",
+          "RAG · LlamaIndex",
+          "Ollama",
+          "llama.cpp",
+          "MiniCPM-V",
+          "AI agents",
+          "MCP",
+          "n8n",
+          "Claude Code · Codex · OpenCode"
+        ]
+      },
+      {
+        "id": "fullstack",
+        "label": {
+          "es": "Full stack",
+          "en": "Full stack"
+        },
+        "short": {
+          "es": "full stack",
+          "en": "full stack"
+        },
+        "hint": {
+          "es": "APIs en Laravel y FastAPI, front en Vue y React.",
+          "en": "APIs in Laravel and FastAPI, front end in Vue and React."
+        },
+        "headline": {
+          "es": "De la base de datos a la pantalla, sin pasar la pelota.",
+          "en": "From the database to the screen, without passing the ball."
+        },
+        "sub": {
+          "es": "APIs RESTful con Laravel, PHP 8 y MySQL, interfaces en Vue y React, y apps Flutter que las consumen.",
+          "en": "RESTful APIs with Laravel, PHP 8 and MySQL, interfaces in Vue and React, and Flutter apps that consume them."
+        },
+        "stats": [
+          {
+            "value": {
+              "es": "2",
+              "en": "2"
+            },
+            "label": {
+              "es": "empresas, siempre full stack",
+              "en": "companies, always full stack"
+            }
+          },
+          {
+            "value": {
+              "es": "1 sem → 2–3 d",
+              "en": "1 wk → 2–3 d"
+            },
+            "label": {
+              "es": "por pantalla nueva",
+              "en": "per new screen"
+            }
+          },
+          {
+            "value": {
+              "es": "REST",
+              "en": "REST"
+            },
+            "label": {
+              "es": "Laravel + FastAPI",
+              "en": "Laravel + FastAPI"
+            }
+          }
+        ],
+        "stack": [
+          "Laravel 10",
+          "PHP 8",
+          "Eloquent",
+          "FastAPI",
+          "MySQL",
+          "Firebase",
+          "Vue.js",
+          "React",
+          "TypeScript",
+          "Tailwind CSS"
+        ]
+      },
+      {
+        "id": "devops",
+        "label": {
+          "es": "DevOps",
+          "en": "DevOps"
+        },
+        "short": {
+          "es": "DevOps",
+          "en": "DevOps"
+        },
+        "hint": {
+          "es": "CI/CD, Docker, Linux y servidores.",
+          "en": "CI/CD, Docker, Linux and servers."
+        },
+        "headline": {
+          "es": "Si se repite dos veces, lo convierto en pipeline.",
+          "en": "If it happens twice, I turn it into a pipeline."
+        },
+        "sub": {
+          "es": "Releases móviles firmados y publicados solos, despliegues con GitHub Actions, contenedores y servidores Linux con Nginx.",
+          "en": "Mobile releases signed and shipped on their own, GitHub Actions deploys, containers and Linux servers with Nginx."
+        },
+        "stats": [
+          {
+            "value": {
+              "es": "1 día → auto",
+              "en": "1 day → auto"
+            },
+            "label": {
+              "es": "release de mm2",
+              "en": "mm2 release"
+            }
+          },
+          {
+            "value": {
+              "es": "0 Mac",
+              "en": "0 Macs"
+            },
+            "label": {
+              "es": "para publicar en iOS",
+              "en": "to ship to iOS"
+            }
+          },
+          {
+            "value": {
+              "es": "3 flujos",
+              "en": "3 workflows"
+            },
+            "label": {
+              "es": "de TI automatizados",
+              "en": "IT workflows automated"
+            }
+          }
+        ],
+        "stack": [
+          "GitHub Actions",
+          "Docker",
+          "Docker Compose",
+          "Nginx",
+          "Apache",
+          "Linux · Arch · Ubuntu",
+          "Bash",
+          "Vercel",
+          "Google Apps Script"
+        ]
+      },
+      {
+        "id": "mobile",
+        "label": {
+          "es": "Mobile (Flutter)",
+          "en": "Mobile (Flutter)"
+        },
+        "short": {
+          "es": "mobile",
+          "en": "mobile"
+        },
+        "hint": {
+          "es": "Clean Architecture, BLoC, offline-first.",
+          "en": "Clean Architecture, BLoC, offline-first."
+        },
+        "headline": {
+          "es": "Apps Flutter que llegan a las tiendas y se quedan ahí.",
+          "en": "Flutter apps that reach the stores and stay there."
+        },
+        "sub": {
+          "es": "Tres años a cargo de la app de clientes de un estudio legal de EE.UU.: la rehice con Clean Architecture y BLoC.",
+          "en": "Three years owning the client app of a US law firm: I rebuilt it with Clean Architecture and BLoC."
+        },
+        "stats": [
+          {
+            "value": {
+              "es": "~115",
+              "en": "~115"
+            },
+            "label": {
+              "es": "personas activas en mm2",
+              "en": "active users on mm2"
+            }
+          },
+          {
+            "value": {
+              "es": "2 tiendas",
+              "en": "2 stores"
+            },
+            "label": {
+              "es": "publicada en ambas",
+              "en": "shipped to both"
+            }
+          },
+          {
+            "value": {
+              "es": "3 apps",
+              "en": "3 apps"
+            },
+            "label": {
+              "es": "Flutter de punta a punta",
+              "en": "Flutter, end to end"
+            }
+          }
+        ],
+        "stack": [
+          "Dart",
+          "Flutter",
+          "BLoC",
+          "Clean Architecture",
+          "GoRouter",
+          "Drift",
+          "Firebase push",
+          "Riverpod (basic)"
+        ]
+      }
+    ],
+    "nowLearning": [],
+    "experience": [
+      {
+        "company": "Mil Mujeres Legal Services",
+        "role": {
+          "es": "Desarrollador Full Stack",
+          "en": "Full Stack Developer"
+        },
+        "location": {
+          "es": "EE.UU. (remoto desde Perú)",
+          "en": "USA (remote from Peru)"
+        },
+        "start": "2023-09",
+        "end": "2026-09",
+        "highlights": [
+          {
+            "es": "Estuve a cargo de mm2, la app con la que los clientes del estudio siguen su caso, dentro de un equipo de 2–3 desarrolladores (App Store y Google Play, unas 115 personas activas). Primero mantuve el código heredado y después la rehice desde cero con Clean Architecture y BLoC.",
+            "en": "I owned mm2, the app the firm's clients use to follow their case, within a 2–3 person dev team (App Store and Google Play, about 115 active users). First I maintained the inherited code, then I rebuilt it from scratch with Clean Architecture and BLoC."
+          },
+          {
+            "es": "Automaticé la publicación con GitHub Actions (build, firma y subida a las tiendas): lo que antes tomaba un día o más de trabajo manual ahora sale solo, sin necesitar una Mac.",
+            "en": "I automated releases with GitHub Actions (build, signing and upload to the stores): what used to take a day or more of manual work now ships by itself, no Mac needed."
+          },
+          {
+            "es": "También hice APIs con Laravel, PHP 8.x y MySQL, pantallas con Vue.js y automatizaciones para el equipo de TI con Google Apps Script. Por mi cuenta armé ia-sql para agilizar sus informes.",
+            "en": "I also built APIs with Laravel, PHP 8.x and MySQL, screens with Vue.js, and automations for the IT team with Google Apps Script. On my own initiative I built ia-sql to speed up their reports."
+          }
+        ]
+      },
+      {
+        "company": "TECLEAR S.A.C.",
+        "role": {
+          "es": "Desarrollador Full Stack",
+          "en": "Full Stack Developer"
+        },
+        "location": {
+          "es": "Piura, Perú",
+          "en": "Piura, Peru"
+        },
+        "start": "2022-09",
+        "end": "2023-07",
+        "highlights": [
+          {
+            "es": "Hice dos apps Flutter (clientes y retail) de principio a fin, desde las primeras pantallas hasta las versiones listas para producción.",
+            "en": "I built two Flutter apps (customers and retail) end to end, from the first screens to production-ready builds."
+          },
+          {
+            "es": "Armé un catálogo de widgets que compartían ambas apps; una pantalla nueva pasó de tomar una semana a 2–3 días.",
+            "en": "I put together a widget catalog both apps shared; a new screen went from a week of work to 2–3 days."
+          }
+        ]
+      }
+    ],
+    "education": [
+      {
+        "school": "Universidad César Vallejo",
+        "degree": {
+          "es": "Ingeniería de Sistemas (Título Profesional)",
+          "en": "Systems Engineering (Professional Degree)"
+        },
+        "period": "2018–2023"
+      }
+    ],
+    "certifications": [
+      {
+        "issuer": "Google",
+        "year": 2026,
+        "title": {
+          "es": "IA generativa: 4 cursos (Introduction to Generative AI, Navigate the Landscape, Unlock Foundational Concepts, Beyond the Chatbot)",
+          "en": "Generative AI: 4 courses (Introduction to Generative AI, Navigate the Landscape, Unlock Foundational Concepts, Beyond the Chatbot)"
+        }
+      },
+      {
+        "issuer": "Anthropic",
+        "year": 2026,
+        "title": {
+          "es": "AI Fluency Framework & Foundations",
+          "en": "AI Fluency Framework & Foundations"
+        }
+      },
+      {
+        "issuer": "BIG School",
+        "year": 2026,
+        "title": {
+          "es": "Desarrollo con IA: Programa con Agentes",
+          "en": "AI Development: Agent Program"
+        }
+      },
+      {
+        "issuer": "Platzi",
+        "year": 2025,
+        "title": {
+          "es": "Automatizaciones con n8n",
+          "en": "n8n Automation"
+        }
+      }
+    ]
+  },
+  "projects": [
+    {
+      "id": "mm2",
+      "source": "local",
+      "title": {
+        "es": "mm2",
+        "en": "mm2"
+      },
+      "summary": {
+        "es": "La app con la que los clientes de un estudio legal de EE.UU. siguen su caso; la rehice con Clean Architecture y BLoC y automaticé sus releases.",
+        "en": "The app a US law firm's clients use to follow their case; I rebuilt it with Clean Architecture and BLoC and automated its releases."
+      },
+      "big": "1 d → 0",
+      "bigLabel": {
+        "es": "de trabajo manual por publicación en App Store y Google Play, sin Mac",
+        "en": "of manual work per App Store and Google Play release, no Mac"
+      },
+      "lenses": [
+        "mobile",
+        "devops"
+      ],
+      "stack": [
+        "Flutter",
+        "BLoC",
+        "Firebase",
+        "GitHub Actions"
+      ],
+      "featured": true,
+      "order": 1,
+      "status": "active",
+      "links": {}
+    },
+    {
+      "id": "lain",
+      "source": "github",
+      "title": {
+        "es": "LAIN",
+        "en": "LAIN"
+      },
+      "summary": {
+        "es": "Un asistente que ve y habla en un Android real, sin internet: MiniCPM-V con llama.cpp y Kokoro para la voz.",
+        "en": "An assistant that sees and talks on a real Android phone, offline: MiniCPM-V on llama.cpp and Kokoro for voice."
+      },
+      "big": "~3 GB",
+      "bigLabel": {
+        "es": "de RAM, cero nube",
+        "en": "of RAM, zero cloud"
+      },
+      "lenses": [
+        "ai",
+        "mobile"
+      ],
+      "stack": [
+        "Flutter",
+        "llama.cpp",
+        "MiniCPM-V",
+        "Kokoro",
+        "Whisper",
+        "Hugging Face"
+      ],
+      "featured": true,
+      "order": 2,
+      "status": "active",
+      "links": {
+        "repo": "https://github.com/kharoldcanova/lain"
+      },
+      "pushedAt": "2026-11-05T17:24:13Z",
+      "stars": 0
+    },
+    {
+      "id": "ia-sql",
+      "source": "github",
+      "title": {
+        "es": "ia-sql",
+        "en": "ia-sql"
+      },
+      "summary": {
+        "es": "Escribes la pregunta en español y devuelve el SQL. Empezó con OpenAI y lo pasé a Ollama local; solo lee, nunca modifica datos.",
+        "en": "You type the question in Spanish and it returns the SQL. It started on OpenAI and I moved it to local Ollama; it only reads, never changes data."
+      },
+      "big": "NL → SQL",
+      "bigLabel": {
+        "es": "RAG con guard de solo lectura",
+        "en": "RAG with a read-only guard"
+      },
+      "lenses": [
+        "ai",
+        "fullstack"
+      ],
+      "stack": [
+        "Python",
+        "LlamaIndex",
+        "Ollama",
+        "SQL"
+      ],
+      "featured": false,
+      "order": 10,
+      "status": "active",
+      "links": {
+        "repo": "https://github.com/kharoldcanova/ia-sql"
+      },
+      "pushedAt": "2026-08-13T18:41:17Z",
+      "stars": 0
+    },
+    {
+      "id": "laravel-vue",
+      "source": "local",
+      "title": {
+        "es": "APIs Laravel + Vue",
+        "en": "Laravel + Vue APIs"
+      },
+      "summary": {
+        "es": "APIs RESTful con PHP 8 y MySQL, y pantallas en Vue.js para el estudio legal.",
+        "en": "RESTful APIs with PHP 8 and MySQL, and Vue.js screens for the law firm."
+      },
+      "big": "REST",
+      "bigLabel": {
+        "es": "Laravel 10 · Eloquent · MySQL",
+        "en": "Laravel 10 · Eloquent · MySQL"
+      },
+      "lenses": [
+        "fullstack"
+      ],
+      "stack": [
+        "Laravel 10",
+        "PHP 8",
+        "MySQL",
+        "Vue.js"
+      ],
+      "featured": false,
+      "order": 30,
+      "status": "active",
+      "links": {}
+    },
+    {
+      "id": "it-automation",
+      "source": "local",
+      "title": {
+        "es": "Automatización de TI",
+        "en": "IT automation"
+      },
+      "summary": {
+        "es": "Inventario en GLPI, alta de usuarios de Google Workspace y reportes automáticos al chat de finanzas por webhooks.",
+        "en": "GLPI inventory, Google Workspace user setup and automated reports to the finance chat through webhooks."
+      },
+      "big": "3",
+      "bigLabel": {
+        "es": "flujos de TI automatizados con Apps Script",
+        "en": "IT workflows automated with Apps Script"
+      },
+      "lenses": [
+        "devops",
+        "ai"
+      ],
+      "stack": [
+        "Google Apps Script",
+        "GLPI",
+        "Google Chat webhooks"
+      ],
+      "featured": false,
+      "order": 40,
+      "status": "active",
+      "links": {}
+    },
+    {
+      "id": "teclear-widgets",
+      "source": "local",
+      "title": {
+        "es": "Catálogo de widgets",
+        "en": "Widget catalog"
+      },
+      "summary": {
+        "es": "Un catálogo compartido por dos apps Flutter de TECLEAR, con Firebase para login y datos en tiempo real.",
+        "en": "A catalog shared by two TECLEAR Flutter apps, with Firebase for sign-in and real-time data."
+      },
+      "big": "2–3 d",
+      "bigLabel": {
+        "es": "por pantalla nueva, antes una semana",
+        "en": "per new screen, down from a week"
+      },
+      "lenses": [
+        "mobile"
+      ],
+      "stack": [
+        "Flutter",
+        "Firebase",
+        "Firestore"
+      ],
+      "featured": false,
+      "order": 50,
+      "status": "archived",
+      "links": {}
+    },
+    {
+      "id": "kipu",
+      "source": "local",
+      "title": {
+        "es": "Kipu",
+        "en": "Kipu"
+      },
+      "summary": {
+        "es": "Mi app de finanzas personales: Flutter con Clean Architecture, BLoC y Drift/SQLite offline-first, con tests y CI.",
+        "en": "My personal finance app: Flutter with Clean Architecture, BLoC and offline-first Drift/SQLite, with tests and CI."
+      },
+      "big": "Offline",
+      "bigLabel": {
+        "es": "primero",
+        "en": "first"
+      },
+      "lenses": [
+        "mobile"
+      ],
+      "stack": [
+        "Flutter",
+        "BLoC",
+        "Drift",
+        "SQLite",
+        "CI"
+      ],
+      "featured": false,
+      "order": 60,
+      "status": "wip",
+      "links": {}
+    },
+    {
+      "id": "alma",
+      "source": "github",
+      "title": {
+        "es": "Alma",
+        "en": "Alma"
+      },
+      "summary": {
+        "es": "Un asistente de IA que corre en local con TFLite. Más de 2.500 líneas de Python.",
+        "en": "An AI assistant that runs locally with TFLite. Over 2,500 lines of Python."
+      },
+      "big": "36 tests",
+      "bigLabel": {
+        "es": "100% local",
+        "en": "100% local"
+      },
+      "lenses": [
+        "ai"
+      ],
+      "stack": [
+        "Python",
+        "TFLite"
+      ],
+      "featured": false,
+      "order": 70,
+      "status": "active",
+      "links": {
+        "repo": "https://github.com/kharoldcanova/alma"
+      },
+      "pushedAt": "2026-08-06T03:51:18Z",
+      "stars": 0
+    },
+    {
+      "id": "design-md",
+      "source": "github",
+      "title": {
+        "es": "design-md",
+        "en": "design-md"
+      },
+      "summary": {
+        "es": "Una skill para agentes que define el diseño de una app: editor visual, verificador de tokens y servidor local.",
+        "en": "An agent skill that defines an app's design: visual editor, design-token checker and local server."
+      },
+      "big": "Skill",
+      "bigLabel": {
+        "es": "open source · Apache-2.0",
+        "en": "open source · Apache-2.0"
+      },
+      "lenses": [
+        "ai",
+        "fullstack"
+      ],
+      "stack": [
+        "Agent skills",
+        "Design tokens"
+      ],
+      "featured": false,
+      "order": 80,
+      "status": "active",
+      "links": {
+        "repo": "https://github.com/kharoldcanova/design-md"
+      },
+      "pushedAt": "2026-10-21T21:41:55Z",
+      "stars": 0
+    },
+    {
+      "id": "pqc-flutter-demo",
+      "source": "github",
+      "title": {
+        "es": "pqc-flutter-demo",
+        "en": "pqc-flutter-demo"
+      },
+      "summary": {
+        "es": "Demo en Flutter de criptografía poscuántica (ML-KEM-768 + ML-DSA-65, NIST FIPS 203/204) frente a los avances de la IA en criptoanálisis",
+        "en": "Demo en Flutter de criptografía poscuántica (ML-KEM-768 + ML-DSA-65, NIST FIPS 203/204) frente a los avances de la IA en criptoanálisis"
+      },
+      "lenses": [
+        "mobile"
+      ],
+      "stack": [
+        "Dart",
+        "cryptography",
+        "flutter",
+        "ml-dsa",
+        "ml-kem",
+        "nist",
+        "post-quantum-cryptography",
+        "security"
+      ],
+      "featured": false,
+      "status": "active",
+      "links": {
+        "repo": "https://github.com/kharoldcanova/pqc-flutter-demo"
+      },
+      "pushedAt": "2026-12-08T17:50:15Z",
+      "stars": 0
+    },
+    {
+      "id": "pandora",
+      "source": "github",
+      "title": {
+        "es": "pandora",
+        "en": "pandora"
+      },
+      "summary": {
+        "es": "Construye tu propia IA desde cero, en español y sin saber nada del tema. Basado en MiniMind.",
+        "en": "Construye tu propia IA desde cero, en español y sin saber nada del tema. Basado en MiniMind."
+      },
+      "lenses": [
+        "ai"
+      ],
+      "stack": [
+        "Python",
+        "espanol",
+        "inteligencia-artificial",
+        "llm",
+        "minimind",
+        "pytorch",
+        "transformer",
+        "tutorial"
+      ],
+      "featured": false,
+      "status": "active",
+      "links": {
+        "repo": "https://github.com/kharoldcanova/pandora"
+      },
+      "pushedAt": "2026-12-06T18:37:03Z",
+      "stars": 0
+    },
+    {
+      "id": "rag-chatbot",
+      "source": "github",
+      "title": {
+        "es": "rag-chatbot",
+        "en": "rag-chatbot"
+      },
+      "summary": {
+        "es": "Chatbot RAG para consultar documentos, hojas de cálculo y bases SQL con Claude, OpenAI u Ollama",
+        "en": "Chatbot RAG para consultar documentos, hojas de cálculo y bases SQL con Claude, OpenAI u Ollama"
+      },
+      "lenses": [],
+      "stack": [
+        "Python",
+        "JavaScript",
+        "CSS",
+        "HTML",
+        "Dockerfile"
+      ],
+      "featured": false,
+      "status": "active",
+      "links": {
+        "repo": "https://github.com/kharoldcanova/rag-chatbot"
+      },
+      "pushedAt": "2026-12-05T18:40:19Z",
+      "stars": 0
+    },
+    {
+      "id": "kipu-privacy",
+      "source": "github",
+      "title": {
+        "es": "kipu-privacy",
+        "en": "kipu-privacy"
+      },
+      "summary": {
+        "es": "Official privacy policy and legal information for Kipu",
+        "en": "Official privacy policy and legal information for Kipu"
+      },
+      "lenses": [],
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "featured": false,
+      "status": "active",
+      "links": {
+        "repo": "https://github.com/kharoldcanova/kipu-privacy"
+      },
+      "pushedAt": "2026-11-25T21:10:03Z",
+      "stars": 0
+    },
+    {
+      "id": "llms-webbrowser",
+      "source": "github",
+      "title": {
+        "es": "llms-webbrowser",
+        "en": "llms-webbrowser"
+      },
+      "summary": {
+        "es": "Laboratorio para probar runonweb: ML on-device en el navegador (WebGPU/WASM) con HTML, CSS y un único app.js",
+        "en": "Laboratorio para probar runonweb: ML on-device en el navegador (WebGPU/WASM) con HTML, CSS y un único app.js"
+      },
+      "lenses": [],
+      "stack": [
+        "CSS",
+        "JavaScript",
+        "HTML"
+      ],
+      "featured": false,
+      "status": "active",
+      "links": {
+        "repo": "https://github.com/kharoldcanova/llms-webbrowser"
+      },
+      "pushedAt": "2026-10-27T18:30:56Z",
+      "stars": 0
+    },
+    {
+      "id": "backup-glpi-drive",
+      "source": "github",
+      "title": {
+        "es": "backup-glpi-drive",
+        "en": "backup-glpi-drive"
+      },
+      "summary": {
+        "es": "Respaldo automatizado de bases de datos MySQL/MariaDB con subida a Google Drive via rclone",
+        "en": "Respaldo automatizado de bases de datos MySQL/MariaDB con subida a Google Drive via rclone"
+      },
+      "lenses": [],
+      "stack": [
+        "Shell"
+      ],
+      "featured": false,
+      "status": "active",
+      "links": {
+        "repo": "https://github.com/kharoldcanova/backup-glpi-drive"
+      },
+      "pushedAt": "2026-10-22T15:38:47Z",
+      "stars": 0
+    },
+    {
+      "id": "simba",
+      "source": "github",
+      "title": {
+        "es": "simba",
+        "en": "simba"
+      },
+      "summary": {
+        "es": "SIMBA: asistente de IA modular con memoria asociativa y cerebro de especialistas enrutados (Mixture of Experts a nivel sistema).",
+        "en": "SIMBA: asistente de IA modular con memoria asociativa y cerebro de especialistas enrutados (Mixture of Experts a nivel sistema)."
+      },
+      "lenses": [
+        "ai"
+      ],
+      "stack": [
+        "Python",
+        "ai",
+        "llm",
+        "local-ai",
+        "mixture-of-experts",
+        "ollama",
+        "rag"
+      ],
+      "featured": false,
+      "status": "active",
+      "links": {
+        "repo": "https://github.com/kharoldcanova/simba"
+      },
+      "pushedAt": "2026-07-13T04:49:56Z",
+      "stars": 0
+    },
+    {
+      "id": "asistente",
+      "source": "github",
+      "title": {
+        "es": "asistente",
+        "en": "asistente"
+      },
+      "summary": {
+        "es": "Un asistente de voz en progreso pendiente de agregar muchas funcionalidades,",
+        "en": "Un asistente de voz en progreso pendiente de agregar muchas funcionalidades,"
+      },
+      "lenses": [],
+      "stack": [
+        "Python"
+      ],
+      "featured": false,
+      "status": "active",
+      "links": {
+        "repo": "https://github.com/kharoldcanova/asistente"
+      },
+      "pushedAt": "2026-07-08T03:21:54Z",
+      "stars": 0
+    },
+    {
+      "id": "horus",
+      "source": "github",
+      "title": {
+        "es": "horus",
+        "en": "horus"
+      },
+      "summary": {
+        "es": "Horus — heartbeat detection through rubble using smartphone sensors for urban search and rescue",
+        "en": "Horus — heartbeat detection through rubble using smartphone sensors for urban search and rescue"
+      },
+      "lenses": [],
+      "stack": [
+        "Dart",
+        "Python",
+        "Kotlin",
+        "Swift",
+        "Objective-C"
+      ],
+      "featured": false,
+      "status": "active",
+      "links": {
+        "repo": "https://github.com/kharoldcanova/horus"
+      },
+      "pushedAt": "2026-06-28T17:01:32Z",
+      "stars": 0
+    }
+  ]
+}

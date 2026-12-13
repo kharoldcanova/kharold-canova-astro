@@ -1,0 +1,279 @@
+# Pages CMS (https://app.pagescms.org): forms to edit the three content files from the browser.
+# Rules in design.md D7. Every key of those files must be declared here (tests/unit/pages-cms.test.mjs).
+# Each save is a commit on main, which triggers the deploy; the build validates the content again.
+
+settings:
+  content:
+    # Keep any key a form does not declare (safety net; the test above is the real check).
+    merge: true
+
+content:
+  - name: profile
+    label: Perfil
+    type: file
+    path: content/profile.yaml
+    format: yaml
+    fields:
+      - { name: name, label: Nombre, type: string, required: true }
+      - { name: monogram, label: Monograma, type: string, required: true, description: "Dos letras del logo del header." }
+      # Bilingual field sets are YAML anchors defined at first use: &bi, &bitext, &bi-opt, &bitext-opt.
+      - name: location
+        label: Ubicación
+        type: object
+        fields: &bi
+          - { name: es, label: Español, type: string, required: true }
+          - { name: en, label: English, type: string, required: true }
+      - { name: availability, label: Disponibilidad (pill del hero), type: object, fields: *bi }
+      - { name: cv, label: CV en PDF (ruta en public/), type: object, fields: *bi }
+      - { name: jobTitles, label: Puestos (para buscadores), type: string, list: true }
+      - name: contact
+        label: Contacto
+        type: object
+        fields:
+          - { name: email, label: Email, type: string, required: true }
+          - { name: github, label: GitHub (URL), type: string, required: true }
+          - { name: linkedin, label: LinkedIn (URL), type: string, required: true }
+          - { name: medium, label: Medium (URL), type: string }
+          - { name: line, label: Línea de ubicación e idiomas, type: object, fields: *bi }
+      - name: seo
+        label: Buscadores y vista previa de enlaces
+        type: object
+        fields:
+          - { name: title, label: Título de la página, type: object, fields: *bi }
+          - name: description
+            label: Descripción
+            type: object
+            fields: &bitext
+              - { name: es, label: Español, type: text, required: true }
+              - { name: en, label: English, type: text, required: true }
+      - name: lenses
+        label: Lentes
+        description: "El orden es el de los botones; `all` va primero. Las cifras salen del CV: nunca inventes un número."
+        type: object
+        list: { min: 5, max: 5, collapsible: { collapsed: true, summary: "{id}" } }
+        fields:
+          - name: id
+            label: Lente
+            type: select
+            required: true
+            options: { values: [all, ai, fullstack, devops, mobile] }
+          - { name: label, label: Nombre del botón, type: object, fields: *bi }
+          - { name: short, label: Nombre corto (Stack · …), type: object, fields: *bi }
+          - { name: hint, label: Pista bajo el botón, type: object, fields: *bi }
+          - { name: headline, label: Titular (h1), type: object, fields: *bitext }
+          - { name: sub, label: Descripción del hero, type: object, fields: *bitext }
+          - name: stats
+            label: Cifras del hero (3)
+            type: object
+            list: { min: 3, max: 3 }
+            fields:
+              - { name: value, label: Cifra, type: object, fields: *bi }
+              - { name: label, label: Qué mide, type: object, fields: *bi }
+          - { name: stack, label: Stack de la lente, type: string, list: true }
+      - name: nowLearning
+        label: Ahora estoy aprendiendo
+        description: "Lo más nuevo primero. Máximo 5. Si la lista queda vacía, la sección no se muestra."
+        type: object
+        list: { max: 5 }
+        fields:
+          - name: date
+            label: Fecha (año-mes)
+            type: string
+            required: true
+            pattern: { regex: '^\d{4}-(0[1-9]|1[0-2])$', message: "Usa año-mes, por ejemplo 2026-12" }
+          - { name: text, label: Qué estoy aprendiendo, type: object, fields: *bi }
+          - { name: link, label: Enlace (opcional), type: string }
+      - name: experience
+        label: Experiencia
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{company}" } }
+        fields:
+          - { name: company, label: Empresa, type: string, required: true }
+          - { name: role, label: Puesto, type: object, fields: *bi }
+          - { name: location, label: Ubicación, type: object, fields: *bi }
+          - name: start
+            label: Inicio (año-mes)
+            type: string
+            required: true
+            pattern: { regex: '^\d{4}-(0[1-9]|1[0-2])$', message: "Usa año-mes, por ejemplo 2023-09" }
+          - name: end
+            label: Fin (año-mes, vacío si sigue)
+            type: string
+            pattern: { regex: '^(\d{4}-(0[1-9]|1[0-2]))?$', message: "Usa año-mes, por ejemplo 2026-09" }
+          - { name: highlights, label: Logros (primera persona), type: object, list: true, fields: *bitext }
+      - name: education
+        label: Formación
+        type: object
+        list: true
+        fields:
+          - { name: school, label: Institución, type: string, required: true }
+          - { name: degree, label: Título, type: object, fields: *bi }
+          - { name: period, label: Periodo, type: string, required: true }
+      - name: certifications
+        label: Certificaciones
+        type: object
+        list: true
+        fields:
+          - { name: issuer, label: Emisor, type: string, required: true }
+          - { name: year, label: Año, type: number, required: true }
+          - { name: title, label: Certificación, type: object, fields: *bitext }
+      - name: ui
+        label: Textos de la interfaz
+        description: "Menú, botones y títulos de sección."
+        type: object
+        fields:
+          - { name: skipLink, label: Saltar al contenido, type: object, fields: *bi }
+          - name: nav
+            label: Menú
+            type: object
+            fields:
+              - { name: work, label: Trabajo, type: object, fields: *bi }
+              - { name: stack, label: Stack, type: object, fields: *bi }
+              - { name: cv, label: CV, type: object, fields: *bi }
+              - { name: write, label: Botón de email, type: object, fields: *bi }
+          - name: language
+            label: Cambio de idioma
+            type: object
+            fields:
+              - { name: label, label: Texto del enlace, type: object, fields: *bi }
+              - { name: name, label: Descripción para lectores de pantalla, type: object, fields: *bi }
+          - { name: theme, label: Botón de modo oscuro, type: object, fields: *bi }
+          - { name: lensPanel, label: Título del panel de lentes, type: object, fields: *bi }
+          - name: cases
+            label: Contador de casos
+            type: object
+            fields:
+              - { name: one, label: Singular, type: object, fields: *bi }
+              - { name: other, label: Plural, type: object, fields: *bi }
+          - name: sections
+            label: Títulos de sección
+            type: object
+            fields:
+              - { name: work, label: Trabajo, type: object, fields: *bi }
+              - { name: learning, label: Ahora estoy aprendiendo, type: object, fields: *bi }
+              - { name: experience, label: Experiencia, type: object, fields: *bi }
+              - { name: education, label: Formación, type: object, fields: *bi }
+              - { name: stack, label: Stack, type: object, fields: *bi }
+              - { name: contact, label: Contacto, type: object, fields: *bi }
+          - { name: contactLead, label: Frase de contacto, type: object, fields: *bitext }
+          - { name: present, label: Fecha de fin cuando sigue, type: object, fields: *bi }
+          - name: ask
+            label: Panel "Pregúntale"
+            type: object
+            fields:
+              - { name: button, label: Botón, type: object, fields: *bi }
+              - { name: close, label: Cerrar, type: object, fields: *bi }
+              - { name: title, label: Título, type: object, fields: *bi }
+              - { name: lead, label: Frase, type: object, fields: *bitext }
+              - name: questions
+                label: Preguntas sugeridas
+                type: object
+                list: { min: 1, max: 6 }
+                fields:
+                  - { name: text, label: Pregunta, type: object, fields: *bi }
+                  - name: target
+                    label: Lleva a la sección
+                    type: select
+                    required: true
+                    options: { values: [work, learning, experience, stack, contact] }
+              - { name: fallback, label: Enlace de email, type: object, fields: *bi }
+
+  - name: overrides
+    label: Proyectos de GitHub (curación)
+    type: file
+    path: content/overrides.yaml
+    format: yaml
+    fields:
+      - name: maxAgeMonths
+        label: Meses sin push para dejar de mostrar un repo
+        type: number
+        required: true
+        default: 12
+      - name: hide
+        label: Repos ocultos
+        description: "Nombres exactos de repos de GitHub que no quieres mostrar."
+        type: string
+        list: true
+      - name: repos
+        label: Curación por repo
+        description: "Solo llena lo que quieras cambiar; lo vacío se toma de GitHub. Una entrada también trae un repo viejo o sin descripción."
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{repo}" } }
+        fields:
+          - { name: repo, label: Nombre del repo en GitHub, type: string, required: true }
+          - name: title
+            label: Título
+            type: object
+            fields: &bi-opt
+              - { name: es, label: Español, type: string }
+              - { name: en, label: English, type: string }
+          - name: summary
+            label: Resumen (una frase)
+            type: object
+            fields: &bitext-opt
+              - { name: es, label: Español, type: text }
+              - { name: en, label: English, type: text }
+          - { name: big, label: Cifra grande (sin palabras), type: string, description: "Un dato del repo, p. ej. ~3 GB o NL → SQL. Nunca inventes un número." }
+          - { name: bigLabel, label: Qué mide la cifra, type: object, fields: *bi-opt }
+          - name: lenses
+            label: Lentes
+            type: select
+            options: { multiple: true, values: [ai, fullstack, devops, mobile] }
+          - { name: stack, label: Stack, type: string, list: true }
+          - { name: featured, label: Destacado (tarjeta ancha), type: boolean }
+          - { name: order, label: Orden (menor primero), type: number }
+          - name: status
+            label: Estado
+            type: select
+            options: { values: [active, wip, archived] }
+          - name: links
+            label: Enlaces
+            type: object
+            fields:
+              - { name: repo, label: Repo (se toma de GitHub), type: string }
+              - { name: site, label: Sitio, type: string }
+              - { name: demo, label: Demo (video o URL), type: string }
+              - { name: caseStudy, label: Caso de estudio, type: string }
+          - name: media
+            label: Imagen
+            type: object
+            fields:
+              - { name: poster, label: URL de la imagen de portada, type: string }
+
+  - name: projects
+    label: Proyectos sin repo público
+    type: file
+    path: content/projects.yaml
+    format: yaml
+    list: true
+    fields:
+      - { name: id, label: Identificador (minúsculas y guiones), type: string, required: true, pattern: '^[a-z0-9-]+$' }
+      - { name: title, label: Título, type: object, fields: *bi }
+      - { name: summary, label: Resumen (una frase), type: object, fields: *bitext }
+      - { name: big, label: Cifra grande (sin palabras), type: string, description: "Sale del CV. Nunca inventes un número." }
+      - { name: bigLabel, label: Qué mide la cifra, type: object, fields: *bi-opt }
+      - name: lenses
+        label: Lentes
+        type: select
+        options: { multiple: true, values: [ai, fullstack, devops, mobile] }
+      - { name: stack, label: Stack, type: string, list: true }
+      - { name: featured, label: Destacado (tarjeta ancha), type: boolean }
+      - { name: order, label: Orden (menor primero), type: number }
+      - name: status
+        label: Estado
+        type: select
+        required: true
+        options: { values: [active, wip, archived] }
+      - name: links
+        label: Enlaces
+        type: object
+        fields:
+          - { name: repo, label: Repo, type: string }
+          - { name: site, label: Sitio, type: string }
+          - { name: demo, label: Demo (video o URL), type: string }
+          - { name: caseStudy, label: Caso de estudio, type: string }
+      - name: media
+        label: Imagen
+        type: object
+        fields:
+          - { name: poster, label: URL de la imagen de portada, type: string }

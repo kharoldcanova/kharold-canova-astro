@@ -51,7 +51,9 @@ No cambies ninguno de los dos sin revisar antes el destino del despliegue.
     featured, order, big, bigLabel, summary, lenses, stack, links, entre otros. Lo que pongas ahí reemplaza
     lo que viene de GitHub. Una entrada también trae un repo que no pasaría los filtros (por ejemplo, uno viejo).
   - content/projects.yaml: trabajos sin repo público (mm2, herramientas internas, trabajos para clientes).
-  - content/profile.yaml: identidad, lentes, experiencia, educación, certificaciones, "ahora aprendiendo" y contacto.
+  - content/profile.yaml: identidad, lentes, experiencia, educación, certificaciones, "ahora aprendiendo",
+    contacto, el título y la descripción para buscadores (seo) y los textos de la interfaz (ui): menú,
+    botones y títulos de sección.
 
   Los componentes leen los datos desde src/lib/content.ts y nunca tienen textos escritos a mano.
   Para agregar o cambiar contenido se edita un YAML de content/, no un componente.
