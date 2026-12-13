@@ -1,5 +1,7 @@
 ---
-// Project tiles (DESIGN.md 3.5). Emphasis by lens is pure CSS on main[data-lens] (design.md D2).
+// Editorial project index (DESIGN.md 3.5): one row per project — title, one sentence, and the
+// figure in the accent color on the right. No cards, no visible lens chips; lens emphasis is
+// pure CSS on main[data-lens] (design.md D2) using the data-lenses attribute.
 import { getProjects, getUi, type Locale } from '../lib/content';
 
 interface Props {
@@ -13,30 +15,43 @@ const firstFeatured = projects.find((p) => p.featured)?.id;
 ---
 
 <section id="work" class="work container" aria-labelledby="work-title">
-  <h2 id="work-title" class="visually-hidden">{ui.sections.work}</h2>
-  <ul class="tiles">
+  <h2 id="work-title" class="section-title">{ui.sections.work}</h2>
+  <ul class="rows">
     {
       projects.map((project) => {
         const Tag = project.href ? 'a' : 'article';
-        const classes = ['tile', project.featured && 'tile--wide', project.id === firstFeatured && 'tile--filled'];
+        const classes = ['tile', project.id === firstFeatured && 'tile--filled'];
         return (
-          <li class:list={[project.featured ? 'slot slot--wide' : 'slot']}>
+          <li>
             <Tag class:list={classes} href={project.href} data-lenses={project.lenses.join(' ')}>
-              {project.chips.length > 0 && (
-                <span class="chips">
-                  {project.chips.map((chip) => (
-                    <span class="chip">{chip.label}</span>
-                  ))}
-                </span>
-              )}
+              <span class="row-main">
+                <span class="title">{project.title}</span>
+                <span class="summary">{project.summary}</span>
+              </span>
               {project.big && (
                 <span class="figure">
                   {project.big}
                   {project.bigLabel && <span class="figure-label">{project.bigLabel}</span>}
                 </span>
               )}
-              <span class="title">{project.title}</span>
-              <span class="summary">{project.summary}</span>
+              {project.href && (
+                <svg
+                  class="arrow"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              )}
             </Tag>
           </li>
         );
@@ -50,71 +65,53 @@ const firstFeatured = projects.find((p) => p.featured)?.id;
     padding-block: var(--space-lg) var(--space-2xl);
   }
 
-  .tiles {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-md);
-  }
-
-  .slot {
-    display: flex;
-    flex: 1 1 250px;
-    min-width: 0;
-  }
-
-  .slot--wide {
-    flex: 2 1 480px;
-  }
-
   .tile {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    width: 100%;
-    min-height: 230px;
-    padding: 22px;
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-lg);
-    background: var(--bg-surface);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas: 'main figure arrow';
+    align-items: center;
+    gap: var(--space-lg);
+    padding-block: var(--space-lg);
+    border-top: 1px solid var(--border-subtle);
     color: var(--text-primary);
     text-decoration: none;
-    transition:
-      background-color var(--motion-duration) var(--motion-curve),
-      border-color var(--motion-duration) var(--motion-curve);
   }
 
-  a.tile:hover,
-  a.tile:focus-visible {
-    border-color: var(--primary);
+  .rows li:last-child .tile {
+    border-bottom: 1px solid var(--border-subtle);
   }
 
-  .chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .chip {
-    display: inline-block;
-    padding: 3px 8px;
-    border-radius: var(--radius-sm);
-    background: var(--primary-soft);
-    color: var(--primary);
-    font-family: var(--font-mono);
-    font-size: var(--text-chip);
-    font-weight: 500;
-    line-height: 1.3;
-  }
-
-  .chip::first-letter {
-    text-transform: uppercase;
-  }
-
-  .figure {
+  .row-main {
+    grid-area: main;
     display: flex;
     flex-direction: column;
     gap: var(--space-xs);
-    margin-top: auto;
+    min-width: 0;
+  }
+
+  .title {
+    font-size: var(--text-h2);
+    font-weight: 600;
+    line-height: var(--leading-heading);
+    letter-spacing: var(--tracking-h2);
+    overflow-wrap: anywhere;
+  }
+
+  .summary {
+    font-size: var(--text-body-lg);
+    line-height: var(--leading-body);
+    color: var(--text-secondary);
+    max-width: 56ch;
+  }
+
+  .figure {
+    grid-area: figure;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--space-xs);
+    text-align: right;
+    color: var(--primary);
     font-size: var(--text-figure);
     font-weight: 700;
     line-height: 1;
@@ -130,37 +127,33 @@ const firstFeatured = projects.find((p) => p.featured)?.id;
     color: var(--text-secondary);
   }
 
-  .title {
-    font-size: var(--text-h3);
-    font-weight: 600;
-    line-height: 1.4;
-    overflow-wrap: anywhere;
-  }
-
-  .figure + .title {
-    margin-top: 0;
-  }
-
-  .chips + .title {
-    margin-top: auto;
-  }
-
-  .summary {
-    font-size: var(--text-body);
-    line-height: var(--leading-body);
+  .arrow {
+    grid-area: arrow;
+    flex: none;
     color: var(--text-secondary);
   }
 
-  /* The first featured tile is filled with the accent (DESIGN.md 3.5). */
+  a.tile:hover,
+  a.tile:focus-visible {
+    background: var(--primary-soft);
+  }
+
+  a.tile:hover .arrow,
+  a.tile:focus-visible .arrow {
+    color: var(--primary);
+  }
+
+  /* The first featured row is a filled accent block (DESIGN.md 3.5). */
   .tile--filled {
-    border-color: var(--primary);
+    border: 1px solid var(--primary);
+    border-radius: var(--radius-lg);
+    padding-inline: var(--space-lg);
     background: var(--primary);
     color: var(--on-primary);
   }
 
-  .tile--filled .chip {
-    border: 1px solid var(--on-primary);
-    background: transparent;
+  .tile--filled .figure,
+  .tile--filled .arrow {
     color: var(--on-primary);
   }
 
@@ -171,25 +164,49 @@ const firstFeatured = projects.find((p) => p.featured)?.id;
 
   a.tile--filled:hover,
   a.tile--filled:focus-visible {
-    border-color: var(--text-primary);
+    background: var(--primary);
   }
 
-  /* Muted: the tile is not tagged with the chosen lens. Text keeps its contrast; no opacity. */
+  a.tile--filled:hover .arrow,
+  a.tile--filled:focus-visible .arrow {
+    color: var(--on-primary);
+  }
+
+  @media (max-width: 719px) {
+    .tile {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        'main arrow'
+        'figure arrow';
+      gap: var(--space-sm) var(--space-md);
+    }
+
+    .figure {
+      align-items: flex-start;
+      text-align: left;
+    }
+  }
+
+  /* Muted: the row is not tagged with the chosen lens. Colors stay AA; no opacity. */
   :global(main[data-lens='ai']) .tile:not([data-lenses~='ai']),
   :global(main[data-lens='fullstack']) .tile:not([data-lenses~='fullstack']),
   :global(main[data-lens='devops']) .tile:not([data-lenses~='devops']),
   :global(main[data-lens='mobile']) .tile:not([data-lenses~='mobile']) {
-    border-color: var(--border-subtle);
-    background: transparent;
     color: var(--text-primary);
   }
 
-  :global(main[data-lens='ai']) .tile:not([data-lenses~='ai']) :is(.chip, .figure, .figure-label, .summary),
-  :global(main[data-lens='fullstack']) .tile:not([data-lenses~='fullstack']) :is(.chip, .figure, .figure-label, .summary),
-  :global(main[data-lens='devops']) .tile:not([data-lenses~='devops']) :is(.chip, .figure, .figure-label, .summary),
-  :global(main[data-lens='mobile']) .tile:not([data-lenses~='mobile']) :is(.chip, .figure, .figure-label, .summary) {
+  :global(main[data-lens='ai']) .tile--filled:not([data-lenses~='ai']),
+  :global(main[data-lens='fullstack']) .tile--filled:not([data-lenses~='fullstack']),
+  :global(main[data-lens='devops']) .tile--filled:not([data-lenses~='devops']),
+  :global(main[data-lens='mobile']) .tile--filled:not([data-lenses~='mobile']) {
     border-color: var(--border-subtle);
-    background: transparent;
+    background: var(--bg-surface);
+  }
+
+  :global(main[data-lens='ai']) .tile:not([data-lenses~='ai']) :is(.title, .figure, .figure-label, .summary, .arrow),
+  :global(main[data-lens='fullstack']) .tile:not([data-lenses~='fullstack']) :is(.title, .figure, .figure-label, .summary, .arrow),
+  :global(main[data-lens='devops']) .tile:not([data-lenses~='devops']) :is(.title, .figure, .figure-label, .summary, .arrow),
+  :global(main[data-lens='mobile']) .tile:not([data-lenses~='mobile']) :is(.title, .figure, .figure-label, .summary, .arrow) {
     color: var(--text-secondary);
   }
 </style>

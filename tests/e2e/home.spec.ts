@@ -101,6 +101,19 @@ test.describe('hero and lenses (4.2, 4.3)', () => {
 });
 
 test.describe('tiles and sections (4.4, 4.5)', () => {
+  test('projects are an editorial index: heading, figure and filled row, no chips', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('#work-title')).toHaveText(content.profile.ui.sections.work.es);
+    await expect(page.locator('#work .chip')).toHaveCount(0);
+    await expect(page.locator('#work .figure')).toHaveCount(content.projects.filter((p) => 'big' in p).length);
+    const firstFeatured = content.projects.find((p) => p.featured);
+    await expect(page.locator('#work .tile--filled')).toHaveCount(1);
+    await expect(page.locator('#work .tile--filled .title')).toHaveText(firstFeatured!.title.es);
+    await expect(page.locator('#work a.tile svg.arrow')).toHaveCount(
+      content.projects.filter((p) => Object.values(p.links).some((v) => typeof v === 'string' && v.length > 0)).length,
+    );
+  });
+
   test('a project without a big figure has no empty figure slot', async ({ page }) => {
     await page.goto('/');
     const withoutBig = content.projects.find((p) => !('big' in p));

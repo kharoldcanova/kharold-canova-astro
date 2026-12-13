@@ -30,7 +30,7 @@ Utiliza nombres semánticos en lugar de valores absolutos en el código.
 | Token Semántico | Valor Hex / Light | Valor Hex / Dark | Uso Principal |
 | :--- | :--- | :--- | :--- |
 | `--bg-base` | `#F7F8FA` | `#0A0E1A` | Fondo principal de la página |
-| `--bg-surface` | `#FFFFFF` | `#111729` | Tarjetas, panel de lentes, panel "Pregúntame", chips de stack |
+| `--bg-surface` | `#FFFFFF` | `#111729` | Certificaciones, panel de lentes, panel "Pregúntame", chips de stack, destacada atenuada |
 | `--bg-elevated` | `#EEF1F6` | `#1A2238` | Hover de botones ghost; bloque de contacto en oscuro |
 | `--text-primary` | `#0E1525` | `#E8ECF6` | Títulos y texto principal |
 | `--text-secondary` | `#556074` | `#9AA4BC` | Subtítulos, metadatos, etiquetas, enlaces del header |
@@ -73,12 +73,12 @@ Todo par texto/fondo usado cumple WCAG AA (4.5:1) en ambos temas; lo comprueba `
 ### 2.4. Bordes y Radios (Border Radius)
 * `radius-sm`: 6px (chips, monograma)
 * `radius-md`: 10px (botones, botones de lente, controles interactivos)
-* `radius-lg`: 18px (tarjetas de proyecto, panel de lentes, panel "Pregúntame")
+* `radius-lg`: 18px (proyecto destacado, panel de lentes, panel "Pregúntame", contacto)
 * `radius-full`: 9999px (pills, botón flotante)
 
 ### 2.5. Layout y Navegación
 * **Contenido:** ancho máximo `--content-max` (1200px), centrado, con gutters de 32px (20px bajo 600px). Header, hero y secciones comparten el mismo borde izquierdo.
-* **Breakpoints:** el hero pasa a una columna bajo ~920px (flex con wrap: izquierda `flex: 999 1 560px`, panel `flex: 1 1 340px`). Las tarjetas envuelven solas. El nombre del header se oculta bajo 480px. Todo se prueba a 320, 390, 768, 920, 1200 y 1440px.
+* **Breakpoints:** el hero pasa a una columna bajo ~920px (flex con wrap: izquierda `flex: 999 1 560px`, panel `flex: 1 1 340px`). El índice de proyectos es una sola columna de filas, sin tarjetas (3.5). El nombre del header se oculta bajo 480px. Todo se prueba a 320, 390, 768, 920, 1200 y 1440px.
 * **Header:** estático, sobre `--bg-base`, con borde inferior de 1px en `--border-subtle`. Sin fondo que cambie al hacer scroll.
 * **Foco:** anillo visible de 2px con `--focus-ring` y separación de 2px.
 * **Separación entre secciones:** borde superior de 1px en `--border-subtle`; sin eyebrows numerados, el título basta.
@@ -126,12 +126,12 @@ Cualquier componente interactivo **debe** contemplar los siguientes estados visu
 * Activo: fondo `--primary`, texto `--on-primary`. Inactivo: transparente con hover en `--bg-elevated`.
 * Sin JavaScript el panel no se muestra (nada de controles inertes).
 
-### 3.5. Tarjetas de proyecto
-* Fila que envuelve: tarjeta ancha `flex: 2 1 480px` para destacados, normal `flex: 1 1 250px`; alto mínimo 230px, `radius-lg`, padding 22px.
-* Contenido: chips de lente (Chip Mono, `--primary-soft` + `--primary`, `radius-sm`), cifra (Tile Figure, opcional: sin `big` no se deja hueco), título (Heading 3) y una frase (Body Regular en `--text-secondary`).
-* Normal: `--bg-surface` con borde `--border-subtle`; hover/foco: borde `--primary`. La **primera** destacada va rellena de `--primary` con `--on-primary` (sus chips usan `--on-primary` sobre transparente con borde `--on-primary`).
-* Con enlace, la tarjeta entera es un `<a>`; sin enlace es un `<article>` no enfocable.
-* **Atenuada** (no pertenece a la lente elegida): fondo transparente, borde `--border-subtle`, cifra y chips en `--text-secondary`, y la destacada pierde el relleno. El texto conserva su color: nunca se atenúa con opacidad, para mantener 4.5:1. Sigue visible, enfocable y clicable.
+### 3.5. Índice de proyectos (editorial, sin tarjetas)
+* Una sola columna de filas separadas por 1px `--border-subtle`, sin cajas, bordes redondeados ni chips visibles: el reclutador escanea título → frase → cifra en una pasada. Título de sección visible ("Trabajo", Heading 2).
+* Por fila solo tres cosas: título del proyecto (Heading 2, peso 600), una frase en `--text-secondary` (Body Large, máx. 56ch) y la cifra a la derecha en `--primary` (Tile Figure) con su etiqueta debajo en Caption `--text-secondary`. Sin `big` no se deja hueco. Las lentes no se imprimen en la fila (siguen en `data-lenses` para el énfasis por lente).
+* Con enlace, la fila entera es un `<a>` con una flecha de trazo a la derecha; hover/foco: fondo `--primary-soft` y flecha en `--primary`. La **primera** destacada es un bloque relleno `--primary` con `--on-primary` (`radius-lg`, padding inline), el único momento de color lleno de la sección. Sin enlace es un `<article>` no enfocable y sin flecha.
+* **Atenuada** (no pertenece a la lente elegida): título, frase, cifra y flecha en `--text-secondary`, y la destacada pierde el relleno (fondo `--bg-surface`, borde `--border-subtle`, conserva el radio). Nunca se atenúa con opacidad, para mantener 4.5:1. Sigue visible, enfocable y clicable.
+* En móvil la cifra va bajo el título, alineada a la izquierda; la flecha queda a la derecha ocupando ambas filas.
 
 ### 3.6. Secciones de contenido
 * **Ahora estoy aprendiendo:** lista corta (máx. 5) con fecha en Label Mono `--text-secondary` y texto en Body Large; enlace opcional. Si la lista está vacía, la sección no se renderiza.
