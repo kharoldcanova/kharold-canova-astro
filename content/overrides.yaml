@@ -1,0 +1,57 @@
+# Curation of the projects that come from GitHub (see design.md D3 in openspec/changes/migrate-to-astro/).
+# Every public repo of kharoldcanova that is not a fork or archived, has a description and was pushed in the
+# last `maxAgeMonths` months shows up on its own. Use this file to hide a repo or to change how it looks.
+# Editable with Pages CMS (.pages.yml); a save there rewrites this file and may drop these comments.
+
+maxAgeMonths: 12
+
+# Repo names to leave out of the page.
+hide: []
+
+# One entry per repo, by GitHub repo name. Each field you set replaces the value derived from GitHub;
+# `links` merges key by key. Text fields are { es, en }. `big` is a figure with no words to translate.
+repos:
+  - repo: lain
+    title: { es: LAIN, en: LAIN }
+    summary:
+      es: "Un asistente que ve y habla en un Android real, sin internet: MiniCPM-V con llama.cpp y Kokoro para la voz."
+      en: "An assistant that sees and talks on a real Android phone, offline: MiniCPM-V on llama.cpp and Kokoro for voice."
+    big: "~3 GB"
+    bigLabel: { es: "de RAM, cero nube", en: "of RAM, zero cloud" }
+    lenses: [ai, mobile]
+    stack: [Flutter, llama.cpp, MiniCPM-V, Kokoro, Whisper, Hugging Face]
+    featured: true
+    order: 2
+    links: { demo: "" }   # add the 30 s airplane-mode video here
+
+  - repo: ia-sql
+    summary:
+      es: "Escribes la pregunta en español y devuelve el SQL. Empezó con OpenAI y lo pasé a Ollama local; solo lee, nunca modifica datos."
+      en: "You type the question in Spanish and it returns the SQL. It started on OpenAI and I moved it to local Ollama; it only reads, never changes data."
+    big: "NL → SQL"
+    bigLabel: { es: "RAG con guard de solo lectura", en: "RAG with a read-only guard" }
+    lenses: [ai, fullstack]
+    stack: [Python, LlamaIndex, Ollama, SQL]
+    order: 10
+    links: { demo: "" }   # add the question → SQL → blocked DELETE GIF here
+
+  - repo: alma
+    title: { es: Alma, en: Alma }
+    summary:
+      es: "Un asistente de IA que corre en local con TFLite. Más de 2.500 líneas de Python."
+      en: "An AI assistant that runs locally with TFLite. Over 2,500 lines of Python."
+    big: "36 tests"
+    bigLabel: { es: "100% local", en: "100% local" }
+    lenses: [ai]
+    stack: [Python, TFLite]
+    order: 70
+
+  - repo: design-md
+    summary:
+      es: "Una skill para agentes que define el diseño de una app: editor visual, verificador de tokens y servidor local."
+      en: "An agent skill that defines an app's design: visual editor, design-token checker and local server."
+    big: "Skill"
+    bigLabel: { es: "open source · Apache-2.0", en: "open source · Apache-2.0" }
+    lenses: [ai, fullstack]
+    stack: [Agent skills, Design tokens]
+    order: 80

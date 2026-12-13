@@ -1,0 +1,143 @@
+# Single source for identity, lenses, experience and contact.
+# Every text field is { es, en }. Figures come from the CV (docs/cv/); never invent one.
+
+name: Kharold Canova
+monogram: kc
+location: { es: "Piura, Perú", en: "Piura, Peru" }
+availability: { es: "Disponible · Piura, Perú · remoto", en: "Available · Piura, Peru · remote" }
+cv: { es: /cv-kharold-canova.pdf, en: /cv-kharold-canova-en.pdf }
+jobTitles: [Full Stack Developer, AI Engineer, DevOps Engineer, Mobile Developer]
+
+contact:
+  email: kharoldcanova@gmail.com
+  github: https://github.com/kharoldcanova
+  linkedin: https://linkedin.com/in/kharoldcanova
+  medium: https://medium.com/@kharoldcanova
+  line:
+    es: "Piura, Perú (UTC−5) · remoto o híbrido en Lima · español e inglés (B1)"
+    en: "Piura, Peru (UTC−5) · remote or hybrid in Lima · Spanish and English (B1)"
+
+# Order here is the order of the buttons. `all` must stay first.
+lenses:
+  - id: all
+    label: { es: "Todo el perfil", en: "Full profile" }
+    short: { es: "completo", en: "full profile" }
+    hint: { es: "Full stack, IA, DevOps y mobile en una persona.", en: "Full stack, AI, DevOps and mobile in one person." }
+    headline:
+      es: "Construyo el producto completo: la app, la API, el modelo y el pipeline."
+      en: "I build the whole product: the app, the API, the model and the pipeline."
+    sub:
+      es: "Ingeniero de Sistemas con 4 años en producción. Tres en remoto para un equipo de EE.UU., a cargo de una app Flutter de punta a punta."
+      en: "Systems engineer with 4 years shipping to production. Three of them remote for a US team, owning a Flutter app end to end."
+    stats:
+      - { value: { es: "4 años", en: "4 years" }, label: { es: "apps y APIs en producción", en: "apps and APIs in production" } }
+      - { value: { es: "3 años", en: "3 years" }, label: { es: "remoto con EE.UU.", en: "remote with a US team" } }
+      - { value: { es: "2 tiendas", en: "2 stores" }, label: { es: "App Store y Google Play", en: "App Store and Google Play" } }
+    stack: [Flutter, Laravel, FastAPI, Python, Ollama, LlamaIndex, GitHub Actions, Docker, MySQL, Vue.js, React, Linux]
+
+  - id: ai
+    label: { es: "AI Engineer", en: "AI Engineer" }
+    short: { es: "IA", en: "AI" }
+    hint: { es: "RAG, LLMs locales, agentes, MCP y n8n.", en: "RAG, local LLMs, agents, MCP and n8n." }
+    headline:
+      es: "IA aplicada que corre donde tiene que correr: en tu servidor o en el teléfono."
+      en: "Applied AI that runs where it should: on your server or on the phone."
+    sub:
+      es: "RAG sobre datos propios, NL→SQL con guardas, modelos multimodales offline y agentes que automatizan trabajo real."
+      en: "RAG over your own data, guarded NL→SQL, offline multimodal models and agents that automate real work."
+    stats:
+      - { value: { es: "~3 GB", en: "~3 GB" }, label: { es: "RAM para visión + voz offline", en: "RAM for offline vision + voice" } }
+      - { value: { es: "0 nube", en: "0 cloud" }, label: { es: "en LAIN", en: "in LAIN" } }
+      - { value: { es: "OpenAI → Ollama", en: "OpenAI → Ollama" }, label: { es: "ia-sql pasó a modelos locales", en: "ia-sql moved to local models" } }
+    stack: [Python, RAG · LlamaIndex, Ollama, llama.cpp, MiniCPM-V, AI agents, MCP, n8n, Claude Code · Codex · OpenCode]
+
+  - id: fullstack
+    label: { es: "Full stack", en: "Full stack" }
+    short: { es: "full stack", en: "full stack" }
+    hint: { es: "APIs en Laravel y FastAPI, front en Vue y React.", en: "APIs in Laravel and FastAPI, front end in Vue and React." }
+    headline:
+      es: "De la base de datos a la pantalla, sin pasar la pelota."
+      en: "From the database to the screen, without passing the ball."
+    sub:
+      es: "APIs RESTful con Laravel, PHP 8 y MySQL, interfaces en Vue y React, y apps Flutter que las consumen."
+      en: "RESTful APIs with Laravel, PHP 8 and MySQL, interfaces in Vue and React, and Flutter apps that consume them."
+    stats:
+      - { value: { es: "2", en: "2" }, label: { es: "empresas, siempre full stack", en: "companies, always full stack" } }
+      - { value: { es: "1 sem → 2–3 d", en: "1 wk → 2–3 d" }, label: { es: "por pantalla nueva", en: "per new screen" } }
+      - { value: { es: "REST", en: "REST" }, label: { es: "Laravel + FastAPI", en: "Laravel + FastAPI" } }
+    stack: [Laravel 10, PHP 8, Eloquent, FastAPI, MySQL, Firebase, Vue.js, React, TypeScript, Tailwind CSS]
+
+  - id: devops
+    label: { es: "DevOps", en: "DevOps" }
+    short: { es: "DevOps", en: "DevOps" }
+    hint: { es: "CI/CD, Docker, Linux y servidores.", en: "CI/CD, Docker, Linux and servers." }
+    headline:
+      es: "Si se repite dos veces, lo convierto en pipeline."
+      en: "If it happens twice, I turn it into a pipeline."
+    sub:
+      es: "Releases móviles firmados y publicados solos, despliegues con GitHub Actions, contenedores y servidores Linux con Nginx."
+      en: "Mobile releases signed and shipped on their own, GitHub Actions deploys, containers and Linux servers with Nginx."
+    stats:
+      - { value: { es: "1 día → auto", en: "1 day → auto" }, label: { es: "release de mm2", en: "mm2 release" } }
+      - { value: { es: "0 Mac", en: "0 Macs" }, label: { es: "para publicar en iOS", en: "to ship to iOS" } }
+      - { value: { es: "3 flujos", en: "3 workflows" }, label: { es: "de TI automatizados", en: "IT workflows automated" } }
+    stack: [GitHub Actions, Docker, Docker Compose, Nginx, Apache, Linux · Arch · Ubuntu, Bash, Vercel, Google Apps Script]
+
+  - id: mobile
+    label: { es: "Mobile (Flutter)", en: "Mobile (Flutter)" }
+    short: { es: "mobile", en: "mobile" }
+    hint: { es: "Clean Architecture, BLoC, offline-first.", en: "Clean Architecture, BLoC, offline-first." }
+    headline:
+      es: "Apps Flutter que llegan a las tiendas y se quedan ahí."
+      en: "Flutter apps that reach the stores and stay there."
+    sub:
+      es: "Tres años a cargo de la app de clientes de un estudio legal de EE.UU.: la rehice con Clean Architecture y BLoC."
+      en: "Three years owning the client app of a US law firm: I rebuilt it with Clean Architecture and BLoC."
+    stats:
+      - { value: { es: "~115", en: "~115" }, label: { es: "personas activas en mm2", en: "active users on mm2" } }
+      - { value: { es: "2 tiendas", en: "2 stores" }, label: { es: "publicada en ambas", en: "shipped to both" } }
+      - { value: { es: "3 apps", en: "3 apps" }, label: { es: "Flutter de punta a punta", en: "Flutter, end to end" } }
+    stack: [Dart, Flutter, BLoC, Clean Architecture, GoRouter, Drift, Firebase push, Riverpod (basic)]
+
+# Short, dated, newest first. Cheap to update: one line per item. Empty list hides the section.
+# Example:
+#   - date: 2026-12
+#     text: { es: "MiniMind: entrenando un LLM pequeño desde cero", en: "MiniMind: training a small LLM from scratch" }
+#     link: https://github.com/kharoldcanova/<repo>
+nowLearning: []
+
+experience:
+  - company: Mil Mujeres Legal Services
+    role: { es: "Desarrollador Full Stack", en: "Full Stack Developer" }
+    location: { es: "EE.UU. (remoto desde Perú)", en: "USA (remote from Peru)" }
+    start: 2023-09
+    end: 2026-09
+    highlights:
+      - es: "Estuve a cargo de mm2, la app con la que los clientes del estudio siguen su caso, dentro de un equipo de 2–3 desarrolladores (App Store y Google Play, unas 115 personas activas). Primero mantuve el código heredado y después la rehice desde cero con Clean Architecture y BLoC."
+        en: "I owned mm2, the app the firm's clients use to follow their case, within a 2–3 person dev team (App Store and Google Play, about 115 active users). First I maintained the inherited code, then I rebuilt it from scratch with Clean Architecture and BLoC."
+      - es: "Automaticé la publicación con GitHub Actions (build, firma y subida a las tiendas): lo que antes tomaba un día o más de trabajo manual ahora sale solo, sin necesitar una Mac."
+        en: "I automated releases with GitHub Actions (build, signing and upload to the stores): what used to take a day or more of manual work now ships by itself, no Mac needed."
+      - es: "También hice APIs con Laravel, PHP 8.x y MySQL, pantallas con Vue.js y automatizaciones para el equipo de TI con Google Apps Script. Por mi cuenta armé ia-sql para agilizar sus informes."
+        en: "I also built APIs with Laravel, PHP 8.x and MySQL, screens with Vue.js, and automations for the IT team with Google Apps Script. On my own initiative I built ia-sql to speed up their reports."
+  - company: TECLEAR S.A.C.
+    role: { es: "Desarrollador Full Stack", en: "Full Stack Developer" }
+    location: { es: "Piura, Perú", en: "Piura, Peru" }
+    start: 2022-09
+    end: 2023-07
+    highlights:
+      - es: "Hice dos apps Flutter (clientes y retail) de principio a fin, desde las primeras pantallas hasta las versiones listas para producción."
+        en: "I built two Flutter apps (customers and retail) end to end, from the first screens to production-ready builds."
+      - es: "Armé un catálogo de widgets que compartían ambas apps; una pantalla nueva pasó de tomar una semana a 2–3 días."
+        en: "I put together a widget catalog both apps shared; a new screen went from a week of work to 2–3 days."
+
+education:
+  - school: Universidad César Vallejo
+    degree: { es: "Ingeniería de Sistemas (Título Profesional)", en: "Systems Engineering (Professional Degree)" }
+    period: 2018–2023
+
+# Kept short on purpose: only AI-era items show on the page; the full list stays in the CV.
+certifications:
+  - { issuer: Google, year: 2026, title: { es: "IA generativa: 4 cursos (Introduction to Generative AI, Navigate the Landscape, Unlock Foundational Concepts, Beyond the Chatbot)", en: "Generative AI: 4 courses (Introduction to Generative AI, Navigate the Landscape, Unlock Foundational Concepts, Beyond the Chatbot)" } }
+  - { issuer: Anthropic, year: 2026, title: { es: "AI Fluency Framework & Foundations", en: "AI Fluency Framework & Foundations" } }
+  - { issuer: BIG School, year: 2026, title: { es: "Desarrollo con IA: Programa con Agentes", en: "AI Development: Agent Program" } }
+  - { issuer: Platzi, year: 2025, title: { es: "Automatizaciones con n8n", en: "n8n Automation" } }

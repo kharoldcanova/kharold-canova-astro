@@ -1,0 +1,69 @@
+# Work without a public repo. Public GitHub repos are fetched automatically and curated in overrides.yaml:
+# don't list them here. Same fields as an entry in overrides.yaml, with `id` instead of `repo`.
+# Text fields are { es, en }. Figures from the CV only.
+
+- id: mm2
+  title: { es: mm2, en: mm2 }
+  summary:
+    es: "La app con la que los clientes de un estudio legal de EE.UU. siguen su caso; la rehice con Clean Architecture y BLoC y automaticé sus releases."
+    en: "The app a US law firm's clients use to follow their case; I rebuilt it with Clean Architecture and BLoC and automated its releases."
+  big: "1 día → auto"
+  bigLabel: { es: "publicación en App Store y Google Play, sin Mac", en: "release to App Store and Google Play, no Mac" }
+  lenses: [mobile, devops]
+  stack: [Flutter, BLoC, Firebase, GitHub Actions]
+  featured: true
+  order: 1
+  status: active
+  links: { caseStudy: "" }   # fill when the mm2 case study page exists
+
+- id: it-automation
+  title: { es: "Automatización de TI", en: "IT automation" }
+  summary:
+    es: "Inventario en GLPI, alta de usuarios de Google Workspace y reportes automáticos al chat de finanzas por webhooks."
+    en: "GLPI inventory, Google Workspace user setup and automated reports to the finance chat through webhooks."
+  big: "3 flujos"
+  bigLabel: { es: "automatizados con Apps Script", en: "automated with Apps Script" }
+  lenses: [devops, ai]
+  stack: [Google Apps Script, GLPI, Google Chat webhooks]
+  order: 40
+  status: active
+
+- id: laravel-vue
+  title: { es: "APIs Laravel + Vue", en: "Laravel + Vue APIs" }
+  summary:
+    es: "APIs RESTful con PHP 8 y MySQL, y pantallas en Vue.js para el estudio legal."
+    en: "RESTful APIs with PHP 8 and MySQL, and Vue.js screens for the law firm."
+  big: "REST"
+  bigLabel: { es: "Laravel 10 · Eloquent · MySQL", en: "Laravel 10 · Eloquent · MySQL" }
+  lenses: [fullstack]
+  stack: [Laravel 10, PHP 8, MySQL, Vue.js]
+  order: 30
+  status: active
+
+- id: teclear-widgets
+  title: { es: "Catálogo de widgets", en: "Widget catalog" }
+  summary:
+    es: "Un catálogo compartido por dos apps Flutter de TECLEAR, con Firebase para login y datos en tiempo real."
+    en: "A catalog shared by two TECLEAR Flutter apps, with Firebase for sign-in and real-time data."
+  big: "1 sem → 2–3 d"
+  bigLabel: { es: "por pantalla nueva", en: "per new screen" }
+  lenses: [mobile]
+  stack: [Flutter, Firebase, Firestore]
+  order: 50
+  status: archived
+
+- id: kipu
+  title: { es: Kipu, en: Kipu }
+  summary:
+    es: "Mi app de finanzas personales: Flutter con Clean Architecture, BLoC y Drift/SQLite offline-first, con tests y CI."
+    en: "My personal finance app: Flutter with Clean Architecture, BLoC and offline-first Drift/SQLite, with tests and CI."
+  big: "Offline"
+  bigLabel: { es: "primero", en: "first" }
+  lenses: [mobile]
+  stack: [Flutter, BLoC, Drift, SQLite, CI]
+  order: 60
+  status: wip
+  # When Kipu gets a public repo, delete this entry and move its fields to a `repos` entry in overrides.yaml.
+
+# Not listed until there is evidence (a repo, a deploy or a post): a tile with no proof is the first thing a technical recruiter checks.
+# - id: containers   "Contenedores y servidores" (Docker Compose, VPS with Nginx/Apache)

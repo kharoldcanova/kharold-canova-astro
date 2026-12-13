@@ -1,0 +1,17 @@
+# Dependencies and build output
+node_modules/
+dist/
+.astro/
+
+# Test output
+test-results/
+playwright-report/
+coverage/
+
+# Secrets
+.env
+.env.*
+
+# Editors and OS
+.DS_Store
+.claude/settings.local.json
