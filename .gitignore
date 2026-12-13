@@ -15,3 +15,6 @@ coverage/
 # Editors and OS
 .DS_Store
 .claude/settings.local.json
+
+# Local Playwright MCP snapshots
+.playwright-mcp/
