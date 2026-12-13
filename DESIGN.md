@@ -144,6 +144,11 @@ Cualquier componente interactivo **debe** contemplar los siguientes estados visu
 * Panel: `--bg-surface`, borde `--border-subtle`, `radius-lg`, ancho 330px (máx. `100vw - 48px`). Título, una frase, preguntas sugeridas que enlazan a secciones y un enlace `mailto` de respaldo.
 * Usa el atributo HTML `popover`: abre y cierra con el botón, `Escape` o un clic fuera, y el foco vuelve al botón, también sin JavaScript. Seguir una pregunta sugerida cierra el panel. Nunca tapa el contenido de forma permanente.
 
+### 3.8. Imagen para redes (`public/social-preview.png`)
+* 1200×630, tema claro, una sola imagen para los dos idiomas (los títulos de `jobTitles` no se traducen).
+* Fondo `--bg-base` con padding de 72px. Arriba: monograma (`--primary` con `--on-primary`, `radius-sm`). En el centro: nombre en Hero Headline a 84px en `--text-primary` y, debajo, los títulos de `jobTitles` en Label Mono a 22px en `--text-secondary`, separados por `·` (un título nunca se corta en dos líneas). Abajo: el dominio en Label Mono a 22px en `--primary` y una barra de 10px en `--primary` en el borde inferior.
+* La genera `npm run social-preview` desde `content.json` y `tokens.css`; no se dibuja a mano.
+
 ---
 
 ## 4. Guías de Implementación para la IA

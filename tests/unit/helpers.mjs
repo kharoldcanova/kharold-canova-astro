@@ -46,11 +46,21 @@ export function toNode(r) {
 
 export const NOW = new Date('2026-12-13T00:00:00Z');
 
-/** @returns {{ warn: string[], info: string[], log: { warn: (m: string) => void, info: (m: string) => void } }} */
+/**
+ * @returns {{ warn: string[], info: string[], error: string[],
+ *   log: { warn: (m: string) => void, info: (m: string) => void, error: (m: string) => void } }}
+ */
 export function captureLog() {
   /** @type {string[]} */
   const warn = [];
   /** @type {string[]} */
   const info = [];
-  return { warn, info, log: { warn: (m) => warn.push(m), info: (m) => info.push(m) } };
+  /** @type {string[]} */
+  const error = [];
+  return {
+    warn,
+    info,
+    error,
+    log: { warn: (m) => warn.push(m), info: (m) => info.push(m), error: (m) => error.push(m) },
+  };
 }

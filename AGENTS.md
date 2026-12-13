@@ -16,10 +16,14 @@ Se ejecutan desde la raíz del repo:
 - npm ci: instala las dependencias.
 - npm run content: regenera src/data/content.json a partir de los YAML de content/ y de los repos de GitHub.
 - npm run dev: levanta el servidor local.
-- npm run check: revisa tipos (astro check) y lint.
-- npm run test: corre las pruebas unitarias (Vitest) de los scripts de contenido y de la lógica de lentes.
-- npm run build: corre primero content y luego genera dist/.
+- npm run check: revisa que no haya colores ni sombras fuera de src/styles/tokens.css, y luego tipos
+  (astro check) y lint.
+- npm run test: corre las pruebas unitarias (Vitest) y luego las pruebas con Playwright contra el build.
+- npm run build: corre primero content, luego genera dist/ y al final revisa que el JavaScript de la
+  página no pase de 50 KB con gzip. Si pasa, el build falla.
 - npm run preview: sirve dist/ en local.
+- npm run social-preview: regenera public/social-preview.png, la imagen que se ve al compartir el enlace
+  en redes. Córrelo a mano si cambias el nombre o los títulos en profile.yaml.
 
 npm run content necesita la variable GITHUB_TOKEN para leer los repos. Si no está, o si no hay red, usa la
 última copia de los repos guardada en src/data/github-repos.json, aplica igual los YAML de content/ y muestra
