@@ -3,11 +3,6 @@
 Portafolio personal de Kharold Canova (Full stack, AI Engineer, DevOps, Mobile).
 Es un sitio estático hecho con Astro y publicado en GitHub Pages, en la raíz del dominio.
 
-Migración en curso: el sitio está pasando de Flutter Web a Astro con el cambio de OpenSpec
-openspec/changes/migrate-to-astro/. Hasta terminar el grupo de tareas 7 de ese cambio, el código de Flutter
-(lib/, test/, pubspec.yaml, web/) sigue en el repo y sus reglas están al final de este archivo.
-No borres archivos de Flutter fuera de la tarea que lo indica.
-
 
 ## Comandos
 
@@ -32,7 +27,8 @@ un aviso. Nunca subas un token al repo.
 
 ## Despliegue
 
-El CI (.github/workflows/deploy.yml) hace npm ci, luego npm run build, y publica dist/ en el repo externo
+El CI (.github/workflows/deploy.yml) hace npm ci, luego npm run check, npm run test y npm run build
+(con GITHUB_TOKEN para leer los repos), y publica dist/ en el repo externo
 kharoldcanova/kharoldcanova.github.io (rama main) con peaceiris/actions-gh-pages y el secreto TARGET_REPO_TOKEN.
 Se ejecuta al hacer push a main, todas las noches (schedule) y a mano (workflow_dispatch).
 
@@ -157,12 +153,3 @@ Nunca hagas commit de .env ni de ningún archivo que contenga secretos.
 Commits convencionales: feat:, fix:, chore:, docs:.
 Usa ramas solo para cambios grandes.
 Formato de rama: tipo/descripcion-corta (por ejemplo, feat/author-uth).
-
-
-## Reglas de Flutter (temporales, hasta el grupo de tareas 7 de migrate-to-astro)
-
-- Comandos: flutter pub get, flutter gen-l10n (después de editar los archivos .arb de lib/l10n/),
-  flutter analyze y flutter build web --release --base-href "/".
-  Nunca edites a mano los archivos app_localizations generados.
-- PortfolioRepository tiene el contenido actual y es la fuente que se migra a los YAML de content/.
-  El sitio en Flutter sigue siendo desplegable hasta que el despliegue de Astro lo reemplace.
