@@ -110,6 +110,7 @@ const uiSchema = z.strictObject({
     learning: bilingual,
     experience: bilingual,
     education: bilingual,
+    certifications: bilingual,
     stack: bilingual,
     contact: bilingual,
   }),

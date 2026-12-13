@@ -1,5 +1,5 @@
 ---
-// Experience timeline, then education and certifications (DESIGN.md 3.6).
+// Experience as CV entries (DESIGN.md 3.6), then education and a highlighted certifications grid.
 import { getProfile, getUi, type Locale } from '../lib/content';
 
 interface Props {
@@ -17,81 +17,145 @@ const ui = getUi(locale);
     {
       profile.experience.map((job) => (
         <li class="job">
-          <p class="label-mono">{job.period}</p>
-          <h3 class="role">{job.role}</h3>
-          <p class="company">
-            {job.company} <span class="where">· {job.location}</span>
-          </p>
-          <ul class="highlights">
-            {job.highlights.map((line) => (
-              <li>{line}</li>
-            ))}
-          </ul>
+          <div class="job-meta">
+            <span class="period">{job.period}</span>
+            <span class="where">{job.location}</span>
+          </div>
+          <div class="job-body">
+            <h3 class="role">{job.role}</h3>
+            <p class="company">{job.company}</p>
+            <ul class="highlights">
+              {job.highlights.map((line) => (
+                <li>{line}</li>
+              ))}
+            </ul>
+          </div>
         </li>
       ))
     }
   </ol>
 
-  <h2 class="section-title education-title">{ui.sections.education}</h2>
-  <ul class="education">
-    {
-      profile.education.map((item) => (
-        <li>
-          <span class="label-mono">{item.period}</span>
-          <span>
-            {item.degree} · {item.school}
-          </span>
-        </li>
-      ))
-    }
-    {
-      profile.certifications.map((item) => (
-        <li>
-          <span class="label-mono">{item.year}</span>
-          <span>
-            {item.issuer} · {item.title}
-          </span>
-        </li>
-      ))
-    }
-  </ul>
+  {
+    profile.education.length > 0 && (
+      <>
+        <h3 class="subsection-title">{ui.sections.education}</h3>
+        <ul class="education">
+          {profile.education.map((item) => (
+            <li>
+              <span class="label-mono">{item.period}</span>
+              <span>
+                <strong class="degree">{item.degree}</strong> <span class="school">· {item.school}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </>
+    )
+  }
+
+  {
+    profile.certifications.length > 0 && (
+      <>
+        <h3 class="subsection-title">{ui.sections.certifications}</h3>
+        <ul class="certifications">
+          {profile.certifications.map((item) => (
+            <li class="cert">
+              <span class="cert-top">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <circle cx="12" cy="8" r="6" />
+                  <path d="M15.5 13 17 22l-5-3-5 3 1.5-9" />
+                </svg>
+                <span class="issuer">{item.issuer}</span>
+                <span class="year">{item.year}</span>
+              </span>
+              <span class="cert-title">{item.title}</span>
+            </li>
+          ))}
+        </ul>
+      </>
+    )
+  }
 </section>
 
 <style>
   .timeline {
     display: flex;
     flex-direction: column;
-    gap: var(--space-xl);
+    gap: var(--space-2xl);
+    border-inline-start: 1px solid var(--border-subtle);
+    padding-inline-start: var(--space-xl);
   }
 
   .job {
+    position: relative;
+    display: grid;
+    grid-template-columns: 176px minmax(0, 1fr);
+    gap: var(--space-lg);
+    max-width: 920px;
+  }
+
+  .job::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: calc(var(--space-xl) * -1 - 5px);
+    top: 6px;
+    width: 9px;
+    height: 9px;
+    border-radius: var(--radius-full);
+    background: var(--primary);
+  }
+
+  .job-meta {
     display: flex;
     flex-direction: column;
     gap: var(--space-xs);
-    max-width: 760px;
+    padding-top: var(--space-xs);
   }
 
-  .role {
-    font-size: var(--text-h3);
+  .period {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
     font-weight: 600;
     line-height: 1.4;
-  }
-
-  .company {
     color: var(--primary);
-    font-weight: 500;
   }
 
   .where {
     color: var(--text-secondary);
-    font-weight: 400;
+    font-size: var(--text-caption);
+    line-height: 1.5;
+  }
+
+  .role {
+    font-size: var(--text-h2);
+    font-weight: 600;
+    line-height: var(--leading-heading);
+    letter-spacing: var(--tracking-h2);
+  }
+
+  .company {
+    color: var(--primary);
+    font-weight: 600;
+    font-size: var(--text-body-lg);
+    margin-top: var(--space-xs);
   }
 
   .highlights {
     display: flex;
     flex-direction: column;
     gap: var(--space-sm);
-    margin-top: var(--space-sm);
+    margin-top: var(--space-md);
     padding-left: 1.1em;
     list-style: disc;
     color: var(--text-primary);
@@ -102,8 +166,12 @@ const ui = getUi(locale);
     color: var(--text-secondary);
   }
 
-  .education-title {
+  .subsection-title {
+    font-size: var(--text-h3);
+    font-weight: 600;
+    line-height: 1.4;
     margin-top: var(--space-2xl);
+    margin-bottom: var(--space-md);
   }
 
   .education {
@@ -118,6 +186,82 @@ const ui = getUi(locale);
     grid-template-columns: 88px 1fr;
     gap: var(--space-md);
     align-items: baseline;
+  }
+
+  .degree {
+    font-weight: 600;
+  }
+
+  .school {
+    color: var(--text-secondary);
+  }
+
+  .certifications {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: var(--space-md);
+    max-width: 920px;
+  }
+
+  .cert {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    padding: var(--space-md);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+  }
+
+  .cert-top {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  .cert-top svg {
+    flex: none;
+    color: var(--primary);
+  }
+
+  .issuer {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--primary);
+  }
+
+  .year {
+    margin-inline-start: auto;
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--radius-full);
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .cert-title {
+    font-size: var(--text-body);
+    line-height: 1.5;
+  }
+
+  @media (max-width: 719px) {
+    .job {
+      grid-template-columns: 1fr;
+      gap: var(--space-sm);
+    }
+
+    .job-meta {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-xs) var(--space-md);
+    }
   }
 
   @media (max-width: 479px) {

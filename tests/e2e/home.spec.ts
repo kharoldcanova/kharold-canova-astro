@@ -1,4 +1,4 @@
-// Group 4: layout, lens switcher, tiles, sections, "Pregúntale" and responsive pass.
+// Group 4: layout, lens switcher, tiles, sections, "Pregúntame" and responsive pass.
 import { expect, test, type Page } from '@playwright/test';
 import content from '../../src/data/content.json' with { type: 'json' };
 
@@ -116,9 +116,33 @@ test.describe('tiles and sections (4.4, 4.5)', () => {
     await expect(page.locator('#contact')).toContainText(content.profile.contact.email);
     await expect(page.locator('#learning')).toHaveCount(content.profile.nowLearning.length ? 1 : 0);
   });
+
+  test('experience reads like a CV and certifications stand out as cards', async ({ page }) => {
+    await page.goto('/');
+    const job = page.locator('.job').first();
+    await expect(job.locator('.role')).toHaveText(content.profile.experience[0]!.role.es);
+    await expect(job.locator('.company')).toContainText(content.profile.experience[0]!.company);
+    await expect(job.locator('.period')).toContainText('2023');
+    await expect(job.locator('.highlights li').first()).toContainText('mm2');
+
+    const certs = page.locator('.cert');
+    await expect(certs).toHaveCount(content.profile.certifications.length);
+    await expect(certs.first().locator('.issuer')).toContainText(content.profile.certifications[0]!.issuer);
+    await expect(certs.first().locator('.year')).toHaveText(String(content.profile.certifications[0]!.year));
+    await expect(certs.first().locator('svg')).toHaveCount(1);
+    await expect(page.getByRole('heading', { name: content.profile.ui.sections.certifications.es })).toBeVisible();
+  });
+
+  test('contact channels carry icons, not plain text', async ({ page }) => {
+    await page.goto('/en/');
+    await expect(page.locator('#contact .email svg')).toHaveCount(1);
+    await expect(page.locator('#contact .channel svg')).toHaveCount(3);
+    await expect(page.locator('#contact .channel').first()).toContainText('LinkedIn');
+    await expect(page.locator('#contact .line svg')).toHaveCount(1);
+  });
 });
 
-test.describe('"Pregúntale" (4.6)', () => {
+test.describe('"Pregúntame" (4.6)', () => {
   test('opens, closes with Escape and returns focus to the button', async ({ page }) => {
     await page.goto('/');
     const trigger = page.locator('button[popovertarget="ask-panel"]:not([popovertargetaction])');

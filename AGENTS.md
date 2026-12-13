@@ -84,11 +84,11 @@ No cambies ninguno de los dos sin revisar antes el destino del despliegue.
   Toda esa lógica vive en una sola isla (src/components/LensSwitcher); el resto es HTML estático.
   Sin JavaScript, la página muestra la lente all con todos los proyectos y se puede leer completa.
 
-- Islas solo donde hacen falta: el selector de lente, el botón de tema y el panel "Pregúntale".
+- Islas solo donde hacen falta: el selector de lente, el botón de tema y el panel "Pregúntame".
   Nada de framework en el cliente para las secciones estáticas. El JavaScript total enviado debe quedar
   por debajo de 50 KB comprimido con gzip (se ve en la salida de npm run build).
 
-- "Pregúntale" es opcional. Es un botón flotante que abre un panel pequeño. Nunca tapa el contenido y el sitio
+- "Pregúntame" es opcional. Es un botón flotante que abre un panel pequeño. Nunca tapa el contenido y el sitio
   funciona igual sin él. Su backend queda fuera de alcance hasta que otro cambio de OpenSpec lo defina.
 
 - El SEO es obligatorio, no un detalle: texto HTML real, title y description por idioma, Open Graph,

@@ -19,7 +19,7 @@
 - id: it-automation
   title: { es: "Automatización de TI", en: "IT automation" }
   summary:
-    es: "Inventario en GLPI, alta de usuarios de Google Workspace y reportes automáticos al chat de finanzas por webhooks."
+    es: "Inventario en GLPI, creación de usuarios de Google Workspace y reportes automáticos al chat de finanzas por webhooks."
     en: "GLPI inventory, Google Workspace user setup and automated reports to the finance chat through webhooks."
   big: "3"
   bigLabel: { es: "flujos de TI automatizados con Apps Script", en: "IT workflows automated with Apps Script" }

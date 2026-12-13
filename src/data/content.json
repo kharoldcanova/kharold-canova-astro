@@ -32,7 +32,7 @@
     },
     "seo": {
       "title": {
-        "es": "Kharold Canova · Full stack, IA, DevOps y mobile",
+        "es": "Kharold Canova · Full stack, IA, DevOps y apps móviles",
         "en": "Kharold Canova · Full stack, AI, DevOps and mobile"
       },
       "description": {
@@ -59,7 +59,7 @@
           "en": "CV.pdf"
         },
         "write": {
-          "es": "Escribirme",
+          "es": "Escríbeme",
           "en": "Email me"
         }
       },
@@ -105,8 +105,12 @@
           "en": "Experience"
         },
         "education": {
-          "es": "Formación y certificaciones",
-          "en": "Education and certifications"
+          "es": "Formación",
+          "en": "Education"
+        },
+        "certifications": {
+          "es": "Certificaciones",
+          "en": "Certifications"
         },
         "stack": {
           "es": "Stack",
@@ -127,7 +131,7 @@
       },
       "ask": {
         "button": {
-          "es": "Pregúntale",
+          "es": "Pregúntame",
           "en": "Ask me"
         },
         "close": {
@@ -135,12 +139,12 @@
           "en": "Close"
         },
         "title": {
-          "es": "Pregúntale a mi portafolio",
-          "en": "Ask my portfolio"
+          "es": "Pregúntame sobre mi trabajo",
+          "en": "Ask me about my work"
         },
         "lead": {
-          "es": "Todavía no responde solo. Estas preguntas te llevan a la respuesta:",
-          "en": "It doesn't answer on its own yet. These questions take you to the answer:"
+          "es": "Todavía no respondo automáticamente. Elige una pregunta para ir directo a la respuesta:",
+          "en": "I don't answer automatically yet. Pick a question to go straight to the answer:"
         },
         "questions": [
           {
@@ -152,7 +156,7 @@
           },
           {
             "text": {
-              "es": "¿Dónde has trabajado?",
+              "es": "¿Dónde trabajaste?",
               "en": "Where have you worked?"
             },
             "target": "experience"
@@ -166,7 +170,7 @@
           },
           {
             "text": {
-              "es": "¿Cómo te contacto?",
+              "es": "¿Cómo puedo escribirte?",
               "en": "How do I reach you?"
             },
             "target": "contact"
@@ -267,7 +271,7 @@
           "en": "Applied AI that runs where it should: on your server or on the phone."
         },
         "sub": {
-          "es": "RAG sobre datos propios, NL→SQL con guardas, modelos multimodales offline y agentes que automatizan trabajo real.",
+          "es": "RAG sobre datos propios, NL→SQL con controles de solo lectura, modelos multimodales sin internet y agentes que automatizan trabajo real.",
           "en": "RAG over your own data, guarded NL→SQL, offline multimodal models and agents that automate real work."
         },
         "stats": [
@@ -329,8 +333,8 @@
           "en": "APIs in Laravel and FastAPI, front end in Vue and React."
         },
         "headline": {
-          "es": "De la base de datos a la pantalla, sin pasar la pelota.",
-          "en": "From the database to the screen, without passing the ball."
+          "es": "De la base de datos a la interfaz, de punta a punta y sin intermediarios.",
+          "en": "From the database to the interface, end to end and with no middlemen."
         },
         "sub": {
           "es": "APIs RESTful con Laravel, PHP 8 y MySQL, interfaces en Vue y React, y apps Flutter que las consumen.",
@@ -400,8 +404,8 @@
           "en": "If it happens twice, I turn it into a pipeline."
         },
         "sub": {
-          "es": "Releases móviles firmados y publicados solos, despliegues con GitHub Actions, contenedores y servidores Linux con Nginx.",
-          "en": "Mobile releases signed and shipped on their own, GitHub Actions deploys, containers and Linux servers with Nginx."
+          "es": "Publicaciones móviles firmadas y automáticas, despliegues con GitHub Actions, contenedores y servidores Linux con Nginx.",
+          "en": "Mobile releases signed and shipped automatically, GitHub Actions deploys, containers and Linux servers with Nginx."
         },
         "stats": [
           {
@@ -450,7 +454,7 @@
       {
         "id": "mobile",
         "label": {
-          "es": "Mobile (Flutter)",
+          "es": "Apps móviles (Flutter)",
           "en": "Mobile (Flutter)"
         },
         "short": {
@@ -533,11 +537,11 @@
             "en": "I owned mm2, the app the firm's clients use to follow their case, within a 2–3 person dev team (App Store and Google Play, about 115 active users). First I maintained the inherited code, then I rebuilt it from scratch with Clean Architecture and BLoC."
           },
           {
-            "es": "Automaticé la publicación con GitHub Actions (build, firma y subida a las tiendas): lo que antes tomaba un día o más de trabajo manual ahora sale solo, sin necesitar una Mac.",
-            "en": "I automated releases with GitHub Actions (build, signing and upload to the stores): what used to take a day or more of manual work now ships by itself, no Mac needed."
+            "es": "Automaticé la publicación con GitHub Actions (compilación, firma y subida a las tiendas): lo que antes tomaba un día o más de trabajo manual ahora sale automáticamente, sin depender de una Mac.",
+            "en": "I automated releases with GitHub Actions (build, signing and upload to the stores): what used to take a day or more of manual work now ships automatically, with no Mac involved."
           },
           {
-            "es": "También hice APIs con Laravel, PHP 8.x y MySQL, pantallas con Vue.js y automatizaciones para el equipo de TI con Google Apps Script. Por mi cuenta armé ia-sql para agilizar sus informes.",
+            "es": "También desarrollé APIs con Laravel, PHP 8.x y MySQL, pantallas con Vue.js y automatizaciones para el equipo de TI con Google Apps Script. Además, desarrollé ia-sql por iniciativa propia para agilizar sus informes.",
             "en": "I also built APIs with Laravel, PHP 8.x and MySQL, screens with Vue.js, and automations for the IT team with Google Apps Script. On my own initiative I built ia-sql to speed up their reports."
           }
         ]
@@ -560,7 +564,7 @@
             "en": "I built two Flutter apps (customers and retail) end to end, from the first screens to production-ready builds."
           },
           {
-            "es": "Armé un catálogo de widgets que compartían ambas apps; una pantalla nueva pasó de tomar una semana a 2–3 días.",
+            "es": "Creé un catálogo de widgets que compartían ambas apps; una pantalla nueva pasó de tomar una semana a 2–3 días.",
             "en": "I put together a widget catalog both apps shared; a new screen went from a week of work to 2–3 days."
           }
         ]
@@ -693,7 +697,7 @@
       },
       "big": "NL → SQL",
       "bigLabel": {
-        "es": "RAG con guard de solo lectura",
+        "es": "RAG con control de solo lectura",
         "en": "RAG with a read-only guard"
       },
       "lenses": [
@@ -753,7 +757,7 @@
         "en": "IT automation"
       },
       "summary": {
-        "es": "Inventario en GLPI, alta de usuarios de Google Workspace y reportes automáticos al chat de finanzas por webhooks.",
+        "es": "Inventario en GLPI, creación de usuarios de Google Workspace y reportes automáticos al chat de finanzas por webhooks.",
         "en": "GLPI inventory, Google Workspace user setup and automated reports to the finance chat through webhooks."
       },
       "big": "3",
@@ -843,7 +847,7 @@
         "en": "Alma"
       },
       "summary": {
-        "es": "Un asistente de IA que corre en local con TFLite. Más de 2.500 líneas de Python.",
+        "es": "Un asistente de IA que corre en local con TFLite. Más de 2,500 líneas de Python.",
         "en": "An AI assistant that runs locally with TFLite. Over 2,500 lines of Python."
       },
       "big": "36 tests",

@@ -22,7 +22,8 @@ describe('accessors', () => {
   it('localizes the profile and the interface text', () => {
     expect(getProfile('en').location).toBe('Piura, Peru');
     expect(getProfile('es').experience[0]?.period).toBe('sep 2023 – sep 2026');
-    expect(getUi('es').nav.write).toBe('Escribirme');
+    expect(getUi('es').nav.write).toBe('Escríbeme');
+    expect(getUi('es').sections.certifications).toBe('Certificaciones');
   });
 
   it('counts projects per lens, with every project under "all"', () => {

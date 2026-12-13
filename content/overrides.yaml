@@ -29,7 +29,7 @@ repos:
       es: "Escribes la pregunta en español y devuelve el SQL. Empezó con OpenAI y lo pasé a Ollama local; solo lee, nunca modifica datos."
       en: "You type the question in Spanish and it returns the SQL. It started on OpenAI and I moved it to local Ollama; it only reads, never changes data."
     big: "NL → SQL"
-    bigLabel: { es: "RAG con guard de solo lectura", en: "RAG with a read-only guard" }
+    bigLabel: { es: "RAG con control de solo lectura", en: "RAG with a read-only guard" }
     lenses: [ai, fullstack]
     stack: [Python, LlamaIndex, Ollama, SQL]
     order: 10
@@ -38,7 +38,7 @@ repos:
   - repo: alma
     title: { es: Alma, en: Alma }
     summary:
-      es: "Un asistente de IA que corre en local con TFLite. Más de 2.500 líneas de Python."
+      es: "Un asistente de IA que corre en local con TFLite. Más de 2,500 líneas de Python."
       en: "An AI assistant that runs locally with TFLite. Over 2,500 lines of Python."
     big: "36 tests"
     bigLabel: { es: "100% local", en: "100% local" }

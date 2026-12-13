@@ -19,7 +19,7 @@ contact:
 
 # Page title and description for search engines and link previews.
 seo:
-  title: { es: "Kharold Canova · Full stack, IA, DevOps y mobile", en: "Kharold Canova · Full stack, AI, DevOps and mobile" }
+  title: { es: "Kharold Canova · Full stack, IA, DevOps y apps móviles", en: "Kharold Canova · Full stack, AI, DevOps and mobile" }
   description:
     es: "Ingeniero de Sistemas en Piura, Perú. Hago apps Flutter, APIs con Laravel y FastAPI, IA aplicada que corre en local y pipelines de CI/CD."
     en: "Systems engineer in Piura, Peru. I build Flutter apps, Laravel and FastAPI APIs, applied AI that runs locally, and CI/CD pipelines."
@@ -31,7 +31,7 @@ ui:
     work: { es: "Trabajo", en: "Work" }
     stack: { es: "Stack", en: "Stack" }
     cv: { es: "CV.pdf", en: "CV.pdf" }
-    write: { es: "Escribirme", en: "Email me" }
+    write: { es: "Escríbeme", en: "Email me" }
   language:
     label: { es: "EN", en: "ES" }
     name: { es: "Read this page in English", en: "Leer esta página en español" }
@@ -44,7 +44,8 @@ ui:
     work: { es: "Trabajo", en: "Work" }
     learning: { es: "Ahora estoy aprendiendo", en: "What I'm learning now" }
     experience: { es: "Experiencia", en: "Experience" }
-    education: { es: "Formación y certificaciones", en: "Education and certifications" }
+    education: { es: "Formación", en: "Education" }
+    certifications: { es: "Certificaciones", en: "Certifications" }
     stack: { es: "Stack", en: "Stack" }
     contact: { es: "Hablemos", en: "Let's talk" }
   contactLead:
@@ -52,17 +53,17 @@ ui:
     en: "If you're looking for someone for your team, write to me and let's talk."
   present: { es: "hoy", en: "present" }
   ask:
-    button: { es: "Pregúntale", en: "Ask me" }
+    button: { es: "Pregúntame", en: "Ask me" }
     close: { es: "Cerrar", en: "Close" }
-    title: { es: "Pregúntale a mi portafolio", en: "Ask my portfolio" }
+    title: { es: "Pregúntame sobre mi trabajo", en: "Ask me about my work" }
     lead:
-      es: "Todavía no responde solo. Estas preguntas te llevan a la respuesta:"
-      en: "It doesn't answer on its own yet. These questions take you to the answer:"
+      es: "Todavía no respondo automáticamente. Elige una pregunta para ir directo a la respuesta:"
+      en: "I don't answer automatically yet. Pick a question to go straight to the answer:"
     questions:
       - { text: { es: "¿En qué proyectos usaste IA?", en: "Which projects use AI?" }, target: work }
-      - { text: { es: "¿Dónde has trabajado?", en: "Where have you worked?" }, target: experience }
+      - { text: { es: "¿Dónde trabajaste?", en: "Where have you worked?" }, target: experience }
       - { text: { es: "¿Con qué tecnologías trabajas?", en: "What do you work with?" }, target: stack }
-      - { text: { es: "¿Cómo te contacto?", en: "How do I reach you?" }, target: contact }
+      - { text: { es: "¿Cómo puedo escribirte?", en: "How do I reach you?" }, target: contact }
     fallback: { es: "¿Otra pregunta? Escríbeme", en: "Another question? Email me" }
 
 # Order here is the order of the buttons. `all` must stay first.
@@ -91,7 +92,7 @@ lenses:
       es: "IA aplicada que corre donde tiene que correr: en tu servidor o en el teléfono."
       en: "Applied AI that runs where it should: on your server or on the phone."
     sub:
-      es: "RAG sobre datos propios, NL→SQL con guardas, modelos multimodales offline y agentes que automatizan trabajo real."
+      es: "RAG sobre datos propios, NL→SQL con controles de solo lectura, modelos multimodales sin internet y agentes que automatizan trabajo real."
       en: "RAG over your own data, guarded NL→SQL, offline multimodal models and agents that automate real work."
     stats:
       - { value: { es: "~3 GB", en: "~3 GB" }, label: { es: "RAM para visión + voz offline", en: "RAM for offline vision + voice" } }
@@ -104,8 +105,8 @@ lenses:
     short: { es: "full stack", en: "full stack" }
     hint: { es: "APIs en Laravel y FastAPI, front en Vue y React.", en: "APIs in Laravel and FastAPI, front end in Vue and React." }
     headline:
-      es: "De la base de datos a la pantalla, sin pasar la pelota."
-      en: "From the database to the screen, without passing the ball."
+      es: "De la base de datos a la interfaz, de punta a punta y sin intermediarios."
+      en: "From the database to the interface, end to end and with no middlemen."
     sub:
       es: "APIs RESTful con Laravel, PHP 8 y MySQL, interfaces en Vue y React, y apps Flutter que las consumen."
       en: "RESTful APIs with Laravel, PHP 8 and MySQL, interfaces in Vue and React, and Flutter apps that consume them."
@@ -123,8 +124,8 @@ lenses:
       es: "Si se repite dos veces, lo convierto en pipeline."
       en: "If it happens twice, I turn it into a pipeline."
     sub:
-      es: "Releases móviles firmados y publicados solos, despliegues con GitHub Actions, contenedores y servidores Linux con Nginx."
-      en: "Mobile releases signed and shipped on their own, GitHub Actions deploys, containers and Linux servers with Nginx."
+      es: "Publicaciones móviles firmadas y automáticas, despliegues con GitHub Actions, contenedores y servidores Linux con Nginx."
+      en: "Mobile releases signed and shipped automatically, GitHub Actions deploys, containers and Linux servers with Nginx."
     stats:
       - { value: { es: "1 día → auto", en: "1 day → auto" }, label: { es: "release de mm2", en: "mm2 release" } }
       - { value: { es: "0 Mac", en: "0 Macs" }, label: { es: "para publicar en iOS", en: "to ship to iOS" } }
@@ -132,7 +133,7 @@ lenses:
     stack: [GitHub Actions, Docker, Docker Compose, Nginx, Apache, Linux · Arch · Ubuntu, Bash, Vercel, Google Apps Script]
 
   - id: mobile
-    label: { es: "Mobile (Flutter)", en: "Mobile (Flutter)" }
+    label: { es: "Apps móviles (Flutter)", en: "Mobile (Flutter)" }
     short: { es: "mobile", en: "mobile" }
     hint: { es: "Clean Architecture, BLoC, offline-first.", en: "Clean Architecture, BLoC, offline-first." }
     headline:
@@ -163,9 +164,9 @@ experience:
     highlights:
       - es: "Estuve a cargo de mm2, la app con la que los clientes del estudio siguen su caso, dentro de un equipo de 2–3 desarrolladores (App Store y Google Play, unas 115 personas activas). Primero mantuve el código heredado y después la rehice desde cero con Clean Architecture y BLoC."
         en: "I owned mm2, the app the firm's clients use to follow their case, within a 2–3 person dev team (App Store and Google Play, about 115 active users). First I maintained the inherited code, then I rebuilt it from scratch with Clean Architecture and BLoC."
-      - es: "Automaticé la publicación con GitHub Actions (build, firma y subida a las tiendas): lo que antes tomaba un día o más de trabajo manual ahora sale solo, sin necesitar una Mac."
-        en: "I automated releases with GitHub Actions (build, signing and upload to the stores): what used to take a day or more of manual work now ships by itself, no Mac needed."
-      - es: "También hice APIs con Laravel, PHP 8.x y MySQL, pantallas con Vue.js y automatizaciones para el equipo de TI con Google Apps Script. Por mi cuenta armé ia-sql para agilizar sus informes."
+      - es: "Automaticé la publicación con GitHub Actions (compilación, firma y subida a las tiendas): lo que antes tomaba un día o más de trabajo manual ahora sale automáticamente, sin depender de una Mac."
+        en: "I automated releases with GitHub Actions (build, signing and upload to the stores): what used to take a day or more of manual work now ships automatically, with no Mac involved."
+      - es: "También desarrollé APIs con Laravel, PHP 8.x y MySQL, pantallas con Vue.js y automatizaciones para el equipo de TI con Google Apps Script. Además, desarrollé ia-sql por iniciativa propia para agilizar sus informes."
         en: "I also built APIs with Laravel, PHP 8.x and MySQL, screens with Vue.js, and automations for the IT team with Google Apps Script. On my own initiative I built ia-sql to speed up their reports."
   - company: TECLEAR S.A.C.
     role: { es: "Desarrollador Full Stack", en: "Full Stack Developer" }
@@ -175,7 +176,7 @@ experience:
     highlights:
       - es: "Hice dos apps Flutter (clientes y retail) de principio a fin, desde las primeras pantallas hasta las versiones listas para producción."
         en: "I built two Flutter apps (customers and retail) end to end, from the first screens to production-ready builds."
-      - es: "Armé un catálogo de widgets que compartían ambas apps; una pantalla nueva pasó de tomar una semana a 2–3 días."
+      - es: "Creé un catálogo de widgets que compartían ambas apps; una pantalla nueva pasó de tomar una semana a 2–3 días."
         en: "I put together a widget catalog both apps shared; a new screen went from a week of work to 2–3 days."
 
 education:

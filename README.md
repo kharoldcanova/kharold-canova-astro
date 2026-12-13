@@ -15,7 +15,7 @@ JavaScript la página se lee completa con la lente `all`.
 - **Astro 7** con TypeScript estricto, salida estática e i18n (`es` por
   defecto, `en`).
 - **Islas mínimas** solo donde hacen falta: el selector de lente, el botón
-  de tema y el panel "Pregúntale". Nada de framework en el cliente; el
+  de tema y el panel "Pregúntame". Nada de framework en el cliente; el
   JavaScript total debe quedar por debajo de 50 KB con gzip (lo revisa
   `npm run build`).
 - **Vitest** para `scripts/` y `src/lib/`, **Playwright** contra el build
@@ -123,7 +123,7 @@ sin revisar el destino del despliegue.
 - El SEO es obligatorio: texto HTML real, `title`/`description` por
   idioma, Open Graph, pares `hreflang`, `sitemap.xml`, `robots.txt` y
   JSON-LD `Person` desde `profile.yaml`.
-- "Pregúntale" es solo interfaz (preguntas sugeridas con enlace `mailto`
+- "Pregúntame" es solo interfaz (preguntas sugeridas con enlace `mailto`
   de respaldo); su backend queda fuera de alcance por ahora.
 - El sitio anterior en Flutter quedó marcado con el tag `flutter-final`
   en el repo `kharoldcanova/kharold-canova`.

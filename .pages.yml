@@ -153,12 +153,13 @@ content:
               - { name: learning, label: Ahora estoy aprendiendo, type: object, fields: *bi }
               - { name: experience, label: Experiencia, type: object, fields: *bi }
               - { name: education, label: Formación, type: object, fields: *bi }
+              - { name: certifications, label: Certificaciones, type: object, fields: *bi }
               - { name: stack, label: Stack, type: object, fields: *bi }
               - { name: contact, label: Contacto, type: object, fields: *bi }
           - { name: contactLead, label: Frase de contacto, type: object, fields: *bitext }
           - { name: present, label: Fecha de fin cuando sigue, type: object, fields: *bi }
           - name: ask
-            label: Panel "Pregúntale"
+            label: Panel "Pregúntame"
             type: object
             fields:
               - { name: button, label: Botón, type: object, fields: *bi }

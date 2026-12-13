@@ -30,7 +30,7 @@ Utiliza nombres semánticos en lugar de valores absolutos en el código.
 | Token Semántico | Valor Hex / Light | Valor Hex / Dark | Uso Principal |
 | :--- | :--- | :--- | :--- |
 | `--bg-base` | `#F7F8FA` | `#0A0E1A` | Fondo principal de la página |
-| `--bg-surface` | `#FFFFFF` | `#111729` | Tarjetas, panel de lentes, panel "Pregúntale", chips de stack |
+| `--bg-surface` | `#FFFFFF` | `#111729` | Tarjetas, panel de lentes, panel "Pregúntame", chips de stack |
 | `--bg-elevated` | `#EEF1F6` | `#1A2238` | Hover de botones ghost; bloque de contacto en oscuro |
 | `--text-primary` | `#0E1525` | `#E8ECF6` | Títulos y texto principal |
 | `--text-secondary` | `#556074` | `#9AA4BC` | Subtítulos, metadatos, etiquetas, enlaces del header |
@@ -73,7 +73,7 @@ Todo par texto/fondo usado cumple WCAG AA (4.5:1) en ambos temas; lo comprueba `
 ### 2.4. Bordes y Radios (Border Radius)
 * `radius-sm`: 6px (chips, monograma)
 * `radius-md`: 10px (botones, botones de lente, controles interactivos)
-* `radius-lg`: 18px (tarjetas de proyecto, panel de lentes, panel "Pregúntale")
+* `radius-lg`: 18px (tarjetas de proyecto, panel de lentes, panel "Pregúntame")
 * `radius-full`: 9999px (pills, botón flotante)
 
 ### 2.5. Layout y Navegación
@@ -85,6 +85,7 @@ Todo par texto/fondo usado cumple WCAG AA (4.5:1) en ambos temas; lo comprueba `
 
 ### 2.6. Voz del contenido
 * Primera persona y frases que diría una persona. Nada de fórmulas de CV en el cuerpo de la página ("tiempo completo", "único responsable", listas de palabras clave como eyebrow).
+* Español neutro de América Latina, con tono peruano: nada de términos ni giros peninsulares (nada de "ordenador", "coger", "dar de alta" por crear una cuenta, ni el pretérito perfecto para un pasado cerrado tipo "¿dónde has trabajado?"). Se dice "computadora", "teléfono/celular", "trabajaste", "pantalla" e "interfaz". ("Apps móviles" y "móvil" como adjetivo sí son de uso normal en Perú.)
 * La única fórmula de estado permitida es la pill de disponibilidad (`availability` en `profile.yaml`).
 * Los datos (cifras, fechas, stack) salen del CV y de los repos, y no se inventan. Si falta un dato, no se muestra.
 
@@ -115,13 +116,13 @@ Cualquier componente interactivo **debe** contemplar los siguientes estados visu
 * Sin imagen de fondo, retrato ni animación. El HTML del servidor trae siempre la lente `all`.
 
 ### 3.3. Navegación
-* Header: monograma `kc` (28×28, `--primary` con `--on-primary`, Label Mono, `radius-sm`) + nombre · `Trabajo`, `Stack`, `CV.pdf` (Body Regular en `--text-secondary`) · cambio de idioma `ES/EN` (conserva el ancla) · botón de tema (Ghost / Icono, `aria-pressed`) · botón primario `Escribirme` (mailto).
+* Header: monograma `kc` (28×28, `--primary` con `--on-primary`, Label Mono, `radius-sm`) + nombre · `Trabajo`, `Stack`, `CV.pdf` (Body Regular en `--text-secondary`) · cambio de idioma `ES/EN` (conserva el ancla) · botón de tema (Ghost / Icono, `aria-pressed`) · botón primario `Escríbeme` (mailto).
 * Bajo 720px los enlaces y controles envuelven en una segunda línea; no hay drawer.
-* Orden de la página: Header · Hero (con panel de lentes) · Proyectos · Ahora estoy aprendiendo · Experiencia y formación · Stack · Contacto · Footer · botón flotante "Pregúntale".
+* Orden de la página: Header · Hero (con panel de lentes) · Proyectos · Ahora estoy aprendiendo · Experiencia y formación · Stack · Contacto · Footer · botón flotante "Pregúntame".
 
 ### 3.4. Panel de lentes
 * Contenedor `--bg-surface`, borde `--border-subtle`, `radius-lg`, padding 10px. Kicker "Estoy contratando para…" en Label Mono `--text-secondary`.
-* Cinco botones `<button>` en este orden: all, AI Engineer, Full stack, DevOps, Mobile (Flutter). Cada uno: etiqueta (15px, 600), contador "N casos" (Chip Mono) e hint (Caption). Alto mínimo 44px, `radius-md`, `aria-pressed`.
+* Cinco botones `<button>` en este orden: all, AI Engineer, Full stack, DevOps, Apps móviles (Flutter). Cada uno: etiqueta (15px, 600), contador "N casos" (Chip Mono) e hint (Caption). Alto mínimo 44px, `radius-md`, `aria-pressed`.
 * Activo: fondo `--primary`, texto `--on-primary`. Inactivo: transparente con hover en `--bg-elevated`.
 * Sin JavaScript el panel no se muestra (nada de controles inertes).
 
@@ -134,12 +135,14 @@ Cualquier componente interactivo **debe** contemplar los siguientes estados visu
 
 ### 3.6. Secciones de contenido
 * **Ahora estoy aprendiendo:** lista corta (máx. 5) con fecha en Label Mono `--text-secondary` y texto en Body Large; enlace opcional. Si la lista está vacía, la sección no se renderiza.
-* **Experiencia y formación:** línea de tiempo compacta: periodo `sep 2023 – sep 2026` / `Sep 2023 – Sep 2026` en Label Mono `--text-secondary`, rol (Heading 3), empresa en `--primary`, viñetas en primera persona. Debajo, formación y certificaciones como lista breve.
+* **Experiencia (formato CV):** cada puesto se lee como una entrada de CV, no como un párrafo: riel vertical `--border-subtle` con punto `--primary` por puesto; columna de fechas a la izquierda (periodo `sep 2023 – sep 2026` / `Sep 2023 – Sep 2026` en Label Mono `--primary` y ubicación debajo en `--text-secondary`), rol en Heading 2 con peso 600, empresa en `--primary` con peso 600, y viñetas de logros en primera persona. En móvil las fechas van encima del rol, en una sola columna.
+* **Formación:** subtítulo en Heading 3 y una línea por ítem: grado en peso 600 y escuela en `--text-secondary`, periodo al inicio en Label Mono.
+* **Certificaciones (destacadas, nunca mezcladas en la lista de formación):** subtítulo en Heading 3 y rejilla de tarjetas (`--bg-surface`, borde `--border-subtle`, `radius-md`, 2 columnas en escritorio y 1 en móvil): arriba, icono de medalla en trazo + emisor en Label Mono `--primary` con peso 600 y chip de año (`--primary-soft`); debajo, el título en Body. Las certificaciones son un logro visible, no una línea más.
 * **Stack:** etiqueta "Stack · <lente>" en Label Mono `--text-secondary` y chips (14px, `--bg-surface`, borde `--border-subtle`, `radius-sm`) de la lente activa.
-* **Contacto:** en claro, fondo `--primary` con `--on-primary`; en oscuro, `--bg-elevated` con `--text-primary`. Título, una frase, email (enlace `mailto`, texto seleccionable), LinkedIn, GitHub y Medium, y la línea discreta de ubicación e idiomas. `radius-lg`.
+* **Contacto:** en claro, fondo `--primary` con `--on-primary`; en oscuro, `--bg-elevated` con `--text-primary`. Título, una frase y canales como píldoras con icono SVG de trazo (`currentColor`, 20px, `aria-hidden="true"`) + etiqueta: sobre para el email (texto grande y seleccionable, el icono va en un círculo con borde `currentColor`), LinkedIn, GitHub y Medium en píldoras de borde `currentColor` y radio completo; la línea de ubicación e idiomas lleva un pin discreto. Los iconos destacan sin colores nuevos. `radius-lg`.
 * **Footer:** `--bg-base` con borde superior `--border-subtle`, nombre y año.
 
-### 3.7. "Pregúntale" (opcional)
+### 3.7. "Pregúntame" (opcional)
 * Botón flotante abajo a la derecha: pill `--primary` / `--on-primary`, alto 48px, borde de 1px `--border-subtle` en lugar de sombra.
 * Panel: `--bg-surface`, borde `--border-subtle`, `radius-lg`, ancho 330px (máx. `100vw - 48px`). Título, una frase, preguntas sugeridas que enlazan a secciones y un enlace `mailto` de respaldo.
 * Usa el atributo HTML `popover`: abre y cierra con el botón, `Escape` o un clic fuera, y el foco vuelve al botón, también sin JavaScript. Seguir una pregunta sugerida cierra el panel. Nunca tapa el contenido de forma permanente.
