@@ -20,10 +20,10 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--bg-base);
-  color: var(--text-primary);
+  background: var(--paper);
+  color: var(--ink);
   font-family: var(--font-sans);
-  font-size: var(--text-body-lg);
+  font-size: var(--text-body);
   line-height: var(--leading-body);
   -webkit-font-smoothing: antialiased;
 }
@@ -45,7 +45,7 @@ ol {
 }
 
 a {
-  color: var(--primary);
+  color: var(--ink);
   text-underline-offset: 0.2em;
 }
 
@@ -88,9 +88,9 @@ button {
   top: var(--space-md);
   z-index: 20;
   padding: var(--space-sm) var(--space-md);
-  border-radius: var(--radius-md);
-  background: var(--primary);
-  color: var(--on-primary);
+  border-radius: var(--radius-button);
+  background: var(--ink);
+  color: var(--text-on-ink);
   font-weight: 600;
   transform: translateY(-200%);
 }
@@ -99,24 +99,22 @@ button {
   transform: none;
 }
 
-.label-mono {
-  font-family: var(--font-mono);
+.label {
   font-size: var(--text-label);
   font-weight: 500;
-  line-height: 1.4;
-  color: var(--text-secondary);
+  line-height: var(--leading-label);
+  color: var(--text-4);
 }
 
 .section {
-  padding-block: var(--space-2xl);
-  border-top: 1px solid var(--border-subtle);
+  padding-block: var(--space-3xl);
 }
 
 .section-title {
-  font-size: var(--text-h2);
-  font-weight: 600;
-  line-height: var(--leading-heading);
-  letter-spacing: var(--tracking-h2);
+  font-size: var(--text-section-title);
+  font-weight: 800;
+  line-height: var(--leading-section-title);
+  letter-spacing: var(--tracking-section-title);
   margin-bottom: var(--space-lg);
 }
 
@@ -128,9 +126,9 @@ button {
   min-height: var(--touch-min);
   padding: 0 var(--space-md);
   border: 0;
-  border-radius: var(--radius-md);
-  background: var(--primary);
-  color: var(--on-primary);
+  border-radius: var(--radius-button);
+  background: var(--ink);
+  color: var(--text-on-ink);
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
@@ -146,15 +144,15 @@ button {
   justify-content: center;
   width: var(--touch-min);
   height: var(--touch-min);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--line);
   border-radius: var(--radius-md);
-  background: var(--bg-surface);
-  color: var(--text-primary);
+  background: var(--paper);
+  color: var(--ink);
   cursor: pointer;
 }
 
 .btn-icon:hover {
-  background: var(--bg-elevated);
+  background: var(--line);
 }
 
 /* Controls that only work with JavaScript stay out of the page without it (no inert controls). */
