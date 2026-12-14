@@ -5,26 +5,31 @@ publicado en <https://kharoldcanova.github.io>. Es un sitio estático en
 Astro, bilingüe (español en `/`, inglés en `/en/`), con HTML real y sin
 framework en el cliente para las secciones estáticas.
 
-La pieza central es la "lente del reclutador": el visitante elige un perfil
-(`all`, `ai`, `fullstack`, `devops`, `mobile`) y la página cambia el texto
-principal, las cifras, los proyectos destacados y la lista de stack. Sin
-JavaScript la página se lee completa con la lente `all`.
+El diseño es el concepto **K "Origen"**: base blanco y negro, ilustraciones
+en tinta y un único acento de color vívido por visita. El acento se elige
+entre cuatro (azul, naranja, verde, rojo) antes del primer pintado o se
+recupera el elegido por el visitante; sin JavaScript, el acento es azul y
+la página se lee completa.
 
 ## Stack
 
 - **Astro 7** con TypeScript estricto, salida estática e i18n (`es` por
   defecto, `en`).
-- **Islas mínimas** solo donde hacen falta: el selector de lente, el botón
-  de tema y el panel "Pregúntame". Nada de framework en el cliente; el
-  JavaScript total debe quedar por debajo de 50 KB con gzip (lo revisa
+- **Islas mínimas** solo donde hacen falta: el script inline del acento y
+  los swatches "Color de hoy" del header. Nada de framework en el cliente;
+  el JavaScript total debe quedar por debajo de 50 KB con gzip (lo revisa
   `npm run build`).
 - **Vitest** para `scripts/` y `src/lib/`, **Playwright** contra el build
-  para la página en ambos idiomas, temas y anchos de pantalla.
+  para la página en ambos idiomas, acentos y anchos de pantalla.
 - Node `>=22.23.4`.
 
 El diseño vive en [DESIGN.md](DESIGN.md) y sus tokens en
 `src/styles/tokens.css`: no se ponen colores, sombras ni radios nuevos
-fuera de ahí (lo revisa `npm run check`).
+fuera de ahí (lo revisa `npm run check`). El brief y el mockup del
+concepto están en [`docs/design/k-origen/`](docs/design/k-origen/): el
+mockup es solo referencia de layout, textos, tamaños y colores, y nunca
+se copia al sitio; las ilustraciones se sirven desde `src/assets/` con el
+componente `Image` de Astro, en su proporción natural.
 
 ## Comandos
 
@@ -56,32 +61,34 @@ de tres fuentes:
    los últimos 12 meses (`maxAgeMonths` en `content/overrides.yaml`).
    Título = nombre del repo; resumen = descripción "About" (el mismo texto
    en `es` y `en` si no hay traducción); stack = lenguajes y topics;
-   lentes = topics según la tabla de `scripts/lens-map.mjs`. Un repo sin
-   lente mapeada aparece solo en `all`.
+   roles = topics según la tabla de `scripts/roles-map.mjs`. Los roles son
+   solo la etiqueta de la tarjeta destacada: nunca filtran la página. Un
+   repo sin rol mapeado aparece igual, sin etiqueta.
 2. **`content/overrides.yaml`** — la curación de esos repos, en un solo
    archivo: `hide` oculta repos por nombre, y `repos` lleva una entrada
    por repo con los campos a reemplazar (`featured`, `order`, `big`,
-   `bigLabel`, `summary`, `lenses`, `stack`, `links`, …). Una entrada
+   `bigLabel`, `summary`, `roles`, `links`, `icon`, …). Una entrada
    también trae un repo que no pasaría los filtros (por ejemplo, uno
    viejo).
 3. **`content/projects.yaml`** — trabajos sin repo público, y
-   **`content/profile.yaml`** — identidad, lentes con sus cifras y stack,
-   experiencia, educación, certificaciones, "ahora aprendiendo",
-   contacto, SEO y textos de la interfaz.
+   **`content/profile.yaml`** — identidad, la introducción y la cifra del
+   banner, las habilidades de "¿Qué es lo que puedo hacer?", la
+   trayectoria de "Mi camino", contacto, SEO y textos de la interfaz
+   (incluidos los nombres de los acentos y los textos de las imágenes).
 
 ### Agregar o curar un proyecto
 
 - **Proyecto nuevo con repo:** hazlo público y ponle descripción
   (`gh repo edit --description "..."`). Aparece en el siguiente build o en
-  el de cada noche; los topics deciden sus lentes.
+  el de cada noche; los topics deciden sus roles.
 - **Cambiar cómo se ve:** edita su entrada en `content/overrides.yaml` (a
   mano, con Pages CMS, o con el comando `/portfolio-add`, ver abajo).
 - **Ocultar un repo:** agrega su nombre a `hide`.
 - **Trabajo sin repo público:** agrégalo a `content/projects.yaml`.
 
-El build falla si una lente no existe, si `overrides.yaml` nombra un repo
-que no existe o si un campo `{ es, en }` está incompleto. Una descripción
-de GitHub sin traducir no es un error.
+El build falla si un rol o un icono no existe, si `overrides.yaml` nombra
+un repo que no existe o si un campo `{ es, en }` está incompleto. Una
+descripción de GitHub sin traducir no es un error.
 
 ### Pages CMS y `/portfolio-add`
 
@@ -117,13 +124,20 @@ sin revisar el destino del despliegue.
 
 ## Notas
 
-- El modo oscuro se activa con el botón, se guarda en `localStorage` y lo
-  aplica un script inline antes de pintar (sin parpadeo). Nunca sigue
-  `prefers-color-scheme` de forma automática.
+- El tema es siempre claro: no hay modo oscuro. Lo único que cambia entre
+  visitas es el acento: un script inline en `<head>` aplica el guardado
+  en `localStorage` (con try/catch) o uno al azar entre los cuatro,
+  antes del primer pintado y sin parpadeo; los swatches del header lo
+  cambian y guardan la elección (`aria-pressed`). Con
+  `prefers-reduced-motion` no hay transición de color.
+- El contraste de cada acento está verificado en `DESIGN.md` 2.1:
+  `--accent` como texto solo a 48px o más (el nombre), `--accent-ink`
+  para texto pequeño, `--on-accent` sobre el relleno de acento y
+  `--accent-on-dark` sobre tinta.
 - El SEO es obligatorio: texto HTML real, `title`/`description` por
   idioma, Open Graph, pares `hreflang`, `sitemap.xml`, `robots.txt` y
   JSON-LD `Person` desde `profile.yaml`.
-- "Pregúntame" es solo interfaz (preguntas sugeridas con enlace `mailto`
-  de respaldo); su backend queda fuera de alcance por ahora.
+- El panel "Pregúntame" no forma parte del concepto K y no se renderiza;
+  su backend queda fuera de alcance por ahora.
 - El sitio anterior en Flutter quedó marcado con el tag `flutter-final`
-  en el repo `kharoldcanova/kharold-canova`.
+  en el repo `kharoldcanova/kharoldcanova`.
