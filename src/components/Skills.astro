@@ -1,0 +1,113 @@
+---
+import { getProfile, getUi, type Locale } from '../lib/content';
+import StrokeIcon from './StrokeIcon.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const profile = getProfile(locale);
+const ui = getUi(locale);
+---
+
+<section id="hago" class="skills">
+  <div class="container skills-inner">
+    <h2 class="skills-title">{ui.sections.skills}</h2>
+    <ul class="skills-grid">
+      {
+        profile.skills.map((skill) => (
+          <li class="skill-item">
+            <div class="skill-circle">
+              <StrokeIcon name={skill.icon} size={64} />
+            </div>
+            <h3 class="skill-name">{skill.title}</h3>
+            <p class="skill-text">{skill.text}</p>
+            <span class="skill-tools">{skill.tools}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .skills {
+    background: var(--ink);
+    color: var(--text-on-ink);
+  }
+
+  .skills-inner {
+    padding-block: 112px;
+  }
+
+  .skills-title {
+    margin: 0 0 64px;
+    text-align: center;
+    font-size: var(--text-section-title);
+    font-weight: 800;
+    line-height: var(--leading-section-title);
+    letter-spacing: var(--tracking-section-title);
+  }
+
+  .skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px var(--space-lg);
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .skill-item {
+    flex: 1 1 240px;
+    max-width: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 18px;
+  }
+
+  .skill-circle {
+    width: 160px;
+    height: 160px;
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .skill-name {
+    margin: 0;
+    font-size: var(--text-h3);
+    font-weight: 700;
+    line-height: var(--leading-heading);
+  }
+
+  .skill-text {
+    margin: 0;
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+    color: var(--text-on-ink-2);
+  }
+
+  .skill-tools {
+    font-size: var(--text-label);
+    line-height: 1.6;
+    color: var(--text-on-ink-3);
+  }
+
+  @media (max-width: 600px) {
+    .skills-inner {
+      padding-block: 72px;
+    }
+
+    .skills-title {
+      margin-bottom: 48px;
+    }
+  }
+</style>

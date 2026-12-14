@@ -8,7 +8,6 @@ import '@fontsource/poppins/800.css';
 import '@fontsource/poppins/900.css';
 import '../styles/tokens.css';
 import '../styles/global.css';
-import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import Seo from '../components/Seo.astro';
 import { getUi, type Locale } from '../lib/content';
@@ -22,20 +21,27 @@ const ui = getUi(locale);
 ---
 
 <!doctype html>
-<html lang={locale}>
+<html lang={locale} data-accent="azul">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- Before first paint: mark JS as available and apply a stored dark choice (light by default). -->
+    <!-- Before first paint: JS is available, and the accent is the stored choice or a random one (azul is the no-JS default). -->
     <script is:inline>
       (() => {
         const root = document.documentElement;
         root.classList.add('js');
+        const valid = /** @type {string[]} */ (['azul', 'naranja', 'verde', 'rojo']);
+        let stored = /** @type {string | null} */ (null);
         try {
-          if (localStorage.getItem('theme') === 'dark') root.setAttribute('data-theme', 'dark');
+          stored = localStorage.getItem('kc-accent');
         } catch {
-          // Storage unavailable: stay light.
+          // Storage unavailable: fall through to a random accent for this visit.
         }
+        const chosen =
+          stored !== null && valid.includes(stored)
+            ? stored
+            : (valid[Math.floor(Math.random() * 4)] ?? 'azul');
+        root.setAttribute('data-accent', chosen);
       })();
     </script>
     <Seo locale={locale} />
@@ -44,6 +50,5 @@ const ui = getUi(locale);
     <a class="skip-link" href="#main">{ui.skipLink}</a>
     <Header locale={locale} />
     <slot />
-    <Footer locale={locale} />
   </body>
 </html>

@@ -1,0 +1,133 @@
+---
+import { Image } from 'astro:assets';
+import wide from '../assets/ink-wide-hd.jpg';
+import { getProfile, getUi, type Locale } from '../lib/content';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const profile = getProfile(locale);
+const ui = getUi(locale);
+---
+
+{
+  profile.path.length > 0 && (
+    <section id="trayectoria" class="path">
+      <div class="container path-inner">
+        <div class="path-image">
+          <Image
+            src={wide}
+            alt={ui.images.wideAlt}
+            class="wide-image"
+            widths={[480, 720, 1024, 1368, 2052]}
+            sizes="(max-width: 600px) 100vw, (max-width: 1000px) 60vw, 620px"
+          />
+        </div>
+        <div class="path-body">
+          <h2 class="path-title">{ui.sections.path}</h2>
+          {profile.path.map((row) => (
+            <div class="path-row">
+              <span class="path-year">{row.year}</span>
+              <div class="path-texts">
+                <strong class="path-row-title">{row.title}</strong>
+                <span class="path-row-text">{row.text}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .path-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 56px;
+    padding-block: 112px;
+  }
+
+  .path-image {
+    flex: 1 1 460px;
+    min-width: 0;
+  }
+
+  .wide-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+  }
+
+  .path-body {
+    flex: 1 1 520px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .path-title {
+    margin: 0 0 var(--space-lg);
+    font-size: var(--text-section-title);
+    font-weight: 800;
+    line-height: var(--leading-section-title);
+    letter-spacing: var(--tracking-section-title);
+  }
+
+  .path-row {
+    display: flex;
+    gap: 20px;
+    padding: 18px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .path-year {
+    flex: 0 0 72px;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: var(--leading-body);
+    color: var(--accent-ink);
+    transition: color var(--motion-duration) var(--motion-curve);
+  }
+
+  .path-texts {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .path-row-title {
+    font-size: 18px;
+    line-height: var(--leading-body);
+    color: var(--ink);
+  }
+
+  .path-row-text {
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+    color: var(--text-3);
+  }
+
+  @media (max-width: 600px) {
+    .path-inner {
+      padding-block: 72px;
+      gap: var(--space-xl);
+    }
+
+    .path-row {
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .path-year {
+      flex-basis: auto;
+    }
+  }
+</style>

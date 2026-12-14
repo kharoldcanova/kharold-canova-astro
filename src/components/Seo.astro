@@ -12,9 +12,9 @@ const { locale } = Astro.props;
 const profile = getProfile(locale);
 const site = Astro.site ?? new URL('https://kharoldcanova.github.io');
 const canonical = new URL(localePath(locale), site).href;
-// One image for both languages (DESIGN.md 3.8), made by `npm run social-preview`.
+// One image for both languages (DESIGN.md 3.9), made by `npm run social-preview`.
 const image = new URL('/social-preview.png', site).href;
-const sameAs = [profile.contact.github, profile.contact.linkedin, profile.contact.medium].filter(Boolean);
+const sameAs = [profile.contact.github, profile.contact.linkedin];
 
 const person = {
   '@context': 'https://schema.org',
@@ -23,7 +23,7 @@ const person = {
   jobTitle: profile.jobTitles,
   email: `mailto:${profile.contact.email}`,
   url: canonical,
-  homeLocation: { '@type': 'Place', name: profile.location },
+  homeLocation: { '@type': 'Place', name: profile.contact.location },
   sameAs,
 };
 // Escape `<` so no text can close the <script> element early.

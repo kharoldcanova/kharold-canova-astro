@@ -99,62 +99,6 @@ button {
   transform: none;
 }
 
-.label {
-  font-size: var(--text-label);
-  font-weight: 500;
-  line-height: var(--leading-label);
-  color: var(--text-4);
-}
-
-.section {
-  padding-block: var(--space-3xl);
-}
-
-.section-title {
-  font-size: var(--text-section-title);
-  font-weight: 800;
-  line-height: var(--leading-section-title);
-  letter-spacing: var(--tracking-section-title);
-  margin-bottom: var(--space-lg);
-}
-
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-sm);
-  min-height: var(--touch-min);
-  padding: 0 var(--space-md);
-  border: 0;
-  border-radius: var(--radius-button);
-  background: var(--ink);
-  color: var(--text-on-ink);
-  font-weight: 600;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.btn-primary:hover {
-  text-decoration: underline;
-}
-
-.btn-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--touch-min);
-  height: var(--touch-min);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  background: var(--paper);
-  color: var(--ink);
-  cursor: pointer;
-}
-
-.btn-icon:hover {
-  background: var(--line);
-}
-
 /* Controls that only work with JavaScript stay out of the page without it (no inert controls). */
 html:not(.js) [data-needs-js] {
   display: none !important;

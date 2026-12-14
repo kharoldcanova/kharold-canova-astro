@@ -1,0 +1,245 @@
+---
+import { getFeaturedProjects, getRestProjects, getUi, type Locale } from '../lib/content';
+import StrokeIcon from './StrokeIcon.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ui = getUi(locale);
+const featured = getFeaturedProjects(locale);
+const rest = getRestProjects(locale);
+---
+
+<section id="proyectos" class="projects">
+  <div class="container projects-inner">
+    <h2 class="projects-title">{ui.sections.projects}</h2>
+    <p class="projects-subtitle">{ui.sections.projectsSubtitle}</p>
+    <div class="cards">
+      {
+        featured.map((project) => (
+          <article class="project-card">
+            <div class="project-circle">
+              <StrokeIcon name={project.icon} size={56} />
+            </div>
+            {project.rolesLabel && <span class="project-roles">{project.rolesLabel}</span>}
+            <h3 class="project-name">{project.title}</h3>
+            <p class="project-summary">{project.summary}</p>
+            {project.big && (
+              <div class="project-figure">
+                <span class="figure-value">{project.big}</span>
+                {project.bigLabel && <span class="figure-label">{project.bigLabel}</span>}
+              </div>
+            )}
+            {project.href && (
+              <a class="btn-project" href={project.href}>
+                {ui.buttons.openProject}
+              </a>
+            )}
+          </article>
+        ))
+      }
+    </div>
+    {
+      rest.length > 0 && (
+        <div class="also-row">
+          <span class="also-label">{ui.buttons.also}</span>
+          {rest.map((project) =>
+            project.href ? (
+              <a class="also-pill" href={project.href}>
+                {project.title}
+                <span class="pill-phrase"> · {project.summary}</span>
+              </a>
+            ) : (
+              <span class="also-pill">
+                {project.title}
+                <span class="pill-phrase"> · {project.summary}</span>
+              </span>
+            ),
+          )}
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .projects {
+    background: var(--accent);
+    color: var(--on-accent);
+    transition: background var(--motion-duration) var(--motion-curve);
+  }
+
+  .projects-inner {
+    padding-block: 112px;
+  }
+
+  .projects-title {
+    margin: 0 0 var(--space-md);
+    text-align: center;
+    font-size: var(--text-section-title);
+    font-weight: 800;
+    line-height: var(--leading-section-title);
+    letter-spacing: var(--tracking-section-title);
+  }
+
+  .projects-subtitle {
+    margin: 0 auto 64px;
+    text-align: center;
+    font-size: var(--text-body-lg);
+    line-height: var(--leading-body);
+    max-width: 560px;
+  }
+
+  .cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-lg);
+  }
+
+  .project-card {
+    flex: 1 1 340px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-md);
+    padding: 36px 32px;
+    border-radius: var(--radius-card);
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .project-circle {
+    width: 120px;
+    height: 120px;
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent);
+    color: var(--on-accent);
+    transition:
+      background var(--motion-duration) var(--motion-curve),
+      color var(--motion-duration) var(--motion-curve);
+  }
+
+  .project-roles {
+    font-size: var(--text-label);
+    font-weight: 600;
+    line-height: var(--leading-label);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-4);
+  }
+
+  .project-name {
+    margin: 0;
+    font-size: var(--text-project-name);
+    font-weight: 800;
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-project-name);
+  }
+
+  .project-summary {
+    margin: 0;
+    font-size: var(--text-body-lg);
+    line-height: var(--leading-body);
+    color: var(--text-2);
+  }
+
+  .project-figure {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .figure-value {
+    font-size: var(--text-figure);
+    font-weight: 800;
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-figure);
+    color: var(--ink);
+  }
+
+  .figure-label {
+    font-size: var(--text-caption);
+    line-height: var(--leading-caption);
+    color: var(--text-4);
+  }
+
+  .btn-project {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 50px;
+    min-width: 180px;
+    padding: 0 22px;
+    margin-top: 4px;
+    border-radius: var(--radius-md);
+    background: var(--ink);
+    color: var(--text-on-ink);
+    font-size: var(--text-body);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .btn-project:hover {
+    text-decoration: underline;
+  }
+
+  .also-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 40px;
+  }
+
+  .also-label {
+    font-size: var(--text-body);
+    font-weight: 600;
+    margin-right: 6px;
+  }
+
+  .also-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: var(--touch-min);
+    padding: 0 18px;
+    border-radius: var(--radius-full);
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .also-pill:hover {
+    text-decoration: underline;
+  }
+
+  .pill-phrase {
+    font-weight: 400;
+    color: var(--text-4);
+  }
+
+  @media (max-width: 600px) {
+    .projects-inner {
+      padding-block: 72px;
+    }
+
+    .projects-subtitle {
+      margin-bottom: 48px;
+    }
+  }
+</style>

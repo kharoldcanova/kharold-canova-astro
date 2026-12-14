@@ -1,0 +1,215 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../assets/ink-portrait-hd.jpg';
+import { boldParts, getProfile, getUi, type Locale } from '../lib/content';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const profile = getProfile(locale);
+const ui = getUi(locale);
+const nameWords = profile.name.toUpperCase().split(' ');
+---
+
+<section id="top" class="banner">
+  <div class="container banner-inner">
+    <div class="banner-copy">
+      <span class="availability"><span class="availability-dot" aria-hidden="true"></span>{profile.availability}</span>
+      <h1 class="hero-name">
+        {nameWords.map((word, index) => <>{index > 0 && <br />}{word}</>)}
+      </h1>
+      <p class="hero-intro">
+        {
+          boldParts(profile.hero.intro).map((part) =>
+            part.strong ? <strong>{part.text}</strong> : part.text,
+          )
+        }
+      </p>
+      <div class="hero-actions">
+        <a class="btn-ink" href={profile.cv}>{ui.buttons.downloadCv}</a>
+        <a class="btn-accent" href={profile.contact.linkedin}>{ui.buttons.linkedin}</a>
+        <a class="btn-accent" href={profile.contact.github}>{ui.buttons.github}</a>
+      </div>
+    </div>
+    <div class="portrait-wrap">
+      <Image
+        src={portrait}
+        alt={ui.images.portraitAlt}
+        class="portrait"
+        widths={[360, 480, 720, 1024]}
+        sizes="(max-width: 600px) 480px, 480px"
+      />
+      <div class="stat-card">
+        <span class="stat-value">{profile.hero.stat.value}</span>
+        <span class="stat-label">{profile.hero.stat.label}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .banner-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: var(--space-xl);
+  }
+
+  .banner-copy {
+    flex: 999 1 620px;
+    min-width: 0;
+    padding: 88px 0 72px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 28px;
+  }
+
+  .availability {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--ink);
+    border: 1.5px solid var(--ink);
+    border-radius: var(--radius-full);
+    padding: 8px 16px;
+  }
+
+  .availability-dot {
+    width: 9px;
+    height: 9px;
+    flex: none;
+    border-radius: var(--radius-full);
+    background: var(--accent);
+    transition: background var(--motion-duration) var(--motion-curve);
+  }
+
+  .hero-name {
+    margin: 0;
+    font-size: var(--text-hero-name);
+    font-weight: 300;
+    line-height: var(--leading-hero-name);
+    letter-spacing: var(--tracking-hero-name);
+    color: var(--accent);
+    text-transform: uppercase;
+    transition: color var(--motion-duration) var(--motion-curve);
+  }
+
+  .hero-intro {
+    margin: 0;
+    font-size: var(--text-lead);
+    line-height: var(--leading-lead);
+    max-width: 620px;
+    color: var(--text-2);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .btn-ink,
+  .btn-accent {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 60px;
+    padding: 0 32px;
+    border-radius: var(--radius-button);
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .btn-ink {
+    background: var(--ink);
+    color: var(--text-on-ink);
+  }
+
+  .btn-accent {
+    padding-inline: 28px;
+    background: var(--accent);
+    color: var(--on-accent);
+    transition:
+      background var(--motion-duration) var(--motion-curve),
+      color var(--motion-duration) var(--motion-curve);
+  }
+
+  .btn-ink:hover,
+  .btn-accent:hover {
+    text-decoration: underline;
+  }
+
+  .portrait-wrap {
+    flex: 1 1 360px;
+    min-width: 0;
+    max-width: 480px;
+    margin-inline: auto;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding-top: var(--space-xl);
+  }
+
+  .portrait {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 820px;
+    aspect-ratio: 1 / 2;
+    object-fit: contain;
+    object-position: center bottom;
+  }
+
+  .stat-card {
+    position: absolute;
+    left: -16px;
+    bottom: 48px;
+    min-width: 220px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 18px 22px;
+    border-radius: var(--radius-button);
+    background: var(--ink);
+    color: var(--text-on-ink);
+  }
+
+  .stat-value {
+    font-size: var(--text-stat);
+    font-weight: 800;
+    letter-spacing: var(--tracking-figure);
+    line-height: 1;
+    color: var(--accent-on-dark);
+    transition: color var(--motion-duration) var(--motion-curve);
+  }
+
+  .stat-label {
+    font-size: var(--text-caption);
+    line-height: var(--leading-caption);
+    color: var(--text-on-ink-2);
+  }
+
+  @media (max-width: 600px) {
+    .banner-copy {
+      padding: 48px 0 32px;
+      gap: var(--space-lg);
+    }
+
+    .portrait-wrap {
+      padding-top: 0;
+    }
+
+    .stat-card {
+      left: 0;
+      bottom: 24px;
+    }
+  }
+</style>

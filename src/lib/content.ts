@@ -1,6 +1,6 @@
 // Typed, localized access to src/data/content.json. Components read content only through this module.
 import type { z } from 'zod';
-import { contentSchema, ICONS } from '../../scripts/schema.mjs';
+import { ACCENT_IDS, contentSchema, ICONS } from '../../scripts/schema.mjs';
 import raw from '../data/content.json';
 
 export type Locale = 'es' | 'en';
@@ -112,4 +112,4 @@ export function getRestProjects(locale: Locale): Project[] {
   return getProjects(locale).filter((project) => !project.featured);
 }
 
-export { ICONS };
+export { ACCENT_IDS, ICONS };

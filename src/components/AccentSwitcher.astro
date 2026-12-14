@@ -1,0 +1,115 @@
+---
+// "Color de hoy" swatches (DESIGN.md 3.4). Only visible with JavaScript:
+// the wrapper carries data-needs-js and global.css hides it under html:not(.js).
+import { ACCENT_IDS, getUi, type Locale } from '../lib/content';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ui = getUi(locale);
+---
+
+<div class="accent-switcher" data-needs-js>
+  <span class="accent-label">{ui.accent.label}</span>
+  {
+    ACCENT_IDS.map((id) => (
+      <button
+        type="button"
+        class="accent-swatch"
+        data-accent-button={id}
+        aria-label={`${ui.accent.usePrefix} ${ui.accent.names[id]}`}
+        aria-pressed={id === 'azul' ? 'true' : 'false'}
+      >
+        <span class="swatch-circle" aria-hidden="true"></span>
+      </button>
+    ))
+  }
+</div>
+
+<script>
+  const VALID = ['azul', 'naranja', 'verde', 'rojo'];
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-accent-button]')];
+
+  function syncPressed() {
+    const current = document.documentElement.getAttribute('data-accent');
+    for (const button of buttons) {
+      button.setAttribute('aria-pressed', String(button.dataset.accentButton === current));
+    }
+  }
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      const value = button.dataset.accentButton;
+      if (!value || !VALID.includes(value)) return;
+      document.documentElement.setAttribute('data-accent', value);
+      syncPressed();
+      try {
+        localStorage.setItem('kc-accent', value);
+      } catch {
+        // Storage unavailable: the accent still applies for this visit.
+      }
+    });
+  }
+
+  // The pre-paint script may have chosen a random accent; reflect it on the buttons.
+  syncPressed();
+</script>
+
+<style>
+  .accent-switcher {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding-left: var(--space-sm);
+    border-left: 1px solid var(--line-strong);
+  }
+
+  .accent-label {
+    font-size: var(--text-label);
+    line-height: var(--leading-label);
+    color: var(--text-4);
+  }
+
+  .accent-swatch {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--touch-min);
+    height: var(--touch-min);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .swatch-circle {
+    display: block;
+    width: 22px;
+    height: 22px;
+    border-radius: var(--radius-full);
+    border: 2px solid var(--paper);
+    outline: 1px solid var(--line-strong);
+  }
+
+  .accent-swatch[data-accent-button='azul'] .swatch-circle {
+    background: var(--swatch-azul);
+  }
+
+  .accent-swatch[data-accent-button='naranja'] .swatch-circle {
+    background: var(--swatch-naranja);
+  }
+
+  .accent-swatch[data-accent-button='verde'] .swatch-circle {
+    background: var(--swatch-verde);
+  }
+
+  .accent-swatch[data-accent-button='rojo'] .swatch-circle {
+    background: var(--swatch-rojo);
+  }
+
+  .accent-swatch[aria-pressed='true'] .swatch-circle {
+    outline: 2px solid var(--ink);
+  }
+</style>
