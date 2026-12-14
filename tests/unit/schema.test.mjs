@@ -34,9 +34,9 @@ describe('valid files', () => {
 describe('missing translation', () => {
   it('names the file, the entry and the language in profile.yaml', () => {
     const profile = loadYaml('content/profile.yaml');
-    delete profile.experience[0].role.en;
+    delete profile.skills[0].title.en;
     expect(errorsOf(() => validate('profile', profile, 'content/profile.yaml'))).toEqual([
-      'content/profile.yaml: experience[Mil Mujeres Legal Services].role.en: missing the English (en) text',
+      'content/profile.yaml: skills[phone].title.en: missing the English (en) text',
     ]);
   });
 
@@ -58,11 +58,17 @@ describe('missing translation', () => {
 });
 
 describe('other invalid content', () => {
-  it('rejects an unknown lens and names the entry and the lens', () => {
+  it('rejects an unknown role and names the entry and the role', () => {
     const projects = loadYaml('content/projects.yaml');
-    projects[1].lenses = ['devops', 'backend'];
+    projects[1].roles = ['devops', 'backend'];
     const [message] = errorsOf(() => validate('projects', projects, 'content/projects.yaml'));
-    expect(message).toContain('content/projects.yaml: [it-automation].lenses[1]: unknown value "backend"');
+    expect(message).toContain('content/projects.yaml: [it-automation].roles[1]: unknown value "backend"');
+  });
+
+  it('rejects an unknown icon key and names the entry and the icon', () => {
+    const overrides = { repos: [{ repo: 'lain', icon: 'rocket' }] };
+    const [message] = errorsOf(() => validate('overrides', overrides, 'content/overrides.yaml'));
+    expect(message).toContain('content/overrides.yaml: repos[lain].icon: unknown value "rocket"');
   });
 
   it('rejects a title given as a plain string', () => {
@@ -94,23 +100,16 @@ describe('other invalid content', () => {
     ]);
   });
 
-  it('keeps "Ahora estoy aprendiendo" to five dated items', () => {
+  it('requires the path year in both languages (Hoy / Today)', () => {
     const profile = loadYaml('content/profile.yaml');
-    const item = { date: '2026-12', text: { es: 'Algo', en: 'Something' } };
-    profile.nowLearning = Array.from({ length: 6 }, () => item);
+    profile.path[3].year = 'Hoy';
     expect(errorsOf(() => validate('profile', profile, 'content/profile.yaml'))).toEqual([
-      'content/profile.yaml: nowLearning: keep at most 5 items',
+      'content/profile.yaml: path[3].year: must be { es, en }, not a plain string',
     ]);
-    profile.nowLearning = [{ ...item, date: '2026-13' }];
-    expect(errorsOf(() => validate('profile', profile, 'content/profile.yaml'))[0]).toContain('nowLearning[2026-13].date');
-  });
-
-  it('requires the five lenses with "all" first', () => {
-    const profile = loadYaml('content/profile.yaml');
-    profile.lenses = profile.lenses.slice(1);
-    const messages = errorsOf(() => validate('profile', profile, 'content/profile.yaml'));
-    expect(messages).toContain('content/profile.yaml: lenses[ai].id: the first lens must be "all"');
-    expect(messages).toContain('content/profile.yaml: lenses: missing the "all" lens');
+    profile.path[3].year = { es: 'Hoy' };
+    expect(errorsOf(() => validate('profile', profile, 'content/profile.yaml'))).toEqual([
+      'content/profile.yaml: path[3].year.en: missing the English (en) text',
+    ]);
   });
 });
 
@@ -119,7 +118,7 @@ describe('empty values saved by Pages CMS', () => {
     const raw = {
       maxAgeMonths: 12,
       hide: [],
-      repos: [{ repo: 'lain', title: { es: '', en: '' }, big: '', lenses: [], stack: [], links: { demo: '' }, order: null }],
+      repos: [{ repo: 'lain', title: { es: '', en: '' }, big: '', roles: [], icon: '', links: { demo: '' }, order: null }],
     };
     expect(validate('overrides', raw, 'content/overrides.yaml')).toEqual({ maxAgeMonths: 12, hide: [], repos: [{ repo: 'lain' }] });
   });
@@ -133,9 +132,9 @@ describe('empty values saved by Pages CMS', () => {
 
   it('reports a required text left empty', () => {
     const projects = loadYaml('content/projects.yaml');
-    projects[0].status = '';
+    projects[0].title = '';
     expect(errorsOf(() => validate('projects', projects, 'content/projects.yaml'))).toEqual([
-      'content/projects.yaml: [mm2].status: is required',
+      'content/projects.yaml: [mm2].title: is required',
     ]);
   });
 });

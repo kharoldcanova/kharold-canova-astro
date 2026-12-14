@@ -1,20 +1,21 @@
 // One schema for every content file (design.md D3). Validation errors name the file, the entry and the field.
 import { z } from 'zod';
 
-export const LENS_IDS = /** @type {const} */ (['ai', 'fullstack', 'devops', 'mobile']);
-export const ALL_LENS_IDS = /** @type {const} */ (['all', ...LENS_IDS]);
-export const STATUSES = /** @type {const} */ (['active', 'wip', 'archived']);
-export const SECTION_IDS = /** @type {const} */ (['work', 'learning', 'experience', 'stack', 'contact']);
+export const ROLE_IDS = /** @type {const} */ (['ai', 'fullstack', 'devops', 'mobile']);
+export const ICONS = /** @type {const} */ (['phone', 'web', 'ai', 'ops', 'eye', 'db']);
+export const ACCENT_IDS = /** @type {const} */ (['azul', 'naranja', 'verde', 'rojo']);
 
-/** @typedef {(typeof LENS_IDS)[number]} Lens */
+/** @typedef {(typeof ROLE_IDS)[number]} Role */
+/** @typedef {(typeof ICONS)[number]} Icon */
+/** @typedef {(typeof ACCENT_IDS)[number]} Accent */
 
 const text = z.string().trim().min(1, 'must not be empty');
 /** Every visible text is a `{ es, en }` pair. */
 export const bilingual = z.strictObject({ es: text, en: text });
-const yearMonth = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'must be a year and month like 2026-09');
 const optionalUrl = z.union([z.literal(''), z.url()]);
 const repoName = z.string().regex(/^[A-Za-z0-9._-]+$/, 'must be a GitHub repo name');
-const lens = z.enum(LENS_IDS);
+const role = z.enum(ROLE_IDS);
+const icon = z.enum(ICONS);
 
 const links = z.strictObject({
   repo: optionalUrl.optional(),
@@ -23,20 +24,20 @@ const links = z.strictObject({
   caseStudy: optionalUrl.optional(),
 });
 
-const media = z.strictObject({ poster: optionalUrl.optional() });
-
+/**
+ * Fields a project file entry (projects.yaml or an overrides.yaml repo entry) may set.
+ * `stack` is derived from GitHub only and lives on the merged content project, not here.
+ */
 const projectFields = {
   title: bilingual,
   summary: bilingual,
   big: text.optional(),
   bigLabel: bilingual.optional(),
-  lenses: z.array(lens),
-  stack: z.array(text),
+  roles: z.array(role),
   featured: z.boolean().optional(),
   order: z.number().int().optional(),
-  status: z.enum(STATUSES),
+  icon: icon.optional(),
   links: links.optional(),
-  media: media.optional(),
 };
 
 /** @param {{ big?: string, bigLabel?: unknown }} entry @param {z.RefinementCtx} ctx */
@@ -87,101 +88,95 @@ export const overridesFileSchema = z
     });
   });
 
-const lensCopy = z.strictObject({
-  id: z.enum(ALL_LENS_IDS),
-  label: bilingual,
-  short: bilingual,
-  hint: bilingual,
-  headline: bilingual,
-  sub: bilingual,
-  stats: z.array(z.strictObject({ value: bilingual, label: bilingual })).length(3, 'must have exactly 3 figures'),
-  stack: z.array(text).min(1),
+const skillSchema = z.strictObject({
+  icon,
+  title: bilingual,
+  text: bilingual,
+  tools: text,
+});
+
+const pathItemSchema = z.strictObject({
+  year: bilingual,
+  title: bilingual,
+  text: bilingual,
 });
 
 const uiSchema = z.strictObject({
   skipLink: bilingual,
-  nav: z.strictObject({ work: bilingual, stack: bilingual, cv: bilingual, write: bilingual }),
+  nav: z.strictObject({ what: bilingual, projects: bilingual, path: bilingual }),
   language: z.strictObject({ label: bilingual, name: bilingual }),
-  theme: bilingual,
-  lensPanel: bilingual,
-  cases: z.strictObject({ one: bilingual, other: bilingual }),
   sections: z.strictObject({
-    work: bilingual,
-    learning: bilingual,
-    experience: bilingual,
-    education: bilingual,
-    certifications: bilingual,
-    stack: bilingual,
-    contact: bilingual,
+    skills: bilingual,
+    projects: bilingual,
+    projectsSubtitle: bilingual,
+    path: bilingual,
+    contactTitle: bilingual,
   }),
-  contactLead: bilingual,
-  present: bilingual,
-  ask: z.strictObject({
-    button: bilingual,
-    close: bilingual,
-    title: bilingual,
-    lead: bilingual,
-    questions: z.array(z.strictObject({ text: bilingual, target: z.enum(SECTION_IDS) })).min(1).max(6),
-    fallback: bilingual,
+  buttons: z.strictObject({
+    downloadCv: bilingual,
+    linkedin: bilingual,
+    github: bilingual,
+    openProject: bilingual,
+    also: bilingual,
+    sendEmail: bilingual,
   }),
+  accent: z.strictObject({
+    label: bilingual,
+    usePrefix: bilingual,
+    names: z.strictObject({ azul: bilingual, naranja: bilingual, verde: bilingual, rojo: bilingual }),
+  }),
+  roleLabels: z.strictObject({ ai: bilingual, fullstack: bilingual, devops: bilingual, mobile: bilingual }),
+  images: z.strictObject({ portraitAlt: bilingual, wideAlt: bilingual }),
+  footer: z.strictObject({ emailLabel: bilingual, locationLabel: bilingual }),
 });
 
 export const profileSchema = z.strictObject({
   name: text,
-  monogram: text,
-  location: bilingual,
   availability: bilingual,
   cv: bilingual,
   jobTitles: z.array(text).min(1),
+  hero: z.strictObject({
+    intro: bilingual,
+    stat: z.strictObject({ value: bilingual, label: bilingual }),
+  }),
+  skills: z.array(skillSchema).min(1),
+  path: z.array(pathItemSchema),
   contact: z.strictObject({
     email: z.email(),
     github: z.url(),
     linkedin: z.url(),
-    medium: z.url().optional(),
-    line: bilingual,
+    location: bilingual,
+    response: bilingual,
+    mail: z.strictObject({ subject: bilingual, body: bilingual }),
   }),
   seo: z.strictObject({ title: bilingual, description: bilingual }),
   ui: uiSchema,
-  lenses: z.array(lensCopy).superRefine((list, ctx) => {
-    uniqueBy('id')(list, ctx);
-    if (list[0]?.id !== 'all') ctx.addIssue({ code: 'custom', path: [0, 'id'], message: 'the first lens must be "all"' });
-    const ids = new Set(list.map((l) => l.id));
-    for (const id of ALL_LENS_IDS) {
-      if (!ids.has(id)) ctx.addIssue({ code: 'custom', path: [], message: `missing the "${id}" lens` });
-    }
-  }),
-  nowLearning: z
-    .array(z.strictObject({ date: yearMonth, text: bilingual, link: z.url().optional() }))
-    .max(5, 'keep at most 5 items'),
-  experience: z.array(
-    z.strictObject({
-      company: text,
-      role: bilingual,
-      location: bilingual,
-      start: yearMonth,
-      end: yearMonth.optional(),
-      highlights: z.array(bilingual).min(1),
-    }),
-  ),
-  education: z.array(z.strictObject({ school: text, degree: bilingual, period: text })),
-  certifications: z.array(z.strictObject({ issuer: text, year: z.number().int(), title: bilingual })),
 });
 
 /** The project shape written to src/data/content.json after merging. */
-export const contentProjectSchema = z.strictObject({
-  id: z.string(),
-  source: z.enum(['github', 'local']),
-  ...projectFields,
-  featured: z.boolean(),
-  links: z.strictObject({
-    repo: z.url().optional(),
-    site: z.url().optional(),
-    demo: z.url().optional(),
-    caseStudy: z.url().optional(),
-  }),
-  pushedAt: z.string().optional(),
-  stars: z.number().int().optional(),
-});
+export const contentProjectSchema = z
+  .strictObject({
+    id: z.string(),
+    source: z.enum(['github', 'local']),
+    title: bilingual,
+    summary: bilingual,
+    big: text.optional(),
+    bigLabel: bilingual.optional(),
+    roles: z.array(role),
+    stack: z.array(text),
+    featured: z.boolean(),
+    order: z.number().int().optional(),
+    icon: icon.optional(),
+    links: z.strictObject({
+      repo: z.url().optional(),
+      site: z.url().optional(),
+      demo: z.url().optional(),
+      caseStudy: z.url().optional(),
+    }),
+    pushedAt: z.string().optional(),
+    stars: z.number().int().optional(),
+  })
+  .superRefine(bigLabelNeedsBig);
 
 export const contentSchema = z.strictObject({
   profile: profileSchema,
@@ -204,10 +199,10 @@ export class ContentError extends Error {
   }
 }
 
-const LABEL_KEYS = ['id', 'repo', 'company', 'school', 'issuer', 'date'];
+const LABEL_KEYS = ['id', 'repo', 'icon'];
 
 /**
- * Builds "file: entry.field: message" from a zod issue, naming list entries by their id, repo or company.
+ * Builds "file: entry.field: message" from a zod issue, naming list entries by their id, repo or icon.
  * @param {string} file
  * @param {unknown} data
  * @param {z.core.$ZodIssue} issue

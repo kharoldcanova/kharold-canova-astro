@@ -1,5 +1,5 @@
 // Pure merge logic for design.md D3 steps 3-7: filters, derived fields, hide, overrides, sorting, checks.
-import { lensesFromTopics } from './lens-map.mjs';
+import { rolesFromTopics } from './roles-map.mjs';
 import { ContentError } from './schema.mjs';
 import { GITHUB_LOGIN } from './github.mjs';
 
@@ -55,10 +55,9 @@ export function deriveProject(repo) {
     source: 'github',
     title: { es: repo.name, en: repo.name },
     summary: { es: repo.description, en: repo.description },
-    lenses: lensesFromTopics(repo.topics),
+    roles: rolesFromTopics(repo.topics),
     stack: dedupe([...repo.languages, ...repo.topics]),
     featured: false,
-    status: repo.isArchived ? 'archived' : 'active',
     links: cleanLinks({ repo: repo.url, site: repo.homepage }),
     pushedAt: repo.pushedAt,
     stars: repo.stars,
@@ -129,6 +128,7 @@ export function buildProjects({ repos, overrides, projects, now }) {
   const local = projects.map((project) => ({
     ...project,
     source: /** @type {const} */ ('local'),
+    stack: [],
     featured: project.featured ?? false,
     links: cleanLinks(project.links),
   }));

@@ -1,69 +1,48 @@
 # Work without a public repo. Public GitHub repos are fetched automatically and curated in overrides.yaml:
-# don't list them here. Same fields as an entry in overrides.yaml, with `id` instead of `repo`.
-# Text fields are { es, en }. Figures from the CV only.
+# don't list them here. Same fields as an entry in overrides.yaml, with `id` instead of `repo`, plus a
+# required roles list. Text fields are { es, en }. Figures from the CV only.
 
 - id: mm2
   title: { es: mm2, en: mm2 }
   summary:
-    es: "La app con la que los clientes de un estudio legal de EE.UU. siguen su caso; la rehice con Clean Architecture y BLoC y automaticé sus releases."
-    en: "The app a US law firm's clients use to follow their case; I rebuilt it with Clean Architecture and BLoC and automated its releases."
-  big: "1 d → 0"
-  bigLabel: { es: "de trabajo manual por publicación en App Store y Google Play, sin Mac", en: "of manual work per App Store and Google Play release, no Mac" }
-  lenses: [mobile, devops]
-  stack: [Flutter, BLoC, Firebase, GitHub Actions]
+    es: "La app con la que clientes de un estudio legal de EE.UU. siguen su caso."
+    en: "The app US law firm clients use to follow their case."
+  big: "1 día → auto"
+  bigLabel: { es: "para publicar en las dos tiendas", en: "to publish to both stores" }
+  roles: [mobile, devops]
+  icon: phone
   featured: true
   order: 1
-  status: active
-  links: { caseStudy: "" }   # fill when the mm2 case study page exists
 
 - id: it-automation
   title: { es: "Automatización de TI", en: "IT automation" }
   summary:
-    es: "Inventario en GLPI, creación de usuarios de Google Workspace y reportes automáticos al chat de finanzas por webhooks."
-    en: "GLPI inventory, Google Workspace user setup and automated reports to the finance chat through webhooks."
-  big: "3"
-  bigLabel: { es: "flujos de TI automatizados con Apps Script", en: "IT workflows automated with Apps Script" }
-  lenses: [devops, ai]
-  stack: [Google Apps Script, GLPI, Google Chat webhooks]
+    es: "Tres flujos de TI automatizados con Apps Script."
+    en: "Three IT workflows automated with Apps Script."
+  roles: [devops]
   order: 40
-  status: active
 
 - id: laravel-vue
   title: { es: "APIs Laravel + Vue", en: "Laravel + Vue APIs" }
   summary:
-    es: "APIs RESTful con PHP 8 y MySQL, y pantallas en Vue.js para el estudio legal."
-    en: "RESTful APIs with PHP 8 and MySQL, and Vue.js screens for the law firm."
-  big: "REST"
-  bigLabel: { es: "Laravel 10 · Eloquent · MySQL", en: "Laravel 10 · Eloquent · MySQL" }
-  lenses: [fullstack]
-  stack: [Laravel 10, PHP 8, MySQL, Vue.js]
+    es: "APIs RESTful con Laravel y MySQL, y pantallas en Vue para el estudio legal."
+    en: "RESTful APIs with Laravel and MySQL, and Vue screens for the law firm."
+  roles: [fullstack]
   order: 30
-  status: active
 
 - id: teclear-widgets
   title: { es: "Catálogo de widgets", en: "Widget catalog" }
   summary:
-    es: "Un catálogo compartido por dos apps Flutter de TECLEAR, con Firebase para login y datos en tiempo real."
-    en: "A catalog shared by two TECLEAR Flutter apps, with Firebase for sign-in and real-time data."
-  big: "2–3 d"
-  bigLabel: { es: "por pantalla nueva, antes una semana", en: "per new screen, down from a week" }
-  lenses: [mobile]
-  stack: [Flutter, Firebase, Firestore]
+    es: "Un catálogo de widgets compartido por dos apps Flutter."
+    en: "A widget catalog shared by two Flutter apps."
+  roles: [mobile]
   order: 50
-  status: archived
 
 - id: kipu
   title: { es: Kipu, en: Kipu }
   summary:
-    es: "Mi app de finanzas personales: Flutter con Clean Architecture, BLoC y Drift/SQLite offline-first, con tests y CI."
-    en: "My personal finance app: Flutter with Clean Architecture, BLoC and offline-first Drift/SQLite, with tests and CI."
-  big: "Offline"
-  bigLabel: { es: "primero", en: "first" }
-  lenses: [mobile]
-  stack: [Flutter, BLoC, Drift, SQLite, CI]
+    es: "Mis finanzas personales, offline."
+    en: "My personal finances, offline."
+  roles: [mobile]
   order: 60
-  status: wip
   # When Kipu gets a public repo, delete this entry and move its fields to a `repos` entry in overrides.yaml.
-
-# Not listed until there is evidence (a repo, a deploy or a post): a tile with no proof is the first thing a technical recruiter checks.
-# - id: containers   "Contenedores y servidores" (Docker Compose, VPS with Nginx/Apache)

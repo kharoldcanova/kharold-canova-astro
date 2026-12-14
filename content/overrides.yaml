@@ -10,48 +10,48 @@ hide: []
 
 # One entry per repo, by GitHub repo name. Each field you set replaces the value derived from GitHub;
 # `links` merges key by key. Text fields are { es, en }. `big` is a figure with no words to translate.
+# `roles` only labels the featured card; it never filters the page.
 repos:
   - repo: lain
     title: { es: LAIN, en: LAIN }
     summary:
-      es: "Un asistente que ve y habla en un Android real, sin internet: MiniCPM-V con llama.cpp y Kokoro para la voz."
-      en: "An assistant that sees and talks on a real Android phone, offline: MiniCPM-V on llama.cpp and Kokoro for voice."
+      es: "Un asistente que ve y habla en tu teléfono, sin internet."
+      en: "An assistant that sees and talks on your phone, with no internet."
     big: "~3 GB"
     bigLabel: { es: "de RAM, cero nube", en: "of RAM, zero cloud" }
-    lenses: [ai, mobile]
-    stack: [Flutter, llama.cpp, MiniCPM-V, Kokoro, Whisper, Hugging Face]
+    roles: [ai, mobile]
+    icon: eye
     featured: true
     order: 2
-    links: { demo: "" }   # add the 30 s airplane-mode video here
 
   - repo: ia-sql
     summary:
-      es: "Escribes la pregunta en español y devuelve el SQL. Empezó con OpenAI y lo pasé a Ollama local; solo lee, nunca modifica datos."
-      en: "You type the question in Spanish and it returns the SQL. It started on OpenAI and I moved it to local Ollama; it only reads, never changes data."
+      es: "Preguntas en español que se convierten en consultas a la base de datos."
+      en: "Questions in Spanish that turn into database queries."
     big: "NL → SQL"
-    bigLabel: { es: "RAG con control de solo lectura", en: "RAG with a read-only guard" }
-    lenses: [ai, fullstack]
-    stack: [Python, LlamaIndex, Ollama, SQL]
-    order: 10
-    links: { demo: "" }   # add the question → SQL → blocked DELETE GIF here
+    bigLabel: { es: "con modelos locales", en: "with local models" }
+    roles: [ai, fullstack]
+    icon: db
+    featured: true
+    order: 3
 
   - repo: alma
-    title: { es: Alma, en: Alma }
     summary:
-      es: "Un asistente de IA que corre en local con TFLite. Más de 2,500 líneas de Python."
-      en: "An AI assistant that runs locally with TFLite. Over 2,500 lines of Python."
-    big: "36 tests"
-    bigLabel: { es: "100% local", en: "100% local" }
-    lenses: [ai]
-    stack: [Python, TFLite]
+      es: "Un asistente de IA que corre en tu PC, sin nube."
+      en: "An AI assistant that runs on your PC, no cloud."
+    roles: [ai]
     order: 70
 
   - repo: design-md
     summary:
-      es: "Una skill para agentes que define el diseño de una app: editor visual, verificador de tokens y servidor local."
-      en: "An agent skill that defines an app's design: visual editor, design-token checker and local server."
-    big: "Skill"
-    bigLabel: { es: "open source · Apache-2.0", en: "open source · Apache-2.0" }
-    lenses: [ai, fullstack]
-    stack: [Agent skills, Design tokens]
+      es: "Una skill para agentes que define el diseño de una app."
+      en: "An agent skill that defines an app's design."
+    roles: [ai, fullstack]
     order: 80
+
+  - repo: pqc-flutter-demo
+    summary:
+      es: "Demo de criptografía poscuántica en Flutter."
+      en: "Post-quantum cryptography demo in Flutter."
+    roles: [mobile]
+    order: 90

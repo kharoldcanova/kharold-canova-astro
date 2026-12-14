@@ -1,5 +1,5 @@
 // Fails the build when the home page ships more than the JS budget, gzipped (task 5.3, AGENTS.md: < 50 KB).
-// Counts external scripts and inline executable scripts; JSON data blocks (lens data, JSON-LD) are not code.
+// Counts external scripts and inline executable scripts; JSON data blocks (JSON-LD) are not code.
 // Usage: node scripts/check-js-budget.mjs   (JS_BUDGET_KB overrides the limit)
 import { existsSync, readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';

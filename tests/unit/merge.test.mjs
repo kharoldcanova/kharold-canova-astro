@@ -1,8 +1,8 @@
 // Tasks 3.3 and 3.4: inclusion filters, derived fields, hide, overrides, sorting and cross-file checks.
 import { describe, expect, it } from 'vitest';
-import { LENS_MAP, lensesFromTopics } from '../../scripts/lens-map.mjs';
+import { ROLE_MAP, rolesFromTopics } from '../../scripts/roles-map.mjs';
 import { buildProjects } from '../../scripts/merge.mjs';
-import { ContentError, LENS_IDS, validate } from '../../scripts/schema.mjs';
+import { ContentError, ROLE_IDS, validate } from '../../scripts/schema.mjs';
 import { NOW, repo } from './helpers.mjs';
 
 /** @param {object} raw */
@@ -44,7 +44,7 @@ describe('inclusion filters', () => {
 });
 
 describe('derived fields', () => {
-  it('derives title, summary, stack, lenses, status and links from GitHub', () => {
+  it('derives title, summary, stack, roles and links from GitHub', () => {
     const r = repo({ name: 'simba', languages: ['Python', 'Shell'], topics: ['rag', 'docker', 'python'], homepage: 'https://simba.dev' });
     const [project] = build({ repos: [r] }).projects;
     expect(project).toMatchObject({
@@ -53,16 +53,16 @@ describe('derived fields', () => {
       title: { es: 'simba', en: 'simba' },
       summary: { es: 'Una descripción.', en: 'Una descripción.' },
       stack: ['Python', 'Shell', 'rag', 'docker'],
-      lenses: ['ai', 'devops'],
-      status: 'active',
+      roles: ['ai', 'devops'],
       featured: false,
       links: { repo: 'https://github.com/kharoldcanova/simba', site: 'https://simba.dev' },
     });
   });
 
-  it('gives no lens to a repo whose topics are not in the table, so it shows only under "all"', () => {
-    const [project] = build({ repos: [repo({ topics: ['tutorial', 'espanol'] })] }).projects;
-    expect(project?.lenses).toEqual([]);
+  it('gives no roles to a repo whose topics are not in the table, and it still appears', () => {
+    const result = build({ repos: [repo({ topics: ['tutorial', 'espanol'] })] });
+    expect(result.projects).toHaveLength(1);
+    expect(result.projects[0]?.roles).toEqual([]);
   });
 
   it('uses an untranslated description in both languages and lists it in a note, without failing', () => {
@@ -72,15 +72,15 @@ describe('derived fields', () => {
   });
 });
 
-describe('lens table', () => {
-  it('maps only to the four known lenses, each topic to one lens', () => {
-    expect(Object.keys(LENS_MAP).sort()).toEqual([...LENS_IDS].sort());
-    const topics = Object.values(LENS_MAP).flat();
+describe('roles table', () => {
+  it('maps only to the four known roles, each topic to one role', () => {
+    expect(Object.keys(ROLE_MAP).sort()).toEqual([...ROLE_IDS].sort());
+    const topics = Object.values(ROLE_MAP).flat();
     expect(new Set(topics).size).toBe(topics.length);
   });
 
   it('maps the topics in design.md D3', () => {
-    expect(lensesFromTopics(['ollama', 'github-actions', 'Flutter', 'fastapi'])).toEqual(['ai', 'fullstack', 'devops', 'mobile']);
+    expect(rolesFromTopics(['ollama', 'github-actions', 'Flutter', 'fastapi'])).toEqual(['ai', 'fullstack', 'devops', 'mobile']);
   });
 });
 
@@ -107,7 +107,7 @@ describe('curation in overrides.yaml', () => {
       bigLabel: { es: 'de RAM', en: 'of RAM' },
       summary: { es: 'Asistente offline.', en: 'Offline assistant.' },
       stack: ['Dart', 'flutter'],
-      lenses: ['mobile'],
+      roles: ['mobile'],
       links: { repo: 'https://github.com/kharoldcanova/lain', demo: 'https://example.com/demo.mp4' },
     });
     expect(result.notes.untranslated).toEqual([]);
@@ -122,11 +122,8 @@ describe('curation in overrides.yaml', () => {
       { repo: 'ia-sql', summary: { es: 'NL a SQL.', en: 'NL to SQL.' } },
       { repo: 'archived', order: 5 },
     ];
-    const ids = build({ repos, overrides: overrides({ repos: entries }) }).projects.map((p) => [p.id, p.status]);
-    expect(ids).toEqual([
-      ['archived', 'archived'],
-      ['ia-sql', 'active'],
-    ]);
+    const ids = build({ repos, overrides: overrides({ repos: entries }) }).projects.map((p) => p.id);
+    expect(ids).toEqual(['archived', 'ia-sql']);
   });
 
   it('fails when an entry brings in a repo without description and sets no summary', () => {
@@ -154,8 +151,8 @@ describe('merge with projects.yaml', () => {
   const local = validate(
     'projects',
     [
-      { id: 'mm2', title: { es: 'mm2', en: 'mm2' }, summary: { es: 'a', en: 'a' }, lenses: ['mobile'], stack: [], status: 'active', featured: true, order: 1, links: { caseStudy: '' } },
-      { id: 'kipu', title: { es: 'Kipu', en: 'Kipu' }, summary: { es: 'b', en: 'b' }, lenses: ['mobile'], stack: [], status: 'wip', order: 60 },
+      { id: 'mm2', title: { es: 'mm2', en: 'mm2' }, summary: { es: 'a', en: 'a' }, roles: ['mobile'], featured: true, order: 1, links: { caseStudy: '' } },
+      { id: 'kipu', title: { es: 'Kipu', en: 'Kipu' }, summary: { es: 'b', en: 'b' }, roles: ['mobile'], order: 60 },
     ],
     'content/projects.yaml',
   );

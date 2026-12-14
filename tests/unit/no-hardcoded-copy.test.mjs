@@ -1,4 +1,4 @@
-// Task 4.4 and AGENTS.md: no project title or lens headline is written in src/; they come from content.json.
+// Task 4.4 and AGENTS.md: no project title, skill, path or hero copy is written in src/; it comes from content.json.
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -21,7 +21,25 @@ const sources = sourceFiles(root).map((path) => ({ path, text: readFileSync(path
 describe('copy lives in content.json, not in src/', () => {
   const phrases = [
     ...content.projects.flatMap((/** @type {{ title: { es: string, en: string } }} */ p) => [p.title.es, p.title.en]),
-    ...content.profile.lenses.flatMap((/** @type {{ headline: { es: string, en: string } }} */ l) => [l.headline.es, l.headline.en]),
+    ...content.profile.skills.flatMap(
+      (/** @type {{ title: { es: string, en: string }, text: { es: string, en: string }, tools: string }} */ s) => [
+        s.title.es,
+        s.title.en,
+        s.text.es,
+        s.text.en,
+        s.tools,
+      ],
+    ),
+    ...content.profile.path.flatMap(
+      (/** @type {{ title: { es: string, en: string }, text: { es: string, en: string } }} */ row) => [
+        row.title.es,
+        row.title.en,
+        row.text.es,
+        row.text.en,
+      ],
+    ),
+    content.profile.hero.intro.es.replaceAll('**', ''),
+    content.profile.hero.intro.en.replaceAll('**', ''),
     content.profile.contact.email,
   ];
 
