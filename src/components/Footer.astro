@@ -1,0 +1,240 @@
+---
+// Footer (DESIGN.md 3.9): wordmark and email, the sections, the social links, © and back to top.
+import { getProfile, getSocialLinks, getUi, type Locale } from '../lib/content';
+import BrandIcon from './BrandIcon.astro';
+import StrokeIcon from './StrokeIcon.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const profile = getProfile(locale);
+const ui = getUi(locale);
+const social = getSocialLinks(locale);
+const year = new Date().getUTCFullYear();
+const wordmark = profile.name.split(' ')[0]!.toUpperCase();
+const sections = [
+  { label: ui.nav.what, href: '#hago' },
+  { label: ui.nav.projects, href: '#proyectos' },
+  { label: ui.nav.path, href: '#trayectoria' },
+  { label: ui.nav.contact, href: '#contacto' },
+];
+---
+
+<footer class="container closure">
+  <div class="closure-top">
+    <div class="closure-brand">
+      <a class="closure-wordmark" href="#top">{wordmark}<span class="wordmark-dot" aria-hidden="true">.</span></a>
+      <a class="closure-mail" href={`mailto:${profile.contact.email}`}>
+        <StrokeIcon name="mail" size={20} />
+        {profile.contact.email}
+      </a>
+    </div>
+    <nav class="closure-col" aria-label={ui.footer.navLabel}>
+      <span class="closure-caption" aria-hidden="true">{ui.footer.navLabel}</span>
+      <ul class="closure-nav">
+        {
+          sections.map((section) => (
+            <li>
+              <a href={section.href}>{section.label}</a>
+            </li>
+          ))
+        }
+        <li>
+          <a class="closure-cv" href={profile.cv}>
+            <StrokeIcon name="download" size={18} />
+            {ui.buttons.downloadCv}
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <div class="closure-col">
+      <span class="closure-caption" id="footer-social">{ui.footer.linksLabel}</span>
+      <ul class="closure-social" aria-labelledby="footer-social">
+        {
+          social.map((link) => (
+            <li>
+              <a class="social-pill" href={link.href}>
+                <BrandIcon name={link.id} size={18} />
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+  <div class="closure-bottom">
+    <p class="copyright">© {year} {profile.name}</p>
+    <a class="back-top" href="#top">
+      {ui.footer.backToTop}
+      <StrokeIcon name="arrow-up" size={18} />
+    </a>
+  </div>
+</footer>
+
+<style>
+  .closure {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xl);
+    padding-block: 56px var(--space-lg);
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+    color: var(--ink);
+  }
+
+  /* Phones: the brand across, then Sections and Find me side by side in two equal columns. */
+  .closure-top {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-xl) var(--space-md);
+  }
+
+  .closure-brand {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-sm);
+  }
+
+  .closure-wordmark {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-min);
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+  }
+
+  .wordmark-dot {
+    color: var(--accent);
+  }
+
+  .closure-mail,
+  .closure-cv,
+  .back-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: var(--touch-min);
+  }
+
+  .closure-mail {
+    font-size: var(--text-body-lg);
+    overflow-wrap: anywhere;
+  }
+
+  .closure-mail,
+  .closure-nav a,
+  .back-top {
+    text-decoration: none;
+  }
+
+  .closure-mail:hover,
+  .closure-nav a:hover,
+  .back-top:hover {
+    text-decoration: underline;
+  }
+
+  .closure-col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .closure-caption {
+    font-size: var(--text-label);
+    font-weight: 400;
+    line-height: var(--leading-label);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-4);
+  }
+
+  .closure-nav,
+  .closure-social {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .closure-nav {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .closure-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-min);
+    white-space: nowrap;
+  }
+
+  /* One pill per line, all as wide as the widest one. */
+  .closure-social {
+    display: grid;
+    justify-content: start;
+    gap: var(--space-sm);
+  }
+
+  .social-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: var(--touch-min);
+    padding: 0 18px 0 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-full);
+    font-size: var(--text-body);
+    font-weight: 400;
+    text-decoration: none;
+    transition:
+      border-color var(--motion-duration) var(--motion-curve),
+      background var(--motion-duration) var(--motion-curve),
+      color var(--motion-duration) var(--motion-curve);
+  }
+
+  .social-pill:hover {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--text-on-ink);
+  }
+
+  .closure-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 var(--space-md);
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--line);
+    font-size: var(--text-caption);
+    line-height: var(--leading-caption);
+  }
+
+  .copyright {
+    margin: 0;
+    color: var(--text-4);
+  }
+
+  .back-top {
+    gap: 6px;
+    font-weight: 400;
+  }
+
+  @media (min-width: 720px) {
+    .closure-top {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+      align-items: start;
+      gap: var(--space-2xl);
+    }
+
+    .closure-brand {
+      grid-column: auto;
+    }
+  }
+</style>

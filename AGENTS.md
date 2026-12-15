@@ -40,34 +40,37 @@ No cambies ninguno de los dos sin revisar antes el destino del despliegue.
 
 - El contenido son datos, no HTML. Todo texto, número y enlace que se ve en el sitio sale de
   src/data/content.json, que lo genera scripts/build-content.mjs a partir de estas fuentes:
-  - Los repos públicos de kharoldcanova en GitHub. Entran solos si no son fork, no están archivados,
-    tienen descripción y tuvieron push en los últimos 12 meses (ese número es maxAgeMonths en
-    content/overrides.yaml). De cada repo se toma: el título (nombre del repo), el resumen (la descripción
+  - Los repos públicos de kharoldcanova en GitHub que tienen una entrada en content/overrides.yaml.
+    Solo se muestran los repos marcados así: un repo sin entrada no sale en la página. De cada repo se toma: el título (nombre del repo), el resumen (la descripción
     "About", el mismo texto en español y en inglés si no hay traducción), el stack (lenguajes y topics) y
     los roles (los topics, según la tabla de scripts/roles-map.mjs). Los roles son solo la etiqueta que se
-    ve en la tarjeta destacada: nunca filtran, ocultan ni atenúan proyectos. Un repo sin ningún rol en
+    ve en la tarjeta: nunca filtran, ocultan ni atenúan proyectos. Un repo sin ningún rol en
     esa tabla sale igual, con roles vacío y sin etiqueta.
-  - content/overrides.yaml: la curación de esos repos, toda en un solo archivo. En hide van los repos que no
-    quieres mostrar. En repos va una entrada por repo (por su nombre) con los campos que quieras cambiar:
-    featured, order, big, bigLabel, summary, roles, links, entre otros. Lo que pongas ahí reemplaza
-    lo que viene de GitHub. Una entrada también trae un repo que no pasaría los filtros (por ejemplo, uno viejo).
-  - content/projects.yaml: trabajos sin repo público (mm2, herramientas internas, trabajos para clientes).
-  - content/profile.yaml: identidad, la introducción del banner, las habilidades de "¿Qué es lo que puedo
+  - content/overrides.yaml: qué repos se muestran y cómo, todo en un solo archivo. En repos va una entrada
+    por repo (por su nombre) con los campos que quieras cambiar: featured, order, big, bigLabel, summary,
+    roles, links, entre otros. Lo que pongas ahí reemplaza lo que viene de GitHub.
+    autoInclude (apagado) vuelve a meter solos los repos sin entrada: los que no son fork, no están
+    archivados, tienen descripción y tuvieron push en los últimos maxAgeMonths meses. Solo con
+    autoInclude encendido cuentan maxAgeMonths y hide (los repos que no quieres mostrar).
+  - content/projects.yaml: trabajos sin repo público. Todo lo que está ahí se muestra (hoy está vacío).
+  - content/profile.yaml: identidad, el banner (introducción, cifras y nota "Ahora"), las habilidades de "¿Qué es lo que puedo
     hacer?", la trayectoria de "Mi camino", contacto, el título y la descripción para buscadores (seo) y
-    los textos de la interfaz (ui): menú, botones, títulos de sección, nombres de los acentos y textos
+    los textos de la interfaz (ui): menú, botones, títulos de sección y textos
     alternativos de las ilustraciones.
 
   Los componentes leen los datos desde src/lib/content.ts y nunca tienen textos escritos a mano.
   Para agregar o cambiar contenido se edita un YAML de content/, no un componente.
-  Los demás repos no se tocan: no necesitan ningún archivo ni topic especial para aparecer.
+  Los repos no necesitan ningún archivo ni topic especial para aparecer: basta su entrada en overrides.yaml.
+  Pocos y relevantes: la página muestra los proyectos del CV, no todos los repos.
 
 - Cómo agregar o curar un proyecto:
-  - Proyecto nuevo con repo: hazlo público y ponle descripción (gh repo edit --description "..."). Aparece en
-    el siguiente build o en el build de cada noche. Los topics deciden sus roles (scripts/roles-map.mjs);
-    si necesitas otra etiqueta, se pone con roles en su entrada de overrides.yaml.
-  - Cambiar cómo se ve (cifra grande, resumen en inglés, roles, destacado, orden): agrega o edita su entrada
-    en content/overrides.yaml, a mano, con Pages CMS o con /portfolio-add.
-  - Ocultar un repo: agrega su nombre a hide en content/overrides.yaml.
+  - Proyecto nuevo con repo: hazlo público, ponle descripción (gh repo edit --description "...") y agrega
+    su entrada en content/overrides.yaml (a mano o con Pages CMS). Aparece en el
+    siguiente build. Los topics deciden sus roles (scripts/roles-map.mjs); si necesitas otra etiqueta,
+    se pone con roles en su entrada.
+  - Cambiar cómo se ve (cifra grande, resumen en inglés, roles, orden): agrega o edita su entrada
+    en content/overrides.yaml, a mano o con Pages CMS.
+  - Quitar un proyecto: borra su entrada de content/overrides.yaml (o de content/projects.yaml).
   - Trabajo sin repo público: agrégalo a content/projects.yaml.
   - El build falla si un rol o un icono no existe, si overrides.yaml nombra un repo que no existe o si un campo
     { es, en } está incompleto. Una descripción de GitHub sin traducir no es un error.
@@ -82,14 +85,18 @@ No cambies ninguno de los dos sin revisar antes el destino del despliegue.
   es un objeto { es, en } y el build falla si falta uno de los dos idiomas. El CV en PDF sigue el idioma de la
   página: public/cv-kharold-canova.pdf (español) y public/cv-kharold-canova-en.pdf (inglés).
 
-- Acento. El color de acento (azul, naranja, verde o rojo) es la única variación entre visitas: vive en
-  data-accent sobre <html> y sale de los tokens --accent, --on-accent, --accent-ink y --accent-on-dark.
-  Un script inline en <head> lo elige antes del primer pintado: el guardado en localStorage (try/catch) si
-  existe, uno al azar si no. El visitante lo cambia con los swatches "Color de hoy" del header
-  (aria-pressed, y la elección se guarda). Sin JavaScript, el acento es azul, los swatches no se muestran
-  y la página se lee completa. No hay modo oscuro ni selector de roles: los roles nunca cambian qué se ve.
+- Acento. El color de acento (azul, naranja, verde o rojo) sale al azar en cada carga de la página: vive en
+  data-accent sobre <html> y sale de los tokens --accent, --on-accent y --accent-on-dark. Un script inline
+  en <head> lo elige antes del primer pintado. No se guarda y el visitante no lo elige: no hay selector de
+  color. Sin JavaScript, el acento es azul y la página se lee completa. No hay selector de roles: los
+  roles nunca cambian qué se ve.
+- El acento es el mismo en tema claro y oscuro: cambiar de tema nunca cambia los colores de acento.
 
-- Islas solo donde hacen falta: el script inline del acento y los swatches del header (AccentSwitcher).
+- Modo oscuro. Sigue la preferencia del sistema; el botón del header la cambia y la guarda en localStorage
+  (data-theme sobre <html>). Sin JavaScript manda el sistema y el botón no se muestra.
+
+- Islas solo donde hacen falta: el script inline de acento y tema, el botón de modo oscuro (ThemeToggle) y
+  el script que conserva la sección al cambiar de idioma. Los proyectos no necesitan JavaScript.
   Nada de framework en el cliente para las secciones estáticas. El JavaScript total enviado debe quedar
   por debajo de 50 KB comprimido con gzip (se ve en la salida de npm run build).
 
@@ -100,8 +107,8 @@ No cambies ninguno de los dos sin revisar antes el destino del despliegue.
   pares hreflang, sitemap.xml, robots.txt y JSON-LD de tipo Person generado desde profile.yaml.
 
 - Las ilustraciones en tinta viven en src/assets/ y se sirven con el componente Image de Astro, siempre
-  en su proporción natural y con object-fit: contain, nunca estiradas. La copia desde las imágenes
-  fuente del diseño es una tarea de implementación (tasks.md 4.1 del change migrate-to-astro).
+  en su proporción natural y con object-fit: contain, nunca estiradas. Son ink-flower.webp (banner) e
+  ink-kimono.jpg (Mi camino).
 
 
 ## Diseño
@@ -109,41 +116,39 @@ No cambies ninguno de los dos sin revisar antes el destino del despliegue.
 - DESIGN.md es la referencia de diseño. Usa sus tokens (variables CSS en src/styles/tokens.css).
   No pongas colores, sombras ni radios nuevos directamente en los componentes.
 - La dirección visual aprobada es el concepto K "Origen" (base blanco y negro, un acento vívido por
-  visita, tema claro único). El brief y el mockup de diseño están en docs/design/k-origen/
-  (BRIEF.md y reference.dc.html): úsalo solo como referencia de layout, textos, tamaños y colores; se reconstruye con
-  componentes Astro y nunca se copia al sitio. El código sigue a DESIGN.md, nunca al revés.
-- Tema claro siempre: no hay modo oscuro, ni botón de tema, ni se sigue la preferencia del sistema
-  (prefers-color-scheme). Lo único que cambia entre visitas es el acento (sección "Acento" arriba).
+  visita), ahora con Poppins ligero, tema claro y oscuro y los proyectos en una rejilla de tarjetas iguales
+  con todo a la vista. La sección de proyectos va en blanco y negro: el acento solo rellena el círculo del
+  icono de la tarjeta bajo el cursor. El brief y el mockup de diseño son locales (no están en el repo):
+  sirven solo como referencia de layout, textos, tamaños y colores; se reconstruye con componentes Astro y nunca
+  se copia al sitio. El código sigue a DESIGN.md, nunca al revés.
+- Hay tema claro y oscuro: cada color de la base se define una vez en tokens.css con light-dark(claro, oscuro).
+  Los acentos no usan light-dark(): son iguales en los dos temas.
+- El sitio no dice dónde vive Kharold: no pongas ciudad ni país propios en los textos ni en el SEO.
 - Forma de escribir (DESIGN.md 2.6): en primera persona, frases simples, sin frases típicas de CV en el cuerpo
   de la página. Cifras, fechas y stack salen del CV y de los repos. Nunca inventes un número.
   Si falta un dato, no se muestra.
-- Accesibilidad: usa elementos button y a de verdad, foco visible, zonas táctiles de 44 px,
-  aria-pressed en los swatches de acento y contraste AA en cada par texto/fondo (en DESIGN.md 2.1 está la
-  tabla por acento: --accent como texto solo a 48px o más, --accent-ink para texto pequeño). Respeta
-  prefers-reduced-motion: sin transiciones de color.
+- Accesibilidad: usa elementos button y a de verdad, foco visible, zonas táctiles de 44 px y contraste AA
+  en cada par texto/fondo (en DESIGN.md 2.1 está la tabla por acento: --accent como texto solo a 24px o
+  más, en los dos temas; sobre la banda oscura, --accent-on-dark). Respeta prefers-reduced-motion: sin
+  transiciones.
 
 
 ## Pruebas
 
 - Vitest para scripts/ y src/lib/ (estructura del contenido, derivación de roles desde los topics de GitHub,
   que estén los dos idiomas, cobertura de .pages.yml).
-- Prueba rápida con Playwright contra npm run preview: la página carga en español y en inglés, cambiar el
-  acento con un swatch cambia el color y se mantiene al recargar, sin JavaScript el acento es azul y no hay
-  swatches visibles, con reduced motion no hay transición, y no hay scroll horizontal en 320, 390, 768,
-  1200 y 1440 px de ancho.
+- Prueba rápida con Playwright contra npm run preview: la página carga en español y en inglés, el modo oscuro
+  sigue al sistema, el botón lo cambia y el acento no cambia con el tema, el acento sale al azar y no hay
+  selector de color, cada proyecto muestra su nombre, su descripción, su stack y sus botones (demo y GitHub)
+  sin interacción, las tarjetas miden lo mismo desde dos columnas, Contacto es una sección del menú,
+  sin JavaScript el acento es azul, con reduced motion no hay transición, y no hay scroll horizontal en
+  320, 390, 768, 1200 y 1440 px de ancho.
 - Antes de dar una tarea por terminada deben pasar npm run check, npm run test y npm run build.
 
 
 ## Forma de trabajo
 
-- OpenSpec está configurado en openspec/. Cada cambio vive en openspec/changes/NOMBRE/.
-  Para saber el estado usa openspec status --change NOMBRE --json y openspec validate NOMBRE --strict,
-  en vez de adivinar.
-- El flujo para aplicar tareas está en .opencode/commands/opsx-apply.md
-  (en Claude Code es /opsx-apply, ver .claude/commands/).
-- Marca una tarea como hecha ([x]) en tasks.md solo después de que pase su verificación.
-- Skills: usa design-md (del proyecto) para cualquier cambio en DESIGN.md o en los tokens.
-  El índice de skills está en .atl/skill-registry.md.
+- Para cambios en DESIGN.md o en los tokens, revisa primero que `npm run check` pase (revisa tokens y tipos).
 
 
 ## Cuidado con

@@ -16,7 +16,7 @@ la página se lee completa.
 - **Astro 7** con TypeScript estricto, salida estática e i18n (`es` por
   defecto, `en`).
 - **Islas mínimas** solo donde hacen falta: el script inline del acento y
-  los swatches "Color de hoy" del header. Nada de framework en el cliente;
+  del tema, y el botón de modo oscuro. Nada de framework en el cliente;
   el JavaScript total debe quedar por debajo de 50 KB con gzip (lo revisa
   `npm run build`).
 - **Vitest** para `scripts/` y `src/lib/`, **Playwright** contra el build
@@ -26,7 +26,7 @@ la página se lee completa.
 El diseño vive en [DESIGN.md](DESIGN.md) y sus tokens en
 `src/styles/tokens.css`: no se ponen colores, sombras ni radios nuevos
 fuera de ahí (lo revisa `npm run check`). El brief y el mockup del
-concepto están en [`docs/design/k-origen/`](docs/design/k-origen/): el
+concepto son locales (la carpeta `docs/` no está en el repo): el
 mockup es solo referencia de layout, textos, tamaños y colores, y nunca
 se copia al sitio; las ilustraciones se sirven desde `src/assets/` con el
 componente `Image` de Astro, en su proporción natural.
@@ -56,41 +56,43 @@ Ningún componente lleva textos escritos a mano: todo sale de
 `src/data/content.json`, que genera `scripts/build-content.mjs` a partir
 de tres fuentes:
 
-1. **Los repos públicos de `kharoldcanova` en GitHub.** Entran solos si no
-   son fork, no están archivados, tienen descripción y tuvieron push en
-   los últimos 12 meses (`maxAgeMonths` en `content/overrides.yaml`).
-   Título = nombre del repo; resumen = descripción "About" (el mismo texto
+1. **Los repos públicos de `kharoldcanova` marcados en
+   `content/overrides.yaml`.** Solo se muestran los repos con una entrada;
+   el resto no sale en la página. Título = nombre del repo; resumen = descripción "About" (el mismo texto
    en `es` y `en` si no hay traducción); stack = lenguajes y topics;
    roles = topics según la tabla de `scripts/roles-map.mjs`. Los roles son
-   solo la etiqueta de la tarjeta destacada: nunca filtran la página. Un
+   solo la etiqueta de la tarjeta: nunca filtran la página. Un
    repo sin rol mapeado aparece igual, sin etiqueta.
-2. **`content/overrides.yaml`** — la curación de esos repos, en un solo
-   archivo: `hide` oculta repos por nombre, y `repos` lleva una entrada
-   por repo con los campos a reemplazar (`featured`, `order`, `big`,
-   `bigLabel`, `summary`, `roles`, `links`, `icon`, …). Una entrada
-   también trae un repo que no pasaría los filtros (por ejemplo, uno
-   viejo).
+2. **`content/overrides.yaml`** — qué repos se muestran y cómo, en un solo
+   archivo: `repos` lleva una entrada por repo con los campos a reemplazar
+   (`featured`, `order`, `big`, `bigLabel`, `summary`, `roles`, `links`,
+   `icon`, …). Con `autoInclude: true` también entran solos los repos que
+   no son fork ni están archivados, tienen descripción y tuvieron push en
+   los últimos `maxAgeMonths` meses; entonces `hide` deja fuera los que
+   no quieras.
 3. **`content/projects.yaml`** — trabajos sin repo público, y
-   **`content/profile.yaml`** — identidad, la introducción y la cifra del
-   banner, las habilidades de "¿Qué es lo que puedo hacer?", la
+   **`content/profile.yaml`** — identidad, la introducción, las cifras y la
+   nota "Ahora" del banner, las habilidades de "¿Qué es lo que puedo hacer?", la
    trayectoria de "Mi camino", contacto, SEO y textos de la interfaz
-   (incluidos los nombres de los acentos y los textos de las imágenes).
+   (incluidos los textos de las imágenes).
 
 ### Agregar o curar un proyecto
 
-- **Proyecto nuevo con repo:** hazlo público y ponle descripción
-  (`gh repo edit --description "..."`). Aparece en el siguiente build o en
-  el de cada noche; los topics deciden sus roles.
+- **Proyecto nuevo con repo:** hazlo público, ponle descripción
+  (`gh repo edit --description "..."`) y agrega su entrada en
+  `content/overrides.yaml`. Aparece en el siguiente build; los topics
+  deciden sus roles.
 - **Cambiar cómo se ve:** edita su entrada en `content/overrides.yaml` (a
-  mano, con Pages CMS, o con el comando `/portfolio-add`, ver abajo).
-- **Ocultar un repo:** agrega su nombre a `hide`.
+  mano o con Pages CMS, ver abajo).
+- **Quitar un proyecto:** borra su entrada de `content/overrides.yaml` (o
+  de `content/projects.yaml`).
 - **Trabajo sin repo público:** agrégalo a `content/projects.yaml`.
 
 El build falla si un rol o un icono no existe, si `overrides.yaml` nombra
 un repo que no existe o si un campo `{ es, en }` está incompleto. Una
 descripción de GitHub sin traducir no es un error.
 
-### Pages CMS y `/portfolio-add`
+### Pages CMS
 
 Los tres YAML de `content/` se pueden editar con formularios en
 [app.pagescms.org](https://app.pagescms.org) (sin servidor propio). Los
@@ -100,11 +102,6 @@ YAML, decláralo también en `.pages.yml` (una prueba lo revisa) y ten en
 cuenta que al guardar, Pages CMS reescribe el archivo y puede borrar los
 comentarios: las instrucciones van en las descripciones de `.pages.yml`.
 
-El comando `/portfolio-add` (en `.claude/commands/portfolio-add.md`)
-prepara la entrada de un repo en `content/overrides.yaml`: lee el repo,
-explica si el build ya lo incluye o qué filtro falla, propone los campos
-con evidencia y, con tu aprobación, escribe la entrada y corre
-`npm run content`.
 
 ## Despliegue
 
@@ -124,16 +121,21 @@ sin revisar el destino del despliegue.
 
 ## Notas
 
-- El tema es siempre claro: no hay modo oscuro. Lo único que cambia entre
-  visitas es el acento: un script inline en `<head>` aplica el guardado
-  en `localStorage` (con try/catch) o uno al azar entre los cuatro,
-  antes del primer pintado y sin parpadeo; los swatches del header lo
-  cambian y guardan la elección (`aria-pressed`). Con
-  `prefers-reduced-motion` no hay transición de color.
+- Hay tema claro y oscuro: sigue al sistema y el botón del header lo
+  cambia (se guarda en `localStorage`). El acento sale al azar entre los
+  cuatro en cada carga: un script inline en `<head>` lo elige antes del
+  primer pintado y sin parpadeo. No se guarda ni se elige, y es el mismo
+  en tema claro y oscuro. Con `prefers-reduced-motion` no hay transiciones.
 - El contraste de cada acento está verificado en `DESIGN.md` 2.1:
-  `--accent` como texto solo a 48px o más (el nombre), `--accent-ink`
-  para texto pequeño, `--on-accent` sobre el relleno de acento y
-  `--accent-on-dark` sobre tinta.
+  `--accent` como texto solo a 24px o más (el nombre y los años de "Mi
+  camino"), `--on-accent` sobre el relleno de acento y `--accent-on-dark`
+  sobre las bandas oscuras.
+- Los proyectos van en una rejilla de tarjetas iguales sobre fondo blanco
+  (tres columnas en escritorio, dos en tablet, una en el teléfono). Cada
+  tarjeta muestra todo sin interacción: el nombre, los roles, la descripción,
+  el stack y los botones "Ver demo" y "GitHub" cuando hay enlace real. Al
+  pasar el cursor solo cambia el borde y el círculo del icono toma el acento.
+  Contacto es una sección del menú, con el correo y las redes.
 - El SEO es obligatorio: texto HTML real, `title`/`description` por
   idioma, Open Graph, pares `hreflang`, `sitemap.xml`, `robots.txt` y
   JSON-LD `Person` desde `profile.yaml`.

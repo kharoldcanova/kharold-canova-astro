@@ -2,10 +2,6 @@
 import '@fontsource/poppins/300.css';
 import '@fontsource/poppins/400.css';
 import '@fontsource/poppins/500.css';
-import '@fontsource/poppins/600.css';
-import '@fontsource/poppins/700.css';
-import '@fontsource/poppins/800.css';
-import '@fontsource/poppins/900.css';
 import '../styles/tokens.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
@@ -25,23 +21,22 @@ const ui = getUi(locale);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- Before first paint: JS is available, and the accent is the stored choice or a random one (azul is the no-JS default). -->
+    <meta name="color-scheme" content="light dark" />
+    <!-- Before first paint: JS is available, the accent is a random one on every load (azul is the no-JS
+         default; nothing is stored), and a stored theme choice overrides the system preference. -->
     <script is:inline>
       (() => {
         const root = document.documentElement;
         root.classList.add('js');
-        const valid = /** @type {string[]} */ (['azul', 'naranja', 'verde', 'rojo']);
-        let stored = /** @type {string | null} */ (null);
+        const accents = ['azul', 'naranja', 'verde', 'rojo'];
+        root.setAttribute('data-accent', accents[Math.floor(Math.random() * accents.length)] ?? 'azul');
+
         try {
-          stored = localStorage.getItem('kc-accent');
+          const theme = localStorage.getItem('kc-theme');
+          if (theme === 'light' || theme === 'dark') root.setAttribute('data-theme', theme);
         } catch {
-          // Storage unavailable: fall through to a random accent for this visit.
+          // Storage unavailable: follow the system preference.
         }
-        const chosen =
-          stored !== null && valid.includes(stored)
-            ? stored
-            : (valid[Math.floor(Math.random() * 4)] ?? 'azul');
-        root.setAttribute('data-accent', chosen);
       })();
     </script>
     <Seo locale={locale} />

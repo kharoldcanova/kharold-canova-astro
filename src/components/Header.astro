@@ -1,6 +1,8 @@
 ---
-import { getUi, localePath, type Locale } from '../lib/content';
-import AccentSwitcher from './AccentSwitcher.astro';
+// Header (DESIGN.md 3.3): wordmark, section links, language switch and the dark mode button.
+import { getProfile, getUi, localePath, type Locale } from '../lib/content';
+import StrokeIcon from './StrokeIcon.astro';
+import ThemeToggle from './ThemeToggle.astro';
 
 interface Props {
   locale: Locale;
@@ -9,20 +11,28 @@ interface Props {
 const { locale } = Astro.props;
 const other: Locale = locale === 'es' ? 'en' : 'es';
 const ui = getUi(locale);
+const wordmark = getProfile(locale).name.split(' ')[0]!.toUpperCase();
+const sections = [
+  { label: ui.nav.what, href: '#hago' },
+  { label: ui.nav.projects, href: '#proyectos' },
+  { label: ui.nav.path, href: '#trayectoria' },
+  { label: ui.nav.contact, href: '#contacto' },
+];
 ---
 
 <header class="site-header">
   <div class="container bar">
-    <a class="wordmark" href="#top">KHAROLD<span class="wordmark-dot" aria-hidden="true">.</span></a>
-    <nav class="nav">
-      <a class="nav-link" href="#hago">{ui.nav.what}</a>
-      <a class="nav-link" href="#proyectos">{ui.nav.projects}</a>
-      <a class="nav-link" href="#trayectoria">{ui.nav.path}</a>
-      <a class="nav-link lang" href={localePath(other)} hreflang={other} data-lang-switch>
+    <a class="wordmark" href="#top">{wordmark}<span class="wordmark-dot" aria-hidden="true">.</span></a>
+    <nav class="nav" aria-label={ui.nav.label}>
+      {sections.map((section) => <a class="nav-link" href={section.href}>{section.label}</a>)}
+    </nav>
+    <div class="tools">
+      <a class="lang-switch" href={localePath(other)} hreflang={other} data-lang-switch>
+        <StrokeIcon name="languages" size={18} />
         {ui.language.label}<span class="visually-hidden" lang={other}> · {ui.language.name}</span>
       </a>
-      <AccentSwitcher locale={locale} />
-    </nav>
+      <ThemeToggle locale={locale} />
+    </div>
   </div>
 </header>
 
@@ -48,8 +58,7 @@ const ui = getUi(locale);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: var(--space-sm) var(--space-md);
+    gap: var(--space-xs) var(--space-xl);
     min-height: 84px;
     padding-block: var(--space-sm);
   }
@@ -59,23 +68,24 @@ const ui = getUi(locale);
     align-items: center;
     min-height: var(--touch-min);
     font-size: 22px;
-    font-weight: 800;
-    letter-spacing: 0.02em;
+    font-weight: 500;
+    letter-spacing: 0.08em;
     color: var(--ink);
     text-decoration: none;
   }
 
   .wordmark-dot {
-    color: var(--accent-ink);
+    color: var(--accent);
   }
 
   .nav {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-xs) var(--space-lg);
+    gap: 0 var(--space-lg);
+    margin-left: auto;
     font-size: var(--text-body);
-    font-weight: 500;
+    font-weight: 400;
   }
 
   .nav-link {
@@ -88,5 +98,66 @@ const ui = getUi(locale);
 
   .nav-link:hover {
     text-decoration: underline;
+  }
+
+  .tools {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  /* Language switch: a pill with the translate icon and the other language's code. */
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: var(--touch-min);
+    padding: 0 16px 0 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-full);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    transition: border-color var(--motion-duration) var(--motion-curve);
+  }
+
+  .lang-switch:hover {
+    border-color: var(--ink);
+  }
+
+  /*
+   * Narrow screens, two rows and never more: the wordmark and the tools, then the four links on one
+   * line spread across the width. Below 360px they do not fit on one line, so they go 2 × 2.
+   */
+  @media (max-width: 760px) {
+    .bar {
+      gap: 0 var(--space-md);
+      min-height: 0;
+      padding-block: var(--space-sm) 0;
+    }
+
+    .tools {
+      margin-left: auto;
+    }
+
+    .nav {
+      order: 3;
+      flex-basis: 100%;
+      flex-wrap: nowrap;
+      justify-content: space-between;
+      margin-left: 0;
+      gap: 0 var(--space-sm);
+      font-size: 14px;
+      white-space: nowrap;
+    }
+  }
+
+  @media (max-width: 359px) {
+    .nav {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 </style>

@@ -10,7 +10,7 @@ const PAGES = [
   { locale: 'en', path: '/en/', ogLocale: 'en_US' },
 ] as const;
 const { profile } = content;
-const sameAs = [profile.contact.github, profile.contact.linkedin];
+const sameAs = [profile.contact.github, profile.contact.linkedin, profile.contact.medium];
 
 const attr = (page: Page, selector: string, name = 'content') => page.locator(selector).getAttribute(name);
 
@@ -57,8 +57,8 @@ for (const { locale, path, ogLocale } of PAGES) {
         jobTitle: profile.jobTitles,
         email: `mailto:${profile.contact.email}`,
         url: `${SITE}${path}`,
-        homeLocation: { name: profile.contact.location[locale] },
       });
+      expect(person).not.toHaveProperty('homeLocation');
       expect(person.sameAs).toEqual(sameAs);
     });
   });

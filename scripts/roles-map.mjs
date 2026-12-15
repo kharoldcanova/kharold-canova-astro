@@ -1,6 +1,6 @@
 // GitHub topic → role. This is the only place to extend the table (design.md D3).
 // A repo whose topics match nothing here carries no roles: its card simply shows no roles
-// label. Roles never filter the page; they only label a featured project card.
+// label. Roles never filter the page; they only label a project card.
 import { ROLE_IDS } from './schema.mjs';
 
 /** @type {Record<import('./schema.mjs').Role, string[]>} */

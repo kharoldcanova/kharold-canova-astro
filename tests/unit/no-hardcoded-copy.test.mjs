@@ -22,12 +22,12 @@ describe('copy lives in content.json, not in src/', () => {
   const phrases = [
     ...content.projects.flatMap((/** @type {{ title: { es: string, en: string } }} */ p) => [p.title.es, p.title.en]),
     ...content.profile.skills.flatMap(
-      (/** @type {{ title: { es: string, en: string }, text: { es: string, en: string }, tools: string }} */ s) => [
+      (/** @type {{ title: { es: string, en: string }, text: { es: string, en: string }, tools: string[] }} */ s) => [
         s.title.es,
         s.title.en,
         s.text.es,
         s.text.en,
-        s.tools,
+        s.tools.join(' · '),
       ],
     ),
     ...content.profile.path.flatMap(

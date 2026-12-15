@@ -3,71 +3,87 @@
 # A `**` pair in hero.intro marks the bold roles; the layout renders it as <strong>.
 
 name: Kharold Canova
-availability: { es: "Disponible · Piura, Perú · remoto", en: "Available · Piura, Peru · remote" }
 cv: { es: /cv-kharold-canova.pdf, en: /cv-kharold-canova-en.pdf }
 jobTitles: [Full Stack Developer, AI Engineer, DevOps Engineer, Mobile Developer]
 
 hero:
   intro:
-    es: "Desarrollador **full stack**, **AI Engineer** y **DevOps**. Empecé haciendo apps en Flutter con diseños propios; hoy construyo el producto completo: la app, la API, la IA y el pipeline que la publica."
-    en: "**Full stack developer**, **AI Engineer** and **DevOps**. I started out building Flutter apps with my own designs; today I build the whole product: the app, the API, the AI and the pipeline that ships it."
-  stat:
-    value: { es: "4 años", en: "4 years" }
-    label: { es: "llevando apps y APIs a producción", en: "shipping apps and APIs to production" }
+    es: "Soy **full stack**, **AI Engineer** y **DevOps**, y me gusta terminar lo que empiezo. Empecé haciendo apps en Flutter con diseños propios; hoy construyo el producto completo, desde la app hasta la IA y el pipeline que la publica. Si algo se repite dos veces, lo automatizo."
+    en: "I am a **full stack developer**, **AI Engineer** and **DevOps** engineer, and I like to finish what I start. I started building Flutter apps with my own designs; today I build the whole product, from the app to the AI and the pipeline that ships it. If something happens twice, I automate it."
+  # Up to four figures under the buttons. From the CV only: never invent a number.
+  stats:
+    - value: { es: "4 años", en: "4 years" }
+      label: { es: "llevando apps y APIs a producción", en: "shipping apps and APIs to production" }
+    - value: { es: "3 años", en: "3 years" }
+      label: { es: "en remoto con un equipo de EE.UU.", en: "working remotely with a US team" }
+  # Optional note on the portrait: what I am working on now.
+  now:
+    label: { es: "Ahora", en: "Now" }
+    text: { es: "Entrenando un LLM pequeño desde cero.", en: "Training a small LLM from scratch." }
 
 skills:
   - icon: phone
-    title: { es: "Aplicaciones móviles", en: "Mobile apps" }
+    title: { es: "Apps móviles", en: "Mobile apps" }
     text:
-      es: "Apps Flutter que llegan a App Store y Google Play, y se quedan ahí."
-      en: "Flutter apps that reach the App Store and Google Play — and stay there."
-    tools: "Flutter · BLoC · Drift · Firebase"
+      es: "Apps Flutter con Clean Architecture y BLoC, que funcionan sin conexión y avisan con notificaciones push. Las publico en App Store y Google Play."
+      en: "Flutter apps with Clean Architecture and BLoC that work offline and send push notifications. I publish them to the App Store and Google Play."
+    tools: [Flutter, Dart, BLoC, Provider, GoRouter, Drift, Firebase]
+  - icon: server
+    title: { es: "Backend y APIs", en: "Backend and APIs" }
+    text:
+      es: "APIs RESTful con Laravel y FastAPI sobre MySQL, y Firebase cuando la app necesita autenticación y datos en tiempo real."
+      en: "RESTful APIs with Laravel and FastAPI on MySQL, and Firebase when the app needs authentication and real-time data."
+    tools: [Laravel, PHP, FastAPI, MySQL, Eloquent, Firebase]
   - icon: web
-    title: { es: "Web y APIs", en: "Web and APIs" }
+    title: { es: "Frontend web", en: "Web frontend" }
     text:
-      es: "De la base de datos a la pantalla: APIs RESTful y paneles web."
-      en: "From the database to the screen: RESTful APIs and web panels."
-    tools: "Laravel · FastAPI · MySQL · Vue · React"
+      es: "Interfaces web con Vue y React: desde pantallas para un estudio legal hasta sitios estáticos como este."
+      en: "Web interfaces with Vue and React: from screens for a law firm to static sites like this one."
+    tools: [Vue, React, TypeScript, Vite, Tailwind CSS, Astro]
   - icon: ai
-    title: { es: "Inteligencia artificial", en: "Artificial intelligence" }
+    title: { es: "IA aplicada", en: "Applied AI" }
     text:
-      es: "RAG sobre datos propios y modelos que corren en el teléfono, sin nube."
-      en: "RAG over your own data and models that run on the phone, no cloud."
-    tools: "Python · LlamaIndex · Ollama · llama.cpp"
+      es: "RAG sobre datos propios, LLMs locales con Ollama y asistentes que corren en el teléfono, sin nube."
+      en: "RAG over your own data, local LLMs with Ollama and assistants that run on the phone, no cloud."
+    tools: [Python, LlamaIndex, Ollama, llama.cpp, MCP, OCR]
+  - icon: bolt
+    title: { es: "Automatización y agentes", en: "Automation and agents" }
+    text:
+      es: "Flujos que trabajan solos con n8n y Apps Script: inventario, cuentas de Google Workspace y reportes al chat. Y programo con agentes de código guiados por specs."
+      en: "Workflows that run on their own with n8n and Apps Script: inventory, Google Workspace accounts and reports to chat. And I code with spec-driven coding agents."
+    tools: [n8n, Google Apps Script, Claude Code, OpenCode, Codex, OpenSpec]
   - icon: ops
-    title: { es: "DevOps", en: "DevOps" }
+    title: { es: "DevOps y CI/CD", en: "DevOps and CI/CD" }
     text:
-      es: "Si algo se repite dos veces, lo convierto en un pipeline."
-      en: "If something happens twice, I turn it into a pipeline."
-    tools: "GitHub Actions · Docker · Linux · Nginx"
+      es: "Si algo se repite dos veces, lo convierto en un pipeline: build, firma y publicación de apps con GitHub Actions, y servidores Linux con Docker y Nginx."
+      en: "If something happens twice, I turn it into a pipeline: building, signing and publishing apps with GitHub Actions, and Linux servers with Docker and Nginx."
+    tools: [GitHub Actions, Docker, Docker Compose, Linux, Nginx, Bash, Vercel]
 
 path:
   - year: { es: "2018", en: "2018" }
     title: { es: "Ingeniería de Sistemas · UCV", en: "Systems Engineering · UCV" }
     text: { es: "Donde empezó todo; titulado en 2023.", en: "Where it all started; graduated in 2023." }
   - year: { es: "2022", en: "2022" }
-    title: { es: "TECLEAR · Piura", en: "TECLEAR · Piura" }
+    title: { es: "TECLEAR", en: "TECLEAR" }
     text:
       es: "Dos apps Flutter de principio a fin y un catálogo de widgets: una pantalla nueva pasó de una semana a 2–3 días."
       en: "Two Flutter apps from start to finish and a widget catalog: a new screen went from a week to 2–3 days."
   - year: { es: "2023", en: "2023" }
     title: { es: "Mil Mujeres Legal Services · EE.UU., remoto", en: "Mil Mujeres Legal Services · USA, remote" }
     text:
-      es: "Tres años a cargo de mm2, APIs en Laravel y la automatización de los releases."
-      en: "Three years owning mm2, Laravel APIs and release automation."
+      es: "Tres años a cargo de mm2: funcionalidades nuevas en Laravel, pantallas nuevas en Vue y la automatización de los releases."
+      en: "Three years owning mm2: new features in Laravel, new screens in Vue and release automation."
   - year: { es: "Hoy", en: "Today" }
     title: { es: "IA local", en: "Local AI" }
     text:
-      es: "LAIN, ia-sql y Alma; ahora entrenando un LLM pequeño desde cero."
-      en: "LAIN, ia-sql and Alma; now training a small LLM from scratch."
+      es: "Kipu, mis finanzas personales, guardadas en el teléfono. LAIN y Alma siguen en progreso; Pandora enseña a crear tu propia IA desde cero. Ahora entreno un LLM pequeño."
+      en: "Kipu, my personal finances, stored on the phone. LAIN and Alma are still in progress; Pandora teaches you to build your own AI from scratch. Now I'm training a small LLM."
 
 contact:
   email: kharoldcanova@gmail.com
   github: https://github.com/kharoldcanova
   linkedin: https://www.linkedin.com/in/kharoldcanova/
-  location:
-    es: "Piura, Perú (UTC−5) · remoto o híbrido en Lima"
-    en: "Piura, Peru (UTC−5) · remote or hybrid in Lima"
+  medium: https://medium.com/@kharoldcanova
   response:
     es: "Respondo en menos de 24 h · español e inglés (B1)"
     en: "I reply in under 24 h · Spanish and English (B1)"
@@ -81,16 +97,18 @@ contact:
 seo:
   title: { es: "Kharold Canova · Full stack, IA, DevOps y apps móviles", en: "Kharold Canova · Full stack, AI, DevOps and mobile" }
   description:
-    es: "Ingeniero de Sistemas en Piura, Perú. Hago apps Flutter, APIs con Laravel y FastAPI, IA aplicada que corre en local y pipelines de CI/CD."
-    en: "Systems engineer in Piura, Peru. I build Flutter apps, Laravel and FastAPI APIs, applied AI that runs locally, and CI/CD pipelines."
+    es: "Ingeniero de Sistemas. Hago apps Flutter, APIs con Laravel y FastAPI, IA aplicada que corre en local y pipelines de CI/CD."
+    en: "Systems engineer. I build Flutter apps, Laravel and FastAPI APIs, applied AI that runs locally, and CI/CD pipelines."
 
 # Interface text: navigation, buttons, section titles and labels. Every visible word comes from content/.
 ui:
   skipLink: { es: "Saltar al contenido", en: "Skip to content" }
   nav:
+    label: { es: "Principal", en: "Main" }
     what: { es: "Qué hago", en: "What I do" }
     projects: { es: "Proyectos", en: "Projects" }
     path: { es: "Trayectoria", en: "Path" }
+    contact: { es: "Contacto", en: "Contact" }
   language:
     label: { es: "EN", en: "ES" }
     name: { es: "Read this page in English", en: "Leer esta página en español" }
@@ -98,25 +116,21 @@ ui:
     skills: { es: "¿Qué es lo que puedo hacer?", en: "What can I do?" }
     projects: { es: "Algunos de mis proyectos", en: "Some of my projects" }
     projectsSubtitle:
-      es: "Cada uno en una frase. Si quieres el detalle, entra al caso."
-      en: "One sentence each. If you want the details, open the case."
+      es: "Lo que tengo en producción y lo que construyo por mi cuenta."
+      en: "What I have in production and what I build on my own."
     path: { es: "Mi camino", en: "My path" }
     contactTitle: { es: "¿Te gustaría trabajar conmigo?", en: "Would you like to work with me?" }
   buttons:
     downloadCv: { es: "Descargar CV", en: "Download CV" }
     linkedin: { es: "LinkedIn", en: "LinkedIn" }
     github: { es: "GitHub", en: "GitHub" }
+    medium: { es: "Medium", en: "Medium" }
+    email: { es: "Correo", en: "Email" }
     openProject: { es: "Ir al proyecto", en: "Open project" }
-    also: { es: "También:", en: "Also:" }
+    demo: { es: "Ver demo", en: "Live demo" }
     sendEmail: { es: "Envíame un correo", en: "Send me an email" }
-  accent:
-    label: { es: "Color de hoy", en: "Today's color" }
-    usePrefix: { es: "Usar color", en: "Use color" }
-    names:
-      azul: { es: "Azul", en: "Blue" }
-      naranja: { es: "Naranja", en: "Orange" }
-      verde: { es: "Verde", en: "Green" }
-      rojo: { es: "Rojo", en: "Red" }
+  theme:
+    dark: { es: "Modo oscuro", en: "Dark mode" }
   roleLabels:
     ai: { es: "IA", en: "AI" }
     fullstack: { es: "Full stack", en: "Full stack" }
@@ -124,11 +138,12 @@ ui:
     mobile: { es: "Mobile", en: "Mobile" }
   images:
     portraitAlt:
-      es: "Ilustración en tinta de una mujer de perfil con un peinado recogido y una flor"
-      en: "Ink illustration of a woman in profile with her hair up and a flower"
-    wideAlt:
-      es: "Ilustración en tinta de una mujer de perfil con ramas que salen de su cabello"
-      en: "Ink illustration of a woman in profile with branches coming out of her hair"
+      es: "Ilustración en tinta de una mujer de perfil con el cabello recogido, una flor y una trenza"
+      en: "Ink illustration of a woman in profile with her hair up, a flower and a braid"
+    pathAlt:
+      es: "Ilustración en tinta de una persona de cabello corto con un kimono"
+      en: "Ink illustration of a person with short hair wearing a kimono"
   footer:
-    emailLabel: { es: "Correo electrónico", en: "Email" }
-    locationLabel: { es: "Ubicación", en: "Location" }
+    navLabel: { es: "Secciones", en: "Sections" }
+    linksLabel: { es: "Encuéntrame en", en: "Find me on" }
+    backToTop: { es: "Volver arriba", en: "Back to top" }

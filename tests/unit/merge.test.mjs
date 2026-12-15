@@ -5,8 +5,12 @@ import { buildProjects } from '../../scripts/merge.mjs';
 import { ContentError, ROLE_IDS, validate } from '../../scripts/schema.mjs';
 import { NOW, repo } from './helpers.mjs';
 
-/** @param {object} raw */
-const overrides = (raw = {}) => validate('overrides', raw, 'content/overrides.yaml');
+/**
+ * Most cases test the automatic inclusion, so this helper turns it on; the "marked repos only" case
+ * (the committed default) passes autoInclude: false.
+ * @param {object} raw
+ */
+const overrides = (raw = {}) => validate('overrides', { autoInclude: true, ...raw }, 'content/overrides.yaml');
 
 /** @param {Partial<Parameters<typeof buildProjects>[0]>} input */
 function build(input) {
@@ -34,6 +38,17 @@ describe('inclusion filters', () => {
       repo({ name: 'old', pushedAt: '2025-12-01T00:00:00Z' }),
     ];
     expect(build({ repos }).projects.map((p) => p.id)).toEqual(['kept']);
+  });
+
+  it('with autoInclude off (the default), shows only the repos that have an entry', () => {
+    const repos = [repo({ name: 'marked' }), repo({ name: 'not-marked' })];
+    const off = validate('overrides', { repos: [{ repo: 'marked' }] }, 'content/overrides.yaml');
+    expect(off.autoInclude).toBe(false);
+    expect(build({ repos, overrides: off }).projects.map((p) => p.id)).toEqual(['marked']);
+    expect(build({ repos, overrides: overrides({ repos: [{ repo: 'marked' }] }) }).projects.map((p) => p.id)).toEqual([
+      'marked',
+      'not-marked',
+    ]);
   });
 
   it('follows maxAgeMonths', () => {

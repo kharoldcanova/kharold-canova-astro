@@ -3,6 +3,18 @@ import { describe, expect, it } from 'vitest';
 import { ContentError, validate } from '../../scripts/schema.mjs';
 import { loadYaml } from './helpers.mjs';
 
+/**
+ * Two local projects, like entries of content/projects.yaml (the committed file may be empty).
+ * Loosely typed, like loaded YAML: the tests break them on purpose.
+ * @returns {any[]}
+ */
+function localProjects() {
+  return [
+    { id: 'mm2', title: { es: 'mm2', en: 'mm2' }, summary: { es: 'Una app.', en: 'An app.' }, roles: ['mobile', 'devops'] },
+    { id: 'kipu', title: { es: 'Kipu', en: 'Kipu' }, summary: { es: 'Finanzas.', en: 'Finances.' }, roles: ['mobile'] },
+  ];
+}
+
 /** @param {() => unknown} fn */
 function errorsOf(fn) {
   try {
@@ -25,6 +37,7 @@ describe('valid files', () => {
 
   it('accepts the committed overrides.yaml and applies defaults', () => {
     const overrides = validate('overrides', { repos: [{ repo: 'lain', order: 2 }] }, 'content/overrides.yaml');
+    expect(overrides.autoInclude).toBe(false);
     expect(overrides.maxAgeMonths).toBe(12);
     expect(overrides.hide).toEqual([]);
     expect(() => validate('overrides', loadYaml('content/overrides.yaml'), 'content/overrides.yaml')).not.toThrow();
@@ -41,7 +54,7 @@ describe('missing translation', () => {
   });
 
   it('names the file, the entry and the language in projects.yaml', () => {
-    const projects = loadYaml('content/projects.yaml');
+    const projects = localProjects();
     delete projects[0].summary.es;
     expect(errorsOf(() => validate('projects', projects, 'content/projects.yaml'))).toEqual([
       'content/projects.yaml: [mm2].summary.es: missing the Spanish (es) text',
@@ -50,19 +63,19 @@ describe('missing translation', () => {
 
   it('names the file, the entry and the language in overrides.yaml', () => {
     const overrides = loadYaml('content/overrides.yaml');
-    overrides.repos[0].bigLabel = { es: 'de RAM' };
+    overrides.repos[0].bigLabel = { es: 'del NIST' };
     expect(errorsOf(() => validate('overrides', overrides, 'content/overrides.yaml'))).toEqual([
-      'content/overrides.yaml: repos[lain].bigLabel.en: missing the English (en) text',
+      `content/overrides.yaml: repos[${overrides.repos[0].repo}].bigLabel.en: missing the English (en) text`,
     ]);
   });
 });
 
 describe('other invalid content', () => {
   it('rejects an unknown role and names the entry and the role', () => {
-    const projects = loadYaml('content/projects.yaml');
+    const projects = localProjects();
     projects[1].roles = ['devops', 'backend'];
     const [message] = errorsOf(() => validate('projects', projects, 'content/projects.yaml'));
-    expect(message).toContain('content/projects.yaml: [it-automation].roles[1]: unknown value "backend"');
+    expect(message).toContain('content/projects.yaml: [kipu].roles[1]: unknown value "backend"');
   });
 
   it('rejects an unknown icon key and names the entry and the icon', () => {
@@ -72,7 +85,7 @@ describe('other invalid content', () => {
   });
 
   it('rejects a title given as a plain string', () => {
-    const projects = loadYaml('content/projects.yaml');
+    const projects = localProjects();
     projects[0].title = 'mm2';
     expect(errorsOf(() => validate('projects', projects, 'content/projects.yaml'))).toEqual([
       'content/projects.yaml: [mm2].title: must be { es, en }, not a plain string',
@@ -120,7 +133,12 @@ describe('empty values saved by Pages CMS', () => {
       hide: [],
       repos: [{ repo: 'lain', title: { es: '', en: '' }, big: '', roles: [], icon: '', links: { demo: '' }, order: null }],
     };
-    expect(validate('overrides', raw, 'content/overrides.yaml')).toEqual({ maxAgeMonths: 12, hide: [], repos: [{ repo: 'lain' }] });
+    expect(validate('overrides', raw, 'content/overrides.yaml')).toEqual({
+      autoInclude: false,
+      maxAgeMonths: 12,
+      hide: [],
+      repos: [{ repo: 'lain' }],
+    });
   });
 
   it('still reports a half-filled translation', () => {
@@ -131,7 +149,7 @@ describe('empty values saved by Pages CMS', () => {
   });
 
   it('reports a required text left empty', () => {
-    const projects = loadYaml('content/projects.yaml');
+    const projects = localProjects();
     projects[0].title = '';
     expect(errorsOf(() => validate('projects', projects, 'content/projects.yaml'))).toEqual([
       'content/projects.yaml: [mm2].title: is required',

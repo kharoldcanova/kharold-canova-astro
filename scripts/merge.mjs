@@ -114,7 +114,8 @@ export function buildProjects({ repos, overrides, projects, now }) {
   for (const repo of repos ?? []) {
     if (hidden.has(repo.name)) continue;
     const entry = entries.get(repo.name);
-    if (!entry && !passesFilters(repo, now, overrides.maxAgeMonths)) continue;
+    // Without an entry, a repo shows only when autoInclude is on and it passes the filters.
+    if (!entry && !(overrides.autoInclude && passesFilters(repo, now, overrides.maxAgeMonths))) continue;
     const project = entry ? applyOverride(deriveProject(repo), entry) : deriveProject(repo);
     if (!project.summary.es || !project.summary.en) {
       errors.push(`${file}: repos[${repo.name}]: the repo has no GitHub description, so the entry must set summary`);
@@ -128,7 +129,7 @@ export function buildProjects({ repos, overrides, projects, now }) {
   const local = projects.map((project) => ({
     ...project,
     source: /** @type {const} */ ('local'),
-    stack: [],
+    stack: project.stack ?? [],
     featured: project.featured ?? false,
     links: cleanLinks(project.links),
   }));

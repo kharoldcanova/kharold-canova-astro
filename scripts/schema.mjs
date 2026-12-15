@@ -2,7 +2,7 @@
 import { z } from 'zod';
 
 export const ROLE_IDS = /** @type {const} */ (['ai', 'fullstack', 'devops', 'mobile']);
-export const ICONS = /** @type {const} */ (['phone', 'web', 'ai', 'ops', 'eye', 'db']);
+export const ICONS = /** @type {const} */ (['phone', 'web', 'ai', 'ops', 'eye', 'db', 'server', 'bolt', 'lock', 'mic', 'chat', 'pen']);
 export const ACCENT_IDS = /** @type {const} */ (['azul', 'naranja', 'verde', 'rojo']);
 
 /** @typedef {(typeof ROLE_IDS)[number]} Role */
@@ -26,7 +26,7 @@ const links = z.strictObject({
 
 /**
  * Fields a project file entry (projects.yaml or an overrides.yaml repo entry) may set.
- * `stack` is derived from GitHub only and lives on the merged content project, not here.
+ * `stack` is derived from GitHub for repos; set it to replace that list, or to give one to a local project.
  */
 const projectFields = {
   title: bilingual,
@@ -37,6 +37,7 @@ const projectFields = {
   featured: z.boolean().optional(),
   order: z.number().int().optional(),
   icon: icon.optional(),
+  stack: z.array(text).optional(),
   links: links.optional(),
 };
 
@@ -74,6 +75,8 @@ export const overrideSchema = z
 
 export const overridesFileSchema = z
   .strictObject({
+    // false: only the repos with an entry in `repos` are shown. true: every repo that passes the filters too.
+    autoInclude: z.boolean().default(false),
     maxAgeMonths: z.number().int().min(1).max(120).default(12),
     hide: z.array(repoName).default([]),
     repos: z.array(overrideSchema).default([]),
@@ -92,7 +95,7 @@ const skillSchema = z.strictObject({
   icon,
   title: bilingual,
   text: bilingual,
-  tools: text,
+  tools: z.array(text).min(1),
 });
 
 const pathItemSchema = z.strictObject({
@@ -103,7 +106,7 @@ const pathItemSchema = z.strictObject({
 
 const uiSchema = z.strictObject({
   skipLink: bilingual,
-  nav: z.strictObject({ what: bilingual, projects: bilingual, path: bilingual }),
+  nav: z.strictObject({ label: bilingual, what: bilingual, projects: bilingual, path: bilingual, contact: bilingual }),
   language: z.strictObject({ label: bilingual, name: bilingual }),
   sections: z.strictObject({
     skills: bilingual,
@@ -116,28 +119,26 @@ const uiSchema = z.strictObject({
     downloadCv: bilingual,
     linkedin: bilingual,
     github: bilingual,
+    medium: bilingual,
+    email: bilingual,
     openProject: bilingual,
-    also: bilingual,
+    demo: bilingual,
     sendEmail: bilingual,
   }),
-  accent: z.strictObject({
-    label: bilingual,
-    usePrefix: bilingual,
-    names: z.strictObject({ azul: bilingual, naranja: bilingual, verde: bilingual, rojo: bilingual }),
-  }),
+  theme: z.strictObject({ dark: bilingual }),
   roleLabels: z.strictObject({ ai: bilingual, fullstack: bilingual, devops: bilingual, mobile: bilingual }),
-  images: z.strictObject({ portraitAlt: bilingual, wideAlt: bilingual }),
-  footer: z.strictObject({ emailLabel: bilingual, locationLabel: bilingual }),
+  images: z.strictObject({ portraitAlt: bilingual, pathAlt: bilingual }),
+  footer: z.strictObject({ navLabel: bilingual, linksLabel: bilingual, backToTop: bilingual }),
 });
 
 export const profileSchema = z.strictObject({
   name: text,
-  availability: bilingual,
   cv: bilingual,
   jobTitles: z.array(text).min(1),
   hero: z.strictObject({
     intro: bilingual,
-    stat: z.strictObject({ value: bilingual, label: bilingual }),
+    stats: z.array(z.strictObject({ value: bilingual, label: bilingual })).min(1).max(4),
+    now: z.strictObject({ label: bilingual, text: bilingual }).optional(),
   }),
   skills: z.array(skillSchema).min(1),
   path: z.array(pathItemSchema),
@@ -145,7 +146,7 @@ export const profileSchema = z.strictObject({
     email: z.email(),
     github: z.url(),
     linkedin: z.url(),
-    location: bilingual,
+    medium: z.url(),
     response: bilingual,
     mail: z.strictObject({ subject: bilingual, body: bilingual }),
   }),

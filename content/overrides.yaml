@@ -1,28 +1,96 @@
-# Curation of the projects that come from GitHub (see design.md D3 in openspec/changes/migrate-to-astro/).
-# Every public repo of kharoldcanova that is not a fork or archived, has a description and was pushed in the
-# last `maxAgeMonths` months shows up on its own. Use this file to hide a repo or to change how it looks.
-# Editable with Pages CMS (.pages.yml); a save there rewrites this file and may drop these comments.
+# Which GitHub repos show on the page, and how. Editable with Pages CMS (.pages.yml); a save there
+# rewrites this file and may drop these comments (the rules live in AGENTS.md and .pages.yml too).
+#
+# Only the repos listed under `repos` are shown (plus content/projects.yaml). To show a repo, add an
+# entry; to drop it, delete its entry. `order` sorts (lower first);
+# `featured: true` puts a project before the rest. The cards share one uniform grid (DESIGN.md 3.6).
+# Set `autoInclude: true` to also show, on their own, every public repo that is not a fork or archived,
+# has a description and was pushed in the last `maxAgeMonths` months (`hide` then leaves some out).
 
+autoInclude: false
 maxAgeMonths: 12
-
-# Repo names to leave out of the page.
 hide: []
 
 # One entry per repo, by GitHub repo name. Each field you set replaces the value derived from GitHub;
 # `links` merges key by key. Text fields are { es, en }. `big` is a figure with no words to translate.
-# `roles` only labels the featured card; it never filters the page.
+# `roles` only labels the card; it never filters the page. Summaries and figures come from each README.
 repos:
-  - repo: lain
-    title: { es: LAIN, en: LAIN }
+  - repo: pqc-flutter-demo
     summary:
-      es: "Un asistente que ve y habla en tu teléfono, sin internet."
-      en: "An assistant that sees and talks on your phone, with no internet."
-    big: "~3 GB"
-    bigLabel: { es: "de RAM, cero nube", en: "of RAM, zero cloud" }
-    roles: [ai, mobile]
-    icon: eye
-    featured: true
+      es: "Criptografía poscuántica de punta a punta en Flutter: ML-KEM-768 para acordar claves y ML-DSA-65 para firmar, en Dart puro."
+      en: "End-to-end post-quantum cryptography in Flutter: ML-KEM-768 to agree on keys and ML-DSA-65 to sign, in pure Dart."
+    big: "FIPS 203 · 204"
+    bigLabel: { es: "los estándares poscuánticos del NIST", en: "NIST's post-quantum standards" }
+    roles: [mobile]
+    icon: lock
+    stack: [Flutter, Dart]
+    links: { demo: "https://kharoldcanova.github.io/pqc-flutter-demo/" }
+    order: 1
+
+  - repo: pandora
+    summary:
+      es: "Crea tu propia IA desde cero, en español y sin saber nada del tema: una guía paso a paso basada en MiniMind."
+      en: "Build your own AI from scratch, in Spanish, knowing nothing about it: a step-by-step guide based on MiniMind."
+    roles: [ai]
+    icon: ai
+    stack: [Python, PyTorch]
     order: 2
+
+  - repo: rag-chatbot
+    summary:
+      es: "Le preguntas a tus documentos, hojas de cálculo y bases SQL, y responde con Claude, OpenAI u Ollama."
+      en: "Ask your documents, spreadsheets and SQL databases, and it answers with Claude, OpenAI or Ollama."
+    roles: [ai, fullstack]
+    icon: chat
+    stack: [Python, FastAPI, ChromaDB, Docker]
+    order: 3
+
+  - repo: kharold-canova
+    title: { es: kharold-canova-flutter, en: kharold-canova-flutter }
+    summary:
+      es: "La versión anterior de este portafolio, hecha en Flutter web con BLoC, en dos idiomas y con tema claro y oscuro."
+      en: "The previous version of this portfolio, built with Flutter web and BLoC, in two languages with light and dark themes."
+    roles: [fullstack, mobile]
+    icon: web
+    stack: [Flutter, Dart, BLoC]
+    order: 4
+
+  - repo: llms-webbrowser
+    summary:
+      es: "Modelos de IA que corren en tu navegador con WebGPU o WASM: sin API keys, sin backend y sin subir archivos."
+      en: "AI models that run in your browser with WebGPU or WASM: no API keys, no backend, no uploads."
+    big: "3 demos"
+    bigLabel: { es: "texto a emojis, embeddings y quitar fondos", en: "text to emoji, embeddings and background removal" }
+    roles: [ai, fullstack]
+    icon: bolt
+    stack: [JavaScript, Vite, WebGPU]
+    order: 5
+
+  - repo: myagent
+    summary:
+      es: "Un agente de IA en Python hecho con Strands Agents, que usa modelos locales de Ollama."
+      en: "A Python AI agent built with Strands Agents, running local Ollama models."
+    roles: [ai]
+    icon: ai
+    stack: [Python, Strands, Ollama]
+    order: 6
+
+  - repo: backup-glpi-drive
+    summary:
+      es: "Respaldos automáticos de bases MySQL y MariaDB: los comprime y los sube solos a Google Drive con rclone."
+      en: "Automatic MySQL and MariaDB backups: it compresses them and uploads them to Google Drive with rclone."
+    roles: [devops]
+    icon: ops
+    stack: [Bash, MySQL, MariaDB]
+    order: 7
+
+  - repo: design-md
+    summary:
+      es: "Una skill para agentes que define el diseño de una app."
+      en: "An agent skill that defines an app's design."
+    roles: [ai, fullstack]
+    icon: pen
+    order: 8
 
   - repo: ia-sql
     summary:
@@ -32,26 +100,23 @@ repos:
     bigLabel: { es: "con modelos locales", en: "with local models" }
     roles: [ai, fullstack]
     icon: db
-    featured: true
-    order: 3
+    stack: [Python, Ollama, MySQL, Streamlit]
+    order: 9
 
-  - repo: alma
+  - repo: asistente
     summary:
-      es: "Un asistente de IA que corre en tu PC, sin nube."
-      en: "An AI assistant that runs on your PC, no cloud."
+      es: "Un asistente de voz en Python: escucha lo que dices y te responde en voz alta."
+      en: "A Python voice assistant: it listens to what you say and answers out loud."
     roles: [ai]
-    order: 70
+    icon: mic
+    stack: [Python]
+    order: 10
 
-  - repo: design-md
+  - repo: telegram-ollama-bot
     summary:
-      es: "Una skill para agentes que define el diseño de una app."
-      en: "An agent skill that defines an app's design."
-    roles: [ai, fullstack]
-    order: 80
-
-  - repo: pqc-flutter-demo
-    summary:
-      es: "Demo de criptografía poscuántica en Flutter."
-      en: "Post-quantum cryptography demo in Flutter."
-    roles: [mobile]
-    order: 90
+      es: "Un bot de Telegram que responde con un modelo local de Ollama, armado con n8n y Docker."
+      en: "A Telegram bot that answers with a local Ollama model, built with n8n and Docker."
+    roles: [ai, devops]
+    icon: server
+    stack: [Docker, Ollama]
+    order: 11

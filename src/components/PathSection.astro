@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import wide from '../assets/ink-wide-hd.jpg';
+import art from '../assets/ink-kimono.jpg';
 import { getProfile, getUi, type Locale } from '../lib/content';
 
 interface Props {
@@ -18,11 +18,11 @@ const ui = getUi(locale);
       <div class="container path-inner">
         <div class="path-image">
           <Image
-            src={wide}
-            alt={ui.images.wideAlt}
-            class="wide-image"
-            widths={[480, 720, 1024, 1368, 2052]}
-            sizes="(max-width: 600px) 100vw, (max-width: 1000px) 60vw, 620px"
+            src={art}
+            alt={ui.images.pathAlt}
+            class="path-art"
+            widths={[360, 480, 720, 864]}
+            sizes="(max-width: 600px) 100vw, 480px"
           />
         </div>
         <div class="path-body">
@@ -52,16 +52,20 @@ const ui = getUi(locale);
   }
 
   .path-image {
-    flex: 1 1 460px;
+    flex: 1 1 360px;
     min-width: 0;
+    max-width: 480px;
+    margin-inline: auto;
   }
 
-  .wide-image {
+  .path-art {
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 3 / 4;
     object-fit: contain;
+    background: var(--art-paper);
+    border-radius: var(--radius-card);
   }
 
   .path-body {
@@ -75,7 +79,7 @@ const ui = getUi(locale);
   .path-title {
     margin: 0 0 var(--space-lg);
     font-size: var(--text-section-title);
-    font-weight: 800;
+    font-weight: 300;
     line-height: var(--leading-section-title);
     letter-spacing: var(--tracking-section-title);
   }
@@ -87,12 +91,13 @@ const ui = getUi(locale);
     border-top: 1px solid var(--line);
   }
 
+  /* 24px so the accent itself reads as large text (AA 3:1) on paper in both themes. */
   .path-year {
-    flex: 0 0 72px;
-    font-size: 18px;
-    font-weight: 800;
-    line-height: var(--leading-body);
-    color: var(--accent-ink);
+    flex: 0 0 80px;
+    font-size: var(--text-year);
+    font-weight: 300;
+    line-height: 1.2;
+    color: var(--accent);
     transition: color var(--motion-duration) var(--motion-curve);
   }
 
@@ -104,6 +109,7 @@ const ui = getUi(locale);
   }
 
   .path-row-title {
+    font-weight: 400;
     font-size: 18px;
     line-height: var(--leading-body);
     color: var(--ink);

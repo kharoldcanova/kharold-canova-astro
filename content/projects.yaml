@@ -1,6 +1,6 @@
-# Work without a public repo. Public GitHub repos are fetched automatically and curated in overrides.yaml:
-# don't list them here. Same fields as an entry in overrides.yaml, with `id` instead of `repo`, plus a
-# required roles list. Text fields are { es, en }. Figures from the CV only.
+# Work without a public repo. Every entry here is shown; to drop one, delete it. GitHub repos are
+# listed and curated in overrides.yaml: don't list them here. Same fields as an entry in overrides.yaml,
+# with `id` instead of `repo`, plus a required roles list. Text fields are { es, en }. Figures from the CV only.
 
 - id: mm2
   title: { es: mm2, en: mm2 }
@@ -11,32 +11,8 @@
   bigLabel: { es: "para publicar en las dos tiendas", en: "to publish to both stores" }
   roles: [mobile, devops]
   icon: phone
-  featured: true
-  order: 1
-
-- id: it-automation
-  title: { es: "Automatización de TI", en: "IT automation" }
-  summary:
-    es: "Tres flujos de TI automatizados con Apps Script."
-    en: "Three IT workflows automated with Apps Script."
-  roles: [devops]
-  order: 40
-
-- id: laravel-vue
-  title: { es: "APIs Laravel + Vue", en: "Laravel + Vue APIs" }
-  summary:
-    es: "APIs RESTful con Laravel y MySQL, y pantallas en Vue para el estudio legal."
-    en: "RESTful APIs with Laravel and MySQL, and Vue screens for the law firm."
-  roles: [fullstack]
-  order: 30
-
-- id: teclear-widgets
-  title: { es: "Catálogo de widgets", en: "Widget catalog" }
-  summary:
-    es: "Un catálogo de widgets compartido por dos apps Flutter."
-    en: "A widget catalog shared by two Flutter apps."
-  roles: [mobile]
-  order: 50
+  stack: [Flutter, BLoC, Firebase, GitHub Actions]
+  order: 0
 
 - id: kipu
   title: { es: Kipu, en: Kipu }
@@ -44,5 +20,5 @@
     es: "Mis finanzas personales, offline."
     en: "My personal finances, offline."
   roles: [mobile]
-  order: 60
-  # When Kipu gets a public repo, delete this entry and move its fields to a `repos` entry in overrides.yaml.
+  stack: [Flutter, BLoC, Drift]
+  order: 12

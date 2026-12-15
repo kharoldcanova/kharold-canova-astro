@@ -1,0 +1,78 @@
+---
+// Dark mode button (DESIGN.md 3.10). Only visible with JavaScript; without it the page
+// follows the system preference.
+import { getUi, type Locale } from '../lib/content';
+import StrokeIcon from './StrokeIcon.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ui = getUi(locale);
+---
+
+<button type="button" class="theme-toggle" data-theme-toggle data-needs-js aria-pressed="false" aria-label={ui.theme.dark} title={ui.theme.dark}>
+  <span class="icon-moon"><StrokeIcon name="moon" size={20} /></span>
+  <span class="icon-sun"><StrokeIcon name="sun" size={20} /></span>
+</button>
+
+<script>
+  const root = document.documentElement;
+  const system = window.matchMedia('(prefers-color-scheme: dark)');
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]')];
+  const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : system.matches);
+
+  function syncPressed() {
+    for (const button of buttons) button.setAttribute('aria-pressed', String(isDark()));
+  }
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      const next = isDark() ? 'light' : 'dark';
+      root.dataset.theme = next;
+      syncPressed();
+      try {
+        localStorage.setItem('kc-theme', next);
+      } catch {
+        // Storage unavailable: the theme still applies for this visit.
+      }
+    });
+  }
+
+  system.addEventListener('change', syncPressed);
+  syncPressed();
+</script>
+
+<style>
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--touch-min);
+    height: var(--touch-min);
+    padding: 0;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-full);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .theme-toggle:hover {
+    border-color: var(--ink);
+  }
+
+  .theme-toggle span {
+    display: inline-flex;
+  }
+
+  .icon-sun,
+  .theme-toggle[aria-pressed='true'] .icon-moon {
+    display: none !important;
+  }
+
+  .theme-toggle[aria-pressed='true'] .icon-sun {
+    display: inline-flex !important;
+  }
+</style>

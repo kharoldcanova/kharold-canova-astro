@@ -3,14 +3,13 @@ import { describe, expect, it } from 'vitest';
 import content from '../../src/data/content.json';
 import {
   boldParts,
-  getFeaturedProjects,
   getProfile,
   getProjects,
-  getRestProjects,
   getRoleLabel,
   getUi,
   localize,
   localePath,
+  projectActions,
   projectIcon,
 } from '../../src/lib/content';
 
@@ -31,16 +30,25 @@ describe('boldParts', () => {
       { text: '.', strong: false },
     ]);
   });
+
+  it('bolds the first segment when the text starts with **', () => {
+    expect(boldParts('**Full stack** and **DevOps**.')).toEqual([
+      { text: 'Full stack', strong: true },
+      { text: ' and ', strong: false },
+      { text: 'DevOps', strong: true },
+      { text: '.', strong: false },
+    ]);
+  });
 });
 
 describe('accessors', () => {
   it('localizes the profile and the interface text', () => {
-    expect(getProfile('en').contact.location).toContain('Piura, Peru');
-    expect(getProfile('es').hero.stat.value).toBe('4 años');
-    expect(getProfile('es').skills).toHaveLength(4);
+    expect(getProfile('en').contact.medium).toBe('https://medium.com/@kharoldcanova');
+    expect(getProfile('es').hero.stats[0]!.value).toBe('4 años');
+    expect(getProfile('es').skills).toHaveLength(6);
     expect(getProfile('es').path[3]?.year).toBe('Hoy');
     expect(getProfile('en').path[3]?.year).toBe('Today');
-    expect(getUi('es').accent.label).toBe('Color de hoy');
+    expect(getUi('es').nav.contact).toBe('Contacto');
     expect(getUi('es').roleLabels.ai).toBe('IA');
   });
 
@@ -50,15 +58,29 @@ describe('accessors', () => {
     expect(getRoleLabel('es', 'mobile')).toBe('Mobile');
   });
 
-  it('gives each project its roles label, resolved icon and the link its card opens', () => {
+  it('gives each project its roles label, resolved icon and the buttons of its card', () => {
     const projects = getProjects('es');
-    const lain = projects.find((p) => p.id === 'lain');
-    expect(lain?.rolesLabel).toBe('IA · Mobile');
-    expect(lain?.icon).toBe('eye');
-    expect(lain?.href).toBe('https://github.com/kharoldcanova/lain');
-    expect(getProjects('en').find((p) => p.id === 'lain')?.rolesLabel).toBe('AI · Mobile');
-    expect(projects.find((p) => p.id === 'mm2')?.href).toBeUndefined();
-    expect(projects.find((p) => p.id === 'mm2')?.icon).toBe('phone');
+    const site = projects.find((p) => p.id === 'kharold-canova');
+    expect(site?.title).toBe('kharold-canova-flutter');
+    expect(site?.rolesLabel).toBe('Full stack · Mobile');
+    expect(site?.icon).toBe('web');
+    expect(site?.actions).toEqual([{ kind: 'repo', href: 'https://github.com/kharoldcanova/kharold-canova', label: 'GitHub' }]);
+    expect(getProjects('en').find((p) => p.id === 'ia-sql')?.rolesLabel).toBe('AI · Full stack');
+    // A demo comes first, then the repo.
+    expect(projects.find((p) => p.id === 'pqc-flutter-demo')?.actions).toEqual([
+      { kind: 'open', href: 'https://kharoldcanova.github.io/pqc-flutter-demo/', label: 'Ver demo' },
+      { kind: 'repo', href: 'https://github.com/kharoldcanova/pqc-flutter-demo', label: 'GitHub' },
+    ]);
+    // No real link, no button.
+    expect(projects.find((p) => p.id === 'mm2')?.actions).toEqual([]);
+  });
+
+  it('labels a site or case study "Ir al proyecto" and a demo "Ver demo"', () => {
+    expect(projectActions('es', { site: 'https://a.dev' })).toEqual([{ kind: 'open', href: 'https://a.dev', label: 'Ir al proyecto' }]);
+    expect(projectActions('en', { caseStudy: 'https://a.dev/c' })[0]?.label).toBe('Open project');
+    expect(projectActions('en', { demo: 'https://a.dev/d', site: 'https://a.dev' })).toEqual([
+      { kind: 'open', href: 'https://a.dev/d', label: 'Live demo' },
+    ]);
   });
 
   it('falls back to a role-based icon when a project sets none', () => {
@@ -67,12 +89,23 @@ describe('accessors', () => {
     expect(projectIcon({ roles: [] })).toBe('db');
   });
 
-  it('splits featured cards from the rest, keeping every project exactly once', () => {
-    const featured = getFeaturedProjects('es');
-    const rest = getRestProjects('es');
-    expect(featured.map((p) => p.id)).toEqual(['mm2', 'lain', 'ia-sql']);
-    expect(featured.map((p) => p.id).concat(rest.map((p) => p.id))).toHaveLength(content.projects.length);
-    expect(new Set(featured.map((p) => p.id).concat(rest.map((p) => p.id))).size).toBe(content.projects.length);
+  it('lists every project once, in the curated order', () => {
+    expect(getProjects('es').map((p) => p.id)).toEqual([
+      'mm2',
+      'pqc-flutter-demo',
+      'pandora',
+      'rag-chatbot',
+      'kharold-canova',
+      'llms-webbrowser',
+      'myagent',
+      'backup-glpi-drive',
+      'design-md',
+      'ia-sql',
+      'asistente',
+      'telegram-ollama-bot',
+      'kipu',
+    ]);
+    expect(getProjects('en')).toHaveLength(content.projects.length);
   });
 
   it('builds the home path for each language', () => {

@@ -1,10 +1,6 @@
 {
   "profile": {
     "name": "Kharold Canova",
-    "availability": {
-      "es": "Disponible · Piura, Perú · remoto",
-      "en": "Available · Piura, Peru · remote"
-    },
     "cv": {
       "es": "/cv-kharold-canova.pdf",
       "en": "/cv-kharold-canova-en.pdf"
@@ -17,17 +13,39 @@
     ],
     "hero": {
       "intro": {
-        "es": "Desarrollador **full stack**, **AI Engineer** y **DevOps**. Empecé haciendo apps en Flutter con diseños propios; hoy construyo el producto completo: la app, la API, la IA y el pipeline que la publica.",
-        "en": "**Full stack developer**, **AI Engineer** and **DevOps**. I started out building Flutter apps with my own designs; today I build the whole product: the app, the API, the AI and the pipeline that ships it."
+        "es": "Soy **full stack**, **AI Engineer** y **DevOps**, y me gusta terminar lo que empiezo. Empecé haciendo apps en Flutter con diseños propios; hoy construyo el producto completo, desde la app hasta la IA y el pipeline que la publica. Si algo se repite dos veces, lo automatizo.",
+        "en": "I am a **full stack developer**, **AI Engineer** and **DevOps** engineer, and I like to finish what I start. I started building Flutter apps with my own designs; today I build the whole product, from the app to the AI and the pipeline that ships it. If something happens twice, I automate it."
       },
-      "stat": {
-        "value": {
-          "es": "4 años",
-          "en": "4 years"
+      "stats": [
+        {
+          "value": {
+            "es": "4 años",
+            "en": "4 years"
+          },
+          "label": {
+            "es": "llevando apps y APIs a producción",
+            "en": "shipping apps and APIs to production"
+          }
         },
+        {
+          "value": {
+            "es": "3 años",
+            "en": "3 years"
+          },
+          "label": {
+            "es": "en remoto con un equipo de EE.UU.",
+            "en": "working remotely with a US team"
+          }
+        }
+      ],
+      "now": {
         "label": {
-          "es": "llevando apps y APIs a producción",
-          "en": "shipping apps and APIs to production"
+          "es": "Ahora",
+          "en": "Now"
+        },
+        "text": {
+          "es": "Entrenando un LLM pequeño desde cero.",
+          "en": "Training a small LLM from scratch."
         }
       }
     },
@@ -35,50 +53,118 @@
       {
         "icon": "phone",
         "title": {
-          "es": "Aplicaciones móviles",
+          "es": "Apps móviles",
           "en": "Mobile apps"
         },
         "text": {
-          "es": "Apps Flutter que llegan a App Store y Google Play, y se quedan ahí.",
-          "en": "Flutter apps that reach the App Store and Google Play — and stay there."
+          "es": "Apps Flutter con Clean Architecture y BLoC, que funcionan sin conexión y avisan con notificaciones push. Las publico en App Store y Google Play.",
+          "en": "Flutter apps with Clean Architecture and BLoC that work offline and send push notifications. I publish them to the App Store and Google Play."
         },
-        "tools": "Flutter · BLoC · Drift · Firebase"
+        "tools": [
+          "Flutter",
+          "Dart",
+          "BLoC",
+          "Provider",
+          "GoRouter",
+          "Drift",
+          "Firebase"
+        ]
+      },
+      {
+        "icon": "server",
+        "title": {
+          "es": "Backend y APIs",
+          "en": "Backend and APIs"
+        },
+        "text": {
+          "es": "APIs RESTful con Laravel y FastAPI sobre MySQL, y Firebase cuando la app necesita autenticación y datos en tiempo real.",
+          "en": "RESTful APIs with Laravel and FastAPI on MySQL, and Firebase when the app needs authentication and real-time data."
+        },
+        "tools": [
+          "Laravel",
+          "PHP",
+          "FastAPI",
+          "MySQL",
+          "Eloquent",
+          "Firebase"
+        ]
       },
       {
         "icon": "web",
         "title": {
-          "es": "Web y APIs",
-          "en": "Web and APIs"
+          "es": "Frontend web",
+          "en": "Web frontend"
         },
         "text": {
-          "es": "De la base de datos a la pantalla: APIs RESTful y paneles web.",
-          "en": "From the database to the screen: RESTful APIs and web panels."
+          "es": "Interfaces web con Vue y React: desde pantallas para un estudio legal hasta sitios estáticos como este.",
+          "en": "Web interfaces with Vue and React: from screens for a law firm to static sites like this one."
         },
-        "tools": "Laravel · FastAPI · MySQL · Vue · React"
+        "tools": [
+          "Vue",
+          "React",
+          "TypeScript",
+          "Vite",
+          "Tailwind CSS",
+          "Astro"
+        ]
       },
       {
         "icon": "ai",
         "title": {
-          "es": "Inteligencia artificial",
-          "en": "Artificial intelligence"
+          "es": "IA aplicada",
+          "en": "Applied AI"
         },
         "text": {
-          "es": "RAG sobre datos propios y modelos que corren en el teléfono, sin nube.",
-          "en": "RAG over your own data and models that run on the phone, no cloud."
+          "es": "RAG sobre datos propios, LLMs locales con Ollama y asistentes que corren en el teléfono, sin nube.",
+          "en": "RAG over your own data, local LLMs with Ollama and assistants that run on the phone, no cloud."
         },
-        "tools": "Python · LlamaIndex · Ollama · llama.cpp"
+        "tools": [
+          "Python",
+          "LlamaIndex",
+          "Ollama",
+          "llama.cpp",
+          "MCP",
+          "OCR"
+        ]
+      },
+      {
+        "icon": "bolt",
+        "title": {
+          "es": "Automatización y agentes",
+          "en": "Automation and agents"
+        },
+        "text": {
+          "es": "Flujos que trabajan solos con n8n y Apps Script: inventario, cuentas de Google Workspace y reportes al chat. Y programo con agentes de código guiados por specs.",
+          "en": "Workflows that run on their own with n8n and Apps Script: inventory, Google Workspace accounts and reports to chat. And I code with spec-driven coding agents."
+        },
+        "tools": [
+          "n8n",
+          "Google Apps Script",
+          "Claude Code",
+          "OpenCode",
+          "Codex",
+          "OpenSpec"
+        ]
       },
       {
         "icon": "ops",
         "title": {
-          "es": "DevOps",
-          "en": "DevOps"
+          "es": "DevOps y CI/CD",
+          "en": "DevOps and CI/CD"
         },
         "text": {
-          "es": "Si algo se repite dos veces, lo convierto en un pipeline.",
-          "en": "If something happens twice, I turn it into a pipeline."
+          "es": "Si algo se repite dos veces, lo convierto en un pipeline: build, firma y publicación de apps con GitHub Actions, y servidores Linux con Docker y Nginx.",
+          "en": "If something happens twice, I turn it into a pipeline: building, signing and publishing apps with GitHub Actions, and Linux servers with Docker and Nginx."
         },
-        "tools": "GitHub Actions · Docker · Linux · Nginx"
+        "tools": [
+          "GitHub Actions",
+          "Docker",
+          "Docker Compose",
+          "Linux",
+          "Nginx",
+          "Bash",
+          "Vercel"
+        ]
       }
     ],
     "path": [
@@ -102,8 +188,8 @@
           "en": "2022"
         },
         "title": {
-          "es": "TECLEAR · Piura",
-          "en": "TECLEAR · Piura"
+          "es": "TECLEAR",
+          "en": "TECLEAR"
         },
         "text": {
           "es": "Dos apps Flutter de principio a fin y un catálogo de widgets: una pantalla nueva pasó de una semana a 2–3 días.",
@@ -120,8 +206,8 @@
           "en": "Mil Mujeres Legal Services · USA, remote"
         },
         "text": {
-          "es": "Tres años a cargo de mm2, APIs en Laravel y la automatización de los releases.",
-          "en": "Three years owning mm2, Laravel APIs and release automation."
+          "es": "Tres años a cargo de mm2: funcionalidades nuevas en Laravel, pantallas nuevas en Vue y la automatización de los releases.",
+          "en": "Three years owning mm2: new features in Laravel, new screens in Vue and release automation."
         }
       },
       {
@@ -134,8 +220,8 @@
           "en": "Local AI"
         },
         "text": {
-          "es": "LAIN, ia-sql y Alma; ahora entrenando un LLM pequeño desde cero.",
-          "en": "LAIN, ia-sql and Alma; now training a small LLM from scratch."
+          "es": "Kipu, mis finanzas personales, guardadas en el teléfono. LAIN y Alma siguen en progreso; Pandora enseña a crear tu propia IA desde cero. Ahora entreno un LLM pequeño.",
+          "en": "Kipu, my personal finances, stored on the phone. LAIN and Alma are still in progress; Pandora teaches you to build your own AI from scratch. Now I'm training a small LLM."
         }
       }
     ],
@@ -143,10 +229,7 @@
       "email": "kharoldcanova@gmail.com",
       "github": "https://github.com/kharoldcanova",
       "linkedin": "https://www.linkedin.com/in/kharoldcanova/",
-      "location": {
-        "es": "Piura, Perú (UTC−5) · remoto o híbrido en Lima",
-        "en": "Piura, Peru (UTC−5) · remote or hybrid in Lima"
-      },
+      "medium": "https://medium.com/@kharoldcanova",
       "response": {
         "es": "Respondo en menos de 24 h · español e inglés (B1)",
         "en": "I reply in under 24 h · Spanish and English (B1)"
@@ -168,8 +251,8 @@
         "en": "Kharold Canova · Full stack, AI, DevOps and mobile"
       },
       "description": {
-        "es": "Ingeniero de Sistemas en Piura, Perú. Hago apps Flutter, APIs con Laravel y FastAPI, IA aplicada que corre en local y pipelines de CI/CD.",
-        "en": "Systems engineer in Piura, Peru. I build Flutter apps, Laravel and FastAPI APIs, applied AI that runs locally, and CI/CD pipelines."
+        "es": "Ingeniero de Sistemas. Hago apps Flutter, APIs con Laravel y FastAPI, IA aplicada que corre en local y pipelines de CI/CD.",
+        "en": "Systems engineer. I build Flutter apps, Laravel and FastAPI APIs, applied AI that runs locally, and CI/CD pipelines."
       }
     },
     "ui": {
@@ -178,6 +261,10 @@
         "en": "Skip to content"
       },
       "nav": {
+        "label": {
+          "es": "Principal",
+          "en": "Main"
+        },
         "what": {
           "es": "Qué hago",
           "en": "What I do"
@@ -189,6 +276,10 @@
         "path": {
           "es": "Trayectoria",
           "en": "Path"
+        },
+        "contact": {
+          "es": "Contacto",
+          "en": "Contact"
         }
       },
       "language": {
@@ -211,8 +302,8 @@
           "en": "Some of my projects"
         },
         "projectsSubtitle": {
-          "es": "Cada uno en una frase. Si quieres el detalle, entra al caso.",
-          "en": "One sentence each. If you want the details, open the case."
+          "es": "Lo que tengo en producción y lo que construyo por mi cuenta.",
+          "en": "What I have in production and what I build on my own."
         },
         "path": {
           "es": "Mi camino",
@@ -236,45 +327,31 @@
           "es": "GitHub",
           "en": "GitHub"
         },
+        "medium": {
+          "es": "Medium",
+          "en": "Medium"
+        },
+        "email": {
+          "es": "Correo",
+          "en": "Email"
+        },
         "openProject": {
           "es": "Ir al proyecto",
           "en": "Open project"
         },
-        "also": {
-          "es": "También:",
-          "en": "Also:"
+        "demo": {
+          "es": "Ver demo",
+          "en": "Live demo"
         },
         "sendEmail": {
           "es": "Envíame un correo",
           "en": "Send me an email"
         }
       },
-      "accent": {
-        "label": {
-          "es": "Color de hoy",
-          "en": "Today's color"
-        },
-        "usePrefix": {
-          "es": "Usar color",
-          "en": "Use color"
-        },
-        "names": {
-          "azul": {
-            "es": "Azul",
-            "en": "Blue"
-          },
-          "naranja": {
-            "es": "Naranja",
-            "en": "Orange"
-          },
-          "verde": {
-            "es": "Verde",
-            "en": "Green"
-          },
-          "rojo": {
-            "es": "Rojo",
-            "en": "Red"
-          }
+      "theme": {
+        "dark": {
+          "es": "Modo oscuro",
+          "en": "Dark mode"
         }
       },
       "roleLabels": {
@@ -297,22 +374,26 @@
       },
       "images": {
         "portraitAlt": {
-          "es": "Ilustración en tinta de una mujer de perfil con un peinado recogido y una flor",
-          "en": "Ink illustration of a woman in profile with her hair up and a flower"
+          "es": "Ilustración en tinta de una mujer de perfil con el cabello recogido, una flor y una trenza",
+          "en": "Ink illustration of a woman in profile with her hair up, a flower and a braid"
         },
-        "wideAlt": {
-          "es": "Ilustración en tinta de una mujer de perfil con ramas que salen de su cabello",
-          "en": "Ink illustration of a woman in profile with branches coming out of her hair"
+        "pathAlt": {
+          "es": "Ilustración en tinta de una persona de cabello corto con un kimono",
+          "en": "Ink illustration of a person with short hair wearing a kimono"
         }
       },
       "footer": {
-        "emailLabel": {
-          "es": "Correo electrónico",
-          "en": "Email"
+        "navLabel": {
+          "es": "Secciones",
+          "en": "Sections"
         },
-        "locationLabel": {
-          "es": "Ubicación",
-          "en": "Location"
+        "linksLabel": {
+          "es": "Encuéntrame en",
+          "en": "Find me on"
+        },
+        "backToTop": {
+          "es": "Volver arriba",
+          "en": "Back to top"
         }
       }
     }
@@ -338,186 +419,224 @@
         "mobile",
         "devops"
       ],
-      "stack": [],
-      "featured": true,
-      "order": 1,
+      "stack": [
+        "Flutter",
+        "BLoC",
+        "Firebase",
+        "GitHub Actions"
+      ],
+      "featured": false,
+      "order": 0,
       "icon": "phone",
       "links": {}
     },
     {
-      "id": "lain",
+      "id": "pqc-flutter-demo",
       "source": "github",
       "title": {
-        "es": "LAIN",
-        "en": "LAIN"
+        "es": "pqc-flutter-demo",
+        "en": "pqc-flutter-demo"
       },
       "summary": {
-        "es": "Un asistente que ve y habla en tu teléfono, sin internet.",
-        "en": "An assistant that sees and talks on your phone, with no internet."
+        "es": "Criptografía poscuántica de punta a punta en Flutter: ML-KEM-768 para acordar claves y ML-DSA-65 para firmar, en Dart puro.",
+        "en": "End-to-end post-quantum cryptography in Flutter: ML-KEM-768 to agree on keys and ML-DSA-65 to sign, in pure Dart."
       },
-      "big": "~3 GB",
+      "big": "FIPS 203 · 204",
       "bigLabel": {
-        "es": "de RAM, cero nube",
-        "en": "of RAM, zero cloud"
+        "es": "los estándares poscuánticos del NIST",
+        "en": "NIST's post-quantum standards"
       },
       "roles": [
-        "ai",
         "mobile"
       ],
       "stack": [
-        "Dart",
-        "Python",
-        "C",
-        "Kotlin",
-        "Shell",
-        "applied-ai",
-        "edge-ai",
-        "flutter",
-        "local-llm",
-        "offline-first",
-        "tts",
-        "whisper"
+        "Flutter",
+        "Dart"
       ],
-      "featured": true,
-      "order": 2,
-      "icon": "eye",
+      "featured": false,
+      "order": 1,
+      "icon": "lock",
       "links": {
-        "repo": "https://github.com/kharoldcanova/lain"
+        "repo": "https://github.com/kharoldcanova/pqc-flutter-demo",
+        "demo": "https://kharoldcanova.github.io/pqc-flutter-demo/"
       },
-      "pushedAt": "2026-11-05T17:24:13Z",
+      "pushedAt": "2026-12-08T17:50:15Z",
       "stars": 0
     },
     {
-      "id": "ia-sql",
+      "id": "pandora",
       "source": "github",
       "title": {
-        "es": "ia-sql",
-        "en": "ia-sql"
+        "es": "pandora",
+        "en": "pandora"
       },
       "summary": {
-        "es": "Preguntas en español que se convierten en consultas a la base de datos.",
-        "en": "Questions in Spanish that turn into database queries."
-      },
-      "big": "NL → SQL",
-      "bigLabel": {
-        "es": "con modelos locales",
-        "en": "with local models"
-      },
-      "roles": [
-        "ai",
-        "fullstack"
-      ],
-      "stack": [
-        "Python"
-      ],
-      "featured": true,
-      "order": 3,
-      "icon": "db",
-      "links": {
-        "repo": "https://github.com/kharoldcanova/ia-sql"
-      },
-      "pushedAt": "2026-08-13T18:41:17Z",
-      "stars": 0
-    },
-    {
-      "id": "laravel-vue",
-      "source": "local",
-      "title": {
-        "es": "APIs Laravel + Vue",
-        "en": "Laravel + Vue APIs"
-      },
-      "summary": {
-        "es": "APIs RESTful con Laravel y MySQL, y pantallas en Vue para el estudio legal.",
-        "en": "RESTful APIs with Laravel and MySQL, and Vue screens for the law firm."
-      },
-      "roles": [
-        "fullstack"
-      ],
-      "stack": [],
-      "featured": false,
-      "order": 30,
-      "links": {}
-    },
-    {
-      "id": "it-automation",
-      "source": "local",
-      "title": {
-        "es": "Automatización de TI",
-        "en": "IT automation"
-      },
-      "summary": {
-        "es": "Tres flujos de TI automatizados con Apps Script.",
-        "en": "Three IT workflows automated with Apps Script."
-      },
-      "roles": [
-        "devops"
-      ],
-      "stack": [],
-      "featured": false,
-      "order": 40,
-      "links": {}
-    },
-    {
-      "id": "teclear-widgets",
-      "source": "local",
-      "title": {
-        "es": "Catálogo de widgets",
-        "en": "Widget catalog"
-      },
-      "summary": {
-        "es": "Un catálogo de widgets compartido por dos apps Flutter.",
-        "en": "A widget catalog shared by two Flutter apps."
-      },
-      "roles": [
-        "mobile"
-      ],
-      "stack": [],
-      "featured": false,
-      "order": 50,
-      "links": {}
-    },
-    {
-      "id": "kipu",
-      "source": "local",
-      "title": {
-        "es": "Kipu",
-        "en": "Kipu"
-      },
-      "summary": {
-        "es": "Mis finanzas personales, offline.",
-        "en": "My personal finances, offline."
-      },
-      "roles": [
-        "mobile"
-      ],
-      "stack": [],
-      "featured": false,
-      "order": 60,
-      "links": {}
-    },
-    {
-      "id": "alma",
-      "source": "github",
-      "title": {
-        "es": "alma",
-        "en": "alma"
-      },
-      "summary": {
-        "es": "Un asistente de IA que corre en tu PC, sin nube.",
-        "en": "An AI assistant that runs on your PC, no cloud."
+        "es": "Crea tu propia IA desde cero, en español y sin saber nada del tema: una guía paso a paso basada en MiniMind.",
+        "en": "Build your own AI from scratch, in Spanish, knowing nothing about it: a step-by-step guide based on MiniMind."
       },
       "roles": [
         "ai"
       ],
       "stack": [
-        "Python"
+        "Python",
+        "PyTorch"
       ],
       "featured": false,
-      "order": 70,
+      "order": 2,
+      "icon": "ai",
       "links": {
-        "repo": "https://github.com/kharoldcanova/alma"
+        "repo": "https://github.com/kharoldcanova/pandora"
       },
-      "pushedAt": "2026-08-06T03:51:18Z",
+      "pushedAt": "2026-12-06T18:37:03Z",
+      "stars": 0
+    },
+    {
+      "id": "rag-chatbot",
+      "source": "github",
+      "title": {
+        "es": "rag-chatbot",
+        "en": "rag-chatbot"
+      },
+      "summary": {
+        "es": "Le preguntas a tus documentos, hojas de cálculo y bases SQL, y responde con Claude, OpenAI u Ollama.",
+        "en": "Ask your documents, spreadsheets and SQL databases, and it answers with Claude, OpenAI or Ollama."
+      },
+      "roles": [
+        "ai",
+        "fullstack"
+      ],
+      "stack": [
+        "Python",
+        "FastAPI",
+        "ChromaDB",
+        "Docker"
+      ],
+      "featured": false,
+      "order": 3,
+      "icon": "chat",
+      "links": {
+        "repo": "https://github.com/kharoldcanova/rag-chatbot"
+      },
+      "pushedAt": "2026-12-05T18:40:19Z",
+      "stars": 0
+    },
+    {
+      "id": "kharold-canova",
+      "source": "github",
+      "title": {
+        "es": "kharold-canova-flutter",
+        "en": "kharold-canova-flutter"
+      },
+      "summary": {
+        "es": "La versión anterior de este portafolio, hecha en Flutter web con BLoC, en dos idiomas y con tema claro y oscuro.",
+        "en": "The previous version of this portfolio, built with Flutter web and BLoC, in two languages with light and dark themes."
+      },
+      "roles": [
+        "fullstack",
+        "mobile"
+      ],
+      "stack": [
+        "Flutter",
+        "Dart",
+        "BLoC"
+      ],
+      "featured": false,
+      "order": 4,
+      "icon": "web",
+      "links": {
+        "repo": "https://github.com/kharoldcanova/kharold-canova"
+      },
+      "pushedAt": "2026-11-25T19:06:01Z",
+      "stars": 0
+    },
+    {
+      "id": "llms-webbrowser",
+      "source": "github",
+      "title": {
+        "es": "llms-webbrowser",
+        "en": "llms-webbrowser"
+      },
+      "summary": {
+        "es": "Modelos de IA que corren en tu navegador con WebGPU o WASM: sin API keys, sin backend y sin subir archivos.",
+        "en": "AI models that run in your browser with WebGPU or WASM: no API keys, no backend, no uploads."
+      },
+      "big": "3 demos",
+      "bigLabel": {
+        "es": "texto a emojis, embeddings y quitar fondos",
+        "en": "text to emoji, embeddings and background removal"
+      },
+      "roles": [
+        "ai",
+        "fullstack"
+      ],
+      "stack": [
+        "JavaScript",
+        "Vite",
+        "WebGPU"
+      ],
+      "featured": false,
+      "order": 5,
+      "icon": "bolt",
+      "links": {
+        "repo": "https://github.com/kharoldcanova/llms-webbrowser"
+      },
+      "pushedAt": "2026-10-27T18:30:56Z",
+      "stars": 0
+    },
+    {
+      "id": "myagent",
+      "source": "github",
+      "title": {
+        "es": "myagent",
+        "en": "myagent"
+      },
+      "summary": {
+        "es": "Un agente de IA en Python hecho con Strands Agents, que usa modelos locales de Ollama.",
+        "en": "A Python AI agent built with Strands Agents, running local Ollama models."
+      },
+      "roles": [
+        "ai"
+      ],
+      "stack": [
+        "Python",
+        "Strands",
+        "Ollama"
+      ],
+      "featured": false,
+      "order": 6,
+      "icon": "ai",
+      "links": {
+        "repo": "https://github.com/kharoldcanova/myagent"
+      },
+      "pushedAt": "2026-10-24T02:57:09Z",
+      "stars": 0
+    },
+    {
+      "id": "backup-glpi-drive",
+      "source": "github",
+      "title": {
+        "es": "backup-glpi-drive",
+        "en": "backup-glpi-drive"
+      },
+      "summary": {
+        "es": "Respaldos automáticos de bases MySQL y MariaDB: los comprime y los sube solos a Google Drive con rclone.",
+        "en": "Automatic MySQL and MariaDB backups: it compresses them and uploads them to Google Drive with rclone."
+      },
+      "roles": [
+        "devops"
+      ],
+      "stack": [
+        "Bash",
+        "MySQL",
+        "MariaDB"
+      ],
+      "featured": false,
+      "order": 7,
+      "icon": "ops",
+      "links": {
+        "repo": "https://github.com/kharoldcanova/backup-glpi-drive"
+      },
+      "pushedAt": "2026-10-22T15:38:47Z",
       "stars": 0
     },
     {
@@ -547,7 +666,8 @@
         "skills"
       ],
       "featured": false,
-      "order": 80,
+      "order": 8,
+      "icon": "pen",
       "links": {
         "repo": "https://github.com/kharoldcanova/design-md"
       },
@@ -555,192 +675,38 @@
       "stars": 0
     },
     {
-      "id": "pqc-flutter-demo",
+      "id": "ia-sql",
       "source": "github",
       "title": {
-        "es": "pqc-flutter-demo",
-        "en": "pqc-flutter-demo"
+        "es": "ia-sql",
+        "en": "ia-sql"
       },
       "summary": {
-        "es": "Demo de criptografía poscuántica en Flutter.",
-        "en": "Post-quantum cryptography demo in Flutter."
+        "es": "Preguntas en español que se convierten en consultas a la base de datos.",
+        "en": "Questions in Spanish that turn into database queries."
+      },
+      "big": "NL → SQL",
+      "bigLabel": {
+        "es": "con modelos locales",
+        "en": "with local models"
       },
       "roles": [
-        "mobile"
-      ],
-      "stack": [
-        "Dart",
-        "cryptography",
-        "flutter",
-        "ml-dsa",
-        "ml-kem",
-        "nist",
-        "post-quantum-cryptography",
-        "security"
-      ],
-      "featured": false,
-      "order": 90,
-      "links": {
-        "repo": "https://github.com/kharoldcanova/pqc-flutter-demo"
-      },
-      "pushedAt": "2026-12-08T17:50:15Z",
-      "stars": 0
-    },
-    {
-      "id": "pandora",
-      "source": "github",
-      "title": {
-        "es": "pandora",
-        "en": "pandora"
-      },
-      "summary": {
-        "es": "Construye tu propia IA desde cero, en español y sin saber nada del tema. Basado en MiniMind.",
-        "en": "Construye tu propia IA desde cero, en español y sin saber nada del tema. Basado en MiniMind."
-      },
-      "roles": [
-        "ai"
-      ],
-      "stack": [
-        "Python",
-        "espanol",
-        "inteligencia-artificial",
-        "llm",
-        "minimind",
-        "pytorch",
-        "transformer",
-        "tutorial"
-      ],
-      "featured": false,
-      "links": {
-        "repo": "https://github.com/kharoldcanova/pandora"
-      },
-      "pushedAt": "2026-12-06T18:37:03Z",
-      "stars": 0
-    },
-    {
-      "id": "rag-chatbot",
-      "source": "github",
-      "title": {
-        "es": "rag-chatbot",
-        "en": "rag-chatbot"
-      },
-      "summary": {
-        "es": "Chatbot RAG para consultar documentos, hojas de cálculo y bases SQL con Claude, OpenAI u Ollama",
-        "en": "Chatbot RAG para consultar documentos, hojas de cálculo y bases SQL con Claude, OpenAI u Ollama"
-      },
-      "roles": [],
-      "stack": [
-        "Python",
-        "JavaScript",
-        "CSS",
-        "HTML",
-        "Dockerfile"
-      ],
-      "featured": false,
-      "links": {
-        "repo": "https://github.com/kharoldcanova/rag-chatbot"
-      },
-      "pushedAt": "2026-12-05T18:40:19Z",
-      "stars": 0
-    },
-    {
-      "id": "kipu-privacy",
-      "source": "github",
-      "title": {
-        "es": "kipu-privacy",
-        "en": "kipu-privacy"
-      },
-      "summary": {
-        "es": "Official privacy policy and legal information for Kipu",
-        "en": "Official privacy policy and legal information for Kipu"
-      },
-      "roles": [],
-      "stack": [
-        "HTML",
-        "CSS",
-        "JavaScript"
-      ],
-      "featured": false,
-      "links": {
-        "repo": "https://github.com/kharoldcanova/kipu-privacy"
-      },
-      "pushedAt": "2026-11-25T21:10:03Z",
-      "stars": 0
-    },
-    {
-      "id": "llms-webbrowser",
-      "source": "github",
-      "title": {
-        "es": "llms-webbrowser",
-        "en": "llms-webbrowser"
-      },
-      "summary": {
-        "es": "Laboratorio para probar runonweb: ML on-device en el navegador (WebGPU/WASM) con HTML, CSS y un único app.js",
-        "en": "Laboratorio para probar runonweb: ML on-device en el navegador (WebGPU/WASM) con HTML, CSS y un único app.js"
-      },
-      "roles": [],
-      "stack": [
-        "CSS",
-        "JavaScript",
-        "HTML"
-      ],
-      "featured": false,
-      "links": {
-        "repo": "https://github.com/kharoldcanova/llms-webbrowser"
-      },
-      "pushedAt": "2026-10-27T18:30:56Z",
-      "stars": 0
-    },
-    {
-      "id": "backup-glpi-drive",
-      "source": "github",
-      "title": {
-        "es": "backup-glpi-drive",
-        "en": "backup-glpi-drive"
-      },
-      "summary": {
-        "es": "Respaldo automatizado de bases de datos MySQL/MariaDB con subida a Google Drive via rclone",
-        "en": "Respaldo automatizado de bases de datos MySQL/MariaDB con subida a Google Drive via rclone"
-      },
-      "roles": [],
-      "stack": [
-        "Shell"
-      ],
-      "featured": false,
-      "links": {
-        "repo": "https://github.com/kharoldcanova/backup-glpi-drive"
-      },
-      "pushedAt": "2026-10-22T15:38:47Z",
-      "stars": 0
-    },
-    {
-      "id": "simba",
-      "source": "github",
-      "title": {
-        "es": "simba",
-        "en": "simba"
-      },
-      "summary": {
-        "es": "SIMBA: asistente de IA modular con memoria asociativa y cerebro de especialistas enrutados (Mixture of Experts a nivel sistema).",
-        "en": "SIMBA: asistente de IA modular con memoria asociativa y cerebro de especialistas enrutados (Mixture of Experts a nivel sistema)."
-      },
-      "roles": [
-        "ai"
-      ],
-      "stack": [
-        "Python",
         "ai",
-        "llm",
-        "local-ai",
-        "mixture-of-experts",
-        "ollama",
-        "rag"
+        "fullstack"
+      ],
+      "stack": [
+        "Python",
+        "Ollama",
+        "MySQL",
+        "Streamlit"
       ],
       "featured": false,
+      "order": 9,
+      "icon": "db",
       "links": {
-        "repo": "https://github.com/kharoldcanova/simba"
+        "repo": "https://github.com/kharoldcanova/ia-sql"
       },
-      "pushedAt": "2026-07-13T04:49:56Z",
+      "pushedAt": "2026-08-13T18:41:17Z",
       "stars": 0
     },
     {
@@ -751,14 +717,18 @@
         "en": "asistente"
       },
       "summary": {
-        "es": "Un asistente de voz en progreso pendiente de agregar muchas funcionalidades,",
-        "en": "Un asistente de voz en progreso pendiente de agregar muchas funcionalidades,"
+        "es": "Un asistente de voz en Python: escucha lo que dices y te responde en voz alta.",
+        "en": "A Python voice assistant: it listens to what you say and answers out loud."
       },
-      "roles": [],
+      "roles": [
+        "ai"
+      ],
       "stack": [
         "Python"
       ],
       "featured": false,
+      "order": 10,
+      "icon": "mic",
       "links": {
         "repo": "https://github.com/kharoldcanova/asistente"
       },
@@ -766,30 +736,55 @@
       "stars": 0
     },
     {
-      "id": "horus",
+      "id": "telegram-ollama-bot",
       "source": "github",
       "title": {
-        "es": "horus",
-        "en": "horus"
+        "es": "telegram-ollama-bot",
+        "en": "telegram-ollama-bot"
       },
       "summary": {
-        "es": "Horus — heartbeat detection through rubble using smartphone sensors for urban search and rescue",
-        "en": "Horus — heartbeat detection through rubble using smartphone sensors for urban search and rescue"
+        "es": "Un bot de Telegram que responde con un modelo local de Ollama, armado con n8n y Docker.",
+        "en": "A Telegram bot that answers with a local Ollama model, built with n8n and Docker."
       },
-      "roles": [],
+      "roles": [
+        "ai",
+        "devops"
+      ],
       "stack": [
-        "Dart",
-        "Python",
-        "Kotlin",
-        "Swift",
-        "Objective-C"
+        "Docker",
+        "Ollama"
       ],
       "featured": false,
+      "order": 11,
+      "icon": "server",
       "links": {
-        "repo": "https://github.com/kharoldcanova/horus"
+        "repo": "https://github.com/kharoldcanova/telegram-ollama-bot"
       },
-      "pushedAt": "2026-06-28T17:01:32Z",
+      "pushedAt": "2025-12-28T20:50:52Z",
       "stars": 0
+    },
+    {
+      "id": "kipu",
+      "source": "local",
+      "title": {
+        "es": "Kipu",
+        "en": "Kipu"
+      },
+      "summary": {
+        "es": "Mis finanzas personales, offline.",
+        "en": "My personal finances, offline."
+      },
+      "roles": [
+        "mobile"
+      ],
+      "stack": [
+        "Flutter",
+        "BLoC",
+        "Drift"
+      ],
+      "featured": false,
+      "order": 12,
+      "links": {}
     }
   ]
 }

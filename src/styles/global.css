@@ -24,6 +24,7 @@ body {
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: var(--text-body);
+  font-weight: 300;
   line-height: var(--leading-body);
   -webkit-font-smoothing: antialiased;
 }
@@ -59,6 +60,10 @@ button {
   outline-offset: 2px;
 }
 
+strong {
+  font-weight: 500;
+}
+
 [id] {
   scroll-margin-top: var(--space-lg);
 }
@@ -91,7 +96,7 @@ button {
   border-radius: var(--radius-button);
   background: var(--ink);
   color: var(--text-on-ink);
-  font-weight: 600;
+  font-weight: 500;
   transform: translateY(-200%);
 }
 

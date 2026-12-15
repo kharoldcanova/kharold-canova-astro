@@ -16,13 +16,12 @@ content:
     fields:
       - { name: name, label: Nombre, type: string, required: true }
       # Bilingual field sets are YAML anchors defined at first use: &bi, &bitext, &bi-opt, &bitext-opt.
-      - name: availability
-        label: Disponibilidad (pill del banner)
+      - name: cv
+        label: CV en PDF (ruta en public/)
         type: object
         fields: &bi
           - { name: es, label: Español, type: string, required: true }
           - { name: en, label: English, type: string, required: true }
-      - { name: cv, label: CV en PDF (ruta en public/), type: object, fields: *bi }
       - { name: jobTitles, label: Puestos (para buscadores), type: string, list: true }
       - name: hero
         label: Banner
@@ -34,15 +33,29 @@ content:
             fields: &bitext
               - { name: es, label: Español, type: text, required: true }
               - { name: en, label: English, type: text, required: true }
-          - name: stat
-            label: Cifra sobre el retrato
+          - name: stats
+            label: Cifras bajo los botones (de 1 a 4)
+            description: "Salen del CV: nunca inventes un número."
             type: object
+            list: { min: 1, max: 4, collapsible: { collapsed: true, summary: "{value.es}" } }
             fields:
               - { name: value, label: Cifra, type: object, fields: *bi }
               - { name: label, label: Qué mide, type: object, fields: *bi }
+          - name: now
+            label: Nota sobre el retrato (opcional)
+            description: "En qué estás trabajando ahora. Déjala vacía y no se muestra."
+            type: object
+            fields:
+              - name: label
+                label: Etiqueta (Ahora)
+                type: object
+                fields: &bi-opt
+                  - { name: es, label: Español, type: string }
+                  - { name: en, label: English, type: string }
+              - { name: text, label: Texto, type: object, fields: *bi-opt }
       - name: skills
         label: "¿Qué es lo que puedo hacer?"
-        description: "Un elemento por habilidad: icono, título, una frase y la línea de herramientas. Las cifras salen del CV: nunca inventes un número."
+        description: "Un elemento por habilidad (se ven de a tres por fila): icono, título, una o dos frases y las herramientas. Las cifras salen del CV: nunca inventes un número."
         type: object
         list: { collapsible: { collapsed: true, summary: "{icon}" } }
         fields:
@@ -50,10 +63,10 @@ content:
             label: Icono
             type: select
             required: true
-            options: { values: [phone, web, ai, ops] }
+            options: { values: [phone, server, web, ai, bolt, ops] }
           - { name: title, label: Título, type: object, fields: *bi }
           - { name: text, label: Una frase, type: object, fields: *bitext }
-          - { name: tools, label: Herramientas, type: string, required: true }
+          - { name: tools, label: Herramientas, type: string, list: true }
       - name: path
         label: Mi camino
         description: "Una fila por hito, en el orden en que se muestran. El año puede ser una palabra en cada idioma (Hoy / Today)."
@@ -70,7 +83,7 @@ content:
           - { name: email, label: Email, type: string, required: true }
           - { name: github, label: GitHub (URL), type: string, required: true }
           - { name: linkedin, label: LinkedIn (URL), type: string, required: true }
-          - { name: location, label: Ubicación (footer), type: object, fields: *bi }
+          - { name: medium, label: Medium (URL), type: string, required: true }
           - { name: response, label: Línea de respuesta (banda de contacto), type: object, fields: *bi }
           - name: mail
             label: Correo (asunto y cuerpo del botón)
@@ -86,7 +99,7 @@ content:
           - { name: description, label: Descripción, type: object, fields: *bitext }
       - name: ui
         label: Textos de la interfaz
-        description: "Menú, botones, títulos de sección, acentos y textos de imagen."
+        description: "Menú, botones, títulos de sección y textos de imagen."
         type: object
         fields:
           - { name: skipLink, label: Saltar al contenido, type: object, fields: *bi }
@@ -94,9 +107,11 @@ content:
             label: Menú
             type: object
             fields:
+              - { name: label, label: Nombre del menú (lectores de pantalla), type: object, fields: *bi }
               - { name: what, label: Qué hago, type: object, fields: *bi }
               - { name: projects, label: Proyectos, type: object, fields: *bi }
               - { name: path, label: Trayectoria, type: object, fields: *bi }
+              - { name: contact, label: Contacto, type: object, fields: *bi }
           - name: language
             label: Cambio de idioma
             type: object
@@ -119,26 +134,19 @@ content:
               - { name: downloadCv, label: Descargar CV, type: object, fields: *bi }
               - { name: linkedin, label: LinkedIn, type: object, fields: *bi }
               - { name: github, label: GitHub, type: object, fields: *bi }
-              - { name: openProject, label: Ir al proyecto, type: object, fields: *bi }
-              - { name: also, label: "También:", type: object, fields: *bi }
+              - { name: medium, label: Medium, type: object, fields: *bi }
+              - { name: email, label: Correo (fila de contacto), type: object, fields: *bi }
+              - { name: openProject, label: Ir al proyecto (tarjeta con sitio o caso de estudio), type: object, fields: *bi }
+              - { name: demo, label: Ver demo (tarjeta de proyecto), type: object, fields: *bi }
               - { name: sendEmail, label: Enviar correo, type: object, fields: *bi }
-          - name: accent
-            label: Acento del día
+          - name: theme
+            label: Modo oscuro
             type: object
             fields:
-              - { name: label, label: Etiqueta (Color de hoy), type: object, fields: *bi }
-              - { name: usePrefix, label: Prefijo aria-label, type: object, fields: *bi }
-              - name: names
-                label: Nombres de los colores
-                type: object
-                fields:
-                  - { name: azul, label: Azul, type: object, fields: *bi }
-                  - { name: naranja, label: Naranja, type: object, fields: *bi }
-                  - { name: verde, label: Verde, type: object, fields: *bi }
-                  - { name: rojo, label: Rojo, type: object, fields: *bi }
+              - { name: dark, label: Nombre del botón, type: object, fields: *bi }
           - name: roleLabels
             label: Etiquetas de roles
-            description: "Solo la etiqueta de la tarjeta destacada; los roles nunca filtran la página."
+            description: "Solo la etiqueta de la tarjeta; los roles nunca filtran la página."
             type: object
             fields:
               - { name: ai, label: IA / AI, type: object, fields: *bi }
@@ -150,33 +158,40 @@ content:
             type: object
             fields:
               - { name: portraitAlt, label: Retrato del banner, type: object, fields: *bitext }
-              - { name: wideAlt, label: Imagen ancha de Mi camino, type: object, fields: *bitext }
+              - { name: pathAlt, label: Ilustración de Mi camino, type: object, fields: *bitext }
           - name: footer
             label: Cierre (footer)
             type: object
             fields:
-              - { name: emailLabel, label: Etiqueta del correo, type: object, fields: *bi }
-              - { name: locationLabel, label: Etiqueta de ubicación, type: object, fields: *bi }
+              - { name: navLabel, label: Título de las secciones, type: object, fields: *bi }
+              - { name: linksLabel, label: Título de las redes, type: object, fields: *bi }
+              - { name: backToTop, label: Volver arriba, type: object, fields: *bi }
 
   - name: overrides
     label: Proyectos de GitHub (curación)
     type: file
     path: content/overrides.yaml
     format: yaml
+    description: "Solo se ven los repos que tienen una entrada en Curación por repo (y los de Proyectos sin repo público). Para mostrar uno, agrégalo; para quitarlo, borra su entrada."
     fields:
+      - name: autoInclude
+        label: Mostrar también los repos sin entrada
+        description: "Apagado: solo se ven los repos marcados. Encendido: también entra solo cada repo público con descripción y push reciente."
+        type: boolean
+        default: false
       - name: maxAgeMonths
-        label: Meses sin push para dejar de mostrar un repo
+        label: Meses sin push para dejar de mostrar un repo (solo con lo anterior encendido)
         type: number
         required: true
         default: 12
       - name: hide
         label: Repos ocultos
-        description: "Nombres exactos de repos de GitHub que no quieres mostrar."
+        description: "Nombres exactos de repos de GitHub que no quieres mostrar (solo importa si muestras los repos sin entrada)."
         type: string
         list: true
       - name: repos
-        label: Curación por repo
-        description: "Solo llena lo que quieras cambiar; lo vacío se toma de GitHub. Una entrada también trae un repo viejo o sin descripción."
+        label: Curación por repo (los repos que se muestran)
+        description: "Una entrada por repo que quieres mostrar. Solo llena lo que quieras cambiar; lo vacío se toma de GitHub. Destacado = va antes que los demás; Orden = menor primero."
         type: object
         list: { collapsible: { collapsed: true, summary: "{repo}" } }
         fields:
@@ -184,9 +199,7 @@ content:
           - name: title
             label: Título
             type: object
-            fields: &bi-opt
-              - { name: es, label: Español, type: string }
-              - { name: en, label: English, type: string }
+            fields: *bi-opt
           - name: summary
             label: Resumen (una frase)
             type: object
@@ -202,8 +215,9 @@ content:
           - name: icon
             label: Icono de la tarjeta
             type: select
-            options: { values: [phone, web, ai, ops, eye, db] }
-          - { name: featured, label: Destacado (tarjeta grande), type: boolean }
+            options: { values: [phone, web, ai, ops, eye, db, server, bolt, lock, mic, chat, pen] }
+          - { name: stack, label: Stack (reemplaza los lenguajes de GitHub), type: string, list: true }
+          - { name: featured, label: "Destacado (va antes que los demás)", type: boolean }
           - { name: order, label: Orden (menor primero), type: number }
           - name: links
             label: Enlaces
@@ -234,8 +248,9 @@ content:
       - name: icon
         label: Icono de la tarjeta
         type: select
-        options: { values: [phone, web, ai, ops, eye, db] }
-      - { name: featured, label: Destacado (tarjeta grande), type: boolean }
+        options: { values: [phone, web, ai, ops, eye, db, server, bolt, lock, mic, chat, pen] }
+      - { name: stack, label: Stack (tecnologías, del CV), type: string, list: true }
+      - { name: featured, label: "Destacado (va antes que los demás)", type: boolean }
       - { name: order, label: Orden (menor primero), type: number }
       - name: links
         label: Enlaces

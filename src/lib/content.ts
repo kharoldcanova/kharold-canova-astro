@@ -51,10 +51,11 @@ export interface TextPart {
  * The markers live in the data (profile.yaml), so components never hardcode copy.
  */
 export function boldParts(text: string): TextPart[] {
+  // Parity is taken before dropping empty segments, so a text that starts with ** still bolds the right part.
   return text
     .split('**')
-    .filter((part) => part !== '')
-    .map((part, index) => ({ text: part, strong: index % 2 === 1 }));
+    .map((part, index) => ({ text: part, strong: index % 2 === 1 }))
+    .filter((part) => part.text !== '');
 }
 
 export type Project = ReturnType<typeof getProjects>[number];
@@ -68,6 +69,16 @@ export function getProfile(locale: Locale) {
 
 export function getUi(locale: Locale) {
   return localize(content.profile.ui, locale);
+}
+
+export type SocialId = 'linkedin' | 'github' | 'medium';
+
+/** The social profiles, in display order, with the label from `ui.buttons` (hero and footer share it). */
+export function getSocialLinks(locale: Locale): { id: SocialId; label: string; href: string }[] {
+  const { contact } = content.profile;
+  const { buttons } = getUi(locale);
+  const ids: SocialId[] = ['linkedin', 'github', 'medium'];
+  return ids.map((id) => ({ id, label: buttons[id], href: contact[id] }));
 }
 
 /** Display label for one role id in a language, e.g. `ai` → "IA" / "AI". */
@@ -88,28 +99,36 @@ export function projectIcon(project: { icon?: string; roles: readonly string[] }
   return 'db';
 }
 
-/** Projects in display order, localized, with a roles label and the link a card/pill opens. */
+export interface ProjectAction {
+  kind: 'open' | 'repo';
+  href: string;
+  label: string;
+}
+
+/**
+ * The buttons a project card shows (DESIGN.md 3.6), in order: "Ver demo" for a demo, else
+ * "Ir al proyecto" for a site or case study; then "GitHub" for the repo. No real link, no button.
+ */
+export function projectActions(locale: Locale, links: (typeof content.projects)[number]['links']): ProjectAction[] {
+  const { buttons } = content.profile.ui;
+  const actions: ProjectAction[] = [];
+  const open = links.demo ?? links.site ?? links.caseStudy;
+  if (open) actions.push({ kind: 'open', href: open, label: (links.demo ? buttons.demo : buttons.openProject)[locale] });
+  if (links.repo) actions.push({ kind: 'repo', href: links.repo, label: buttons.github[locale] });
+  return actions;
+}
+
+/** Projects in display order, localized, with a roles label and the buttons of its card. */
 export function getProjects(locale: Locale) {
   return content.projects.map((project) => {
-    const { links } = project;
     const rolesLabel = project.roles.map((role) => getRoleLabel(locale, role)).join(' · ');
     return {
       ...localize(project, locale),
       rolesLabel,
       icon: projectIcon(project),
-      href: links.caseStudy ?? links.demo ?? links.site ?? links.repo,
+      actions: projectActions(locale, project.links),
     };
   });
-}
-
-/** Featured projects (the big cards), in display order. */
-export function getFeaturedProjects(locale: Locale): Project[] {
-  return getProjects(locale).filter((project) => project.featured);
-}
-
-/** The rest of the projects (the "También:" pills), in display order. */
-export function getRestProjects(locale: Locale): Project[] {
-  return getProjects(locale).filter((project) => !project.featured);
 }
 
 export { ACCENT_IDS, ICONS };

@@ -1,35 +1,36 @@
 /*
  * Design tokens from DESIGN.md section 2. This is the only file with color values.
- * Single light theme (DESIGN.md Regla 5): the only variation between visits is the
- * accent, selected by [data-accent="…"] on <html> (azul is the no-JS default in :root).
+ * light-dark(light, dark) picks the theme from color-scheme: the system preference by
+ * default, or the choice in [data-theme] on <html>. The accent is selected by
+ * [data-accent="…"] (azul is the no-JS default in :root) and is the same in both themes.
  */
 
 :root {
   /* 2.1 Colors, base */
-  --paper: #ffffff;
-  --ink: #0a0a0a;
-  --text-2: #222222;
-  --text-3: #444444;
-  --text-4: #555555;
-  --text-on-ink: #ffffff;
-  --text-on-ink-2: #cfcfcf;
-  --text-on-ink-3: #9a9a9a;
-  --line: #ededed;
-  --line-strong: #e3e3e3;
-  --focus-ring: var(--accent-ink);
+  --paper: light-dark(#ffffff, #000000);
+  --surface: light-dark(#ffffff, #1a1a1a);
+  --ink: light-dark(#0a0a0a, #f2f2f2);
+  --text-2: light-dark(#222222, #dddddd);
+  --text-3: light-dark(#444444, #c4c4c4);
+  --text-4: light-dark(#555555, #a8a8a8);
+  --text-on-ink: light-dark(#ffffff, #0a0a0a);
+  --band: light-dark(#0a0a0a, #181818);
+  --band-surface: light-dark(#171717, #242424);
+  --text-on-band: #ffffff;
+  --text-on-band-2: #cfcfcf;
+  --art-paper: #ffffff;
+  --line: light-dark(#ededed, #2a2a2a);
+  --line-strong: light-dark(#e3e3e3, #3a3a3a);
+  --focus-ring: var(--ink);
   --content-max: 1360px;
 
-  /* 2.1 Accents: azul is the default (server-rendered, no-JS) */
+  /* 2.1 Accents: azul is the default (server-rendered, no-JS). Same values in light and dark. */
   --accent: #1f4fd8;
   --on-accent: #ffffff;
-  --accent-ink: #1f4fd8;
   --accent-on-dark: #7fa2ff;
 
-  /* Swatch colours: each button shows its own accent (the only per-element colours) */
-  --swatch-azul: #1f4fd8;
-  --swatch-naranja: #f4511e;
-  --swatch-verde: #00a152;
-  --swatch-rojo: #f0163f;
+  /* The accent at 25%: the static ring around the availability dot (decoration, never text) */
+  --accent-ring: color-mix(in srgb, var(--accent) 25%, transparent);
 
   /* 2.1 Reserved for states, never decoration */
   --success: #166534;
@@ -42,8 +43,8 @@
   --text-hero-name: clamp(56px, 9.6vw, 148px);
   --text-section-title: clamp(32px, 4vw, 52px);
   --text-contact-title: clamp(36px, 6vw, 84px);
-  --text-project-name: 30px;
   --text-figure: 30px;
+  --text-year: 24px;
   --text-stat: 34px;
   --text-h3: 22px;
   --text-lead: 21px;
@@ -65,7 +66,6 @@
   --tracking-hero-name: -0.035em;
   --tracking-section-title: -0.03em;
   --tracking-contact-title: -0.04em;
-  --tracking-project-name: -0.02em;
   --tracking-figure: -0.03em;
 
   /* 2.3 Spacing */
@@ -85,38 +85,42 @@
   --radius-card: 28px;
   --radius-full: 9999px;
 
-  /* 2.7 Motion: accent colour transitions */
+  /* 2.7 Motion: hover and state changes */
   --motion-duration: 300ms;
   --motion-curve: ease;
 
+  color-scheme: light dark;
+}
+
+:root[data-theme="light"] {
   color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 [data-accent="azul"] {
   --accent: #1f4fd8;
   --on-accent: #ffffff;
-  --accent-ink: #1f4fd8;
   --accent-on-dark: #7fa2ff;
 }
 
 [data-accent="naranja"] {
   --accent: #f4511e;
   --on-accent: #0a0a0a;
-  --accent-ink: #c2360b;
   --accent-on-dark: #ff8a65;
 }
 
 [data-accent="verde"] {
   --accent: #00a152;
   --on-accent: #0a0a0a;
-  --accent-ink: #007a3d;
   --accent-on-dark: #4ce08a;
 }
 
 [data-accent="rojo"] {
   --accent: #f0163f;
   --on-accent: #0a0a0a;
-  --accent-ink: #c8102e;
   --accent-on-dark: #ff6b86;
 }
 

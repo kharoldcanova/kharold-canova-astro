@@ -1,7 +1,10 @@
 ---
+// Banner (DESIGN.md 3.2): name, intro, actions and figures on the left; the ink portrait on the right.
 import { Image } from 'astro:assets';
-import portrait from '../assets/ink-portrait-hd.jpg';
-import { boldParts, getProfile, getUi, type Locale } from '../lib/content';
+import portrait from '../assets/ink-flower.webp';
+import { boldParts, getProfile, getSocialLinks, getUi, type Locale } from '../lib/content';
+import BrandIcon from './BrandIcon.astro';
+import StrokeIcon from './StrokeIcon.astro';
 
 interface Props {
   locale: Locale;
@@ -10,13 +13,13 @@ interface Props {
 const { locale } = Astro.props;
 const profile = getProfile(locale);
 const ui = getUi(locale);
+const social = getSocialLinks(locale);
 const nameWords = profile.name.toUpperCase().split(' ');
 ---
 
 <section id="top" class="banner">
   <div class="container banner-inner">
     <div class="banner-copy">
-      <span class="availability"><span class="availability-dot" aria-hidden="true"></span>{profile.availability}</span>
       <h1 class="hero-name">
         {nameWords.map((word, index) => <>{index > 0 && <br />}{word}</>)}
       </h1>
@@ -28,66 +31,94 @@ const nameWords = profile.name.toUpperCase().split(' ');
         }
       </p>
       <div class="hero-actions">
-        <a class="btn-ink" href={profile.cv}>{ui.buttons.downloadCv}</a>
-        <a class="btn-accent" href={profile.contact.linkedin}>{ui.buttons.linkedin}</a>
-        <a class="btn-accent" href={profile.contact.github}>{ui.buttons.github}</a>
+        <a class="btn-ink" href={profile.cv}>
+          <StrokeIcon name="download" size={20} />
+          {ui.buttons.downloadCv}
+        </a>
+        <ul class="hero-social" aria-label={ui.footer.linksLabel}>
+          {
+            social.map((link) => (
+              <li>
+                <a class="btn-round" href={link.href} aria-label={link.label} title={link.label}>
+                  <BrandIcon name={link.id} size={22} />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
       </div>
+      <dl class="hero-stats">
+        {
+          profile.hero.stats.map((stat) => (
+            <div class="hero-stat">
+              <dt class="stat-label">{stat.label}</dt>
+              <dd class="stat-value">{stat.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
     </div>
     <div class="portrait-wrap">
       <Image
         src={portrait}
         alt={ui.images.portraitAlt}
         class="portrait"
-        widths={[360, 480, 720, 1024]}
+        widths={[360, 480, 720, 864]}
         sizes="(max-width: 600px) 480px, 480px"
       />
-      <div class="stat-card">
-        <span class="stat-value">{profile.hero.stat.value}</span>
-        <span class="stat-label">{profile.hero.stat.label}</span>
-      </div>
+      {
+        profile.hero.now && (
+          <p class="now-card">
+            <span class="now-label">
+              <span class="now-dot" aria-hidden="true" />
+              {profile.hero.now.label}
+            </span>
+            <span class="now-text">{profile.hero.now.text}</span>
+          </p>
+        )
+      }
     </div>
   </div>
 </section>
 
 <style>
+  .banner {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  /* A faint grid in --line behind the banner, fading out towards the bottom-left. Decoration only. */
+  .banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 56px 56px;
+    background-position: center top;
+    mask-image: radial-gradient(ellipse 70% 90% at 75% 20%, black 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 90% at 75% 20%, black 30%, transparent 75%);
+    pointer-events: none;
+  }
+
   .banner-inner {
     display: flex;
     flex-wrap: wrap;
-    align-items: stretch;
-    gap: var(--space-xl);
+    align-items: center;
+    gap: var(--space-2xl);
   }
 
   .banner-copy {
     flex: 999 1 620px;
     min-width: 0;
-    padding: 88px 0 72px;
+    padding: 72px 0 64px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     gap: 28px;
-  }
-
-  .availability {
-    display: inline-flex;
-    align-self: flex-start;
-    align-items: center;
-    gap: 10px;
-    font-size: 14px;
-    font-weight: 600;
-    line-height: 1.4;
-    color: var(--ink);
-    border: 1.5px solid var(--ink);
-    border-radius: var(--radius-full);
-    padding: 8px 16px;
-  }
-
-  .availability-dot {
-    width: 9px;
-    height: 9px;
-    flex: none;
-    border-radius: var(--radius-full);
-    background: var(--accent);
-    transition: background var(--motion-duration) var(--motion-curve);
   }
 
   .hero-name {
@@ -112,29 +143,44 @@ const nameWords = profile.name.toUpperCase().split(' ');
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 12px;
   }
 
-  .btn-ink,
-  .btn-accent {
+  .btn-ink {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 60px;
-    padding: 0 32px;
+    gap: 10px;
+    min-height: 56px;
+    padding: 0 28px 0 24px;
     border-radius: var(--radius-button);
+    background: var(--ink);
+    color: var(--text-on-ink);
     font-size: 16px;
-    font-weight: 600;
+    font-weight: 400;
     text-decoration: none;
   }
 
-  .btn-ink {
-    background: var(--ink);
-    color: var(--text-on-ink);
+  .btn-ink:hover {
+    text-decoration: underline;
   }
 
-  .btn-accent {
-    padding-inline: 28px;
+  .hero-social {
+    display: flex;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .btn-round {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius-full);
     background: var(--accent);
     color: var(--on-accent);
     transition:
@@ -142,74 +188,151 @@ const nameWords = profile.name.toUpperCase().split(' ');
       color var(--motion-duration) var(--motion-curve);
   }
 
-  .btn-ink:hover,
-  .btn-accent:hover {
-    text-decoration: underline;
+  .btn-round:hover {
+    background: var(--ink);
+    color: var(--text-on-ink);
+  }
+
+  /* Figures from the CV, side by side between hairlines. */
+  .hero-stats {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    max-width: 620px;
+    margin: var(--space-sm) 0 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .hero-stat {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 6px;
+    padding: 20px 20px 0 0;
+  }
+
+  .hero-stat + .hero-stat {
+    padding-left: 20px;
+    border-left: 1px solid var(--line);
+  }
+
+  .stat-value {
+    margin: 0;
+    font-size: var(--text-stat);
+    font-weight: 300;
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-figure);
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .stat-label {
+    font-size: var(--text-caption);
+    font-weight: 400;
+    line-height: var(--leading-caption);
+    color: var(--text-4);
   }
 
   .portrait-wrap {
-    flex: 1 1 360px;
-    min-width: 0;
+    flex: 1 1 36%;
+    min-width: min(360px, 100%);
     max-width: 480px;
     margin-inline: auto;
     position: relative;
-    display: flex;
-    align-items: flex-end;
-    padding-top: var(--space-xl);
+    padding-block: var(--space-2xl);
   }
 
   .portrait {
     display: block;
     width: 100%;
     height: auto;
-    max-height: 820px;
-    aspect-ratio: 1 / 2;
+    aspect-ratio: 3 / 4;
     object-fit: contain;
     object-position: center bottom;
+    background: var(--art-paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
   }
 
-  .stat-card {
+  .now-card {
     position: absolute;
-    left: -16px;
-    bottom: 48px;
-    min-width: 220px;
+    left: -24px;
+    bottom: 88px;
+    max-width: 260px;
+    margin: 0;
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    padding: 18px 22px;
+    gap: 6px;
+    padding: 16px 20px;
     border-radius: var(--radius-button);
-    background: var(--ink);
-    color: var(--text-on-ink);
+    background: var(--band);
+    color: var(--text-on-band);
   }
 
-  .stat-value {
-    font-size: var(--text-stat);
-    font-weight: 800;
-    letter-spacing: var(--tracking-figure);
-    line-height: 1;
+  .now-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--text-label);
+    font-weight: 400;
+    line-height: var(--leading-label);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     color: var(--accent-on-dark);
     transition: color var(--motion-duration) var(--motion-curve);
   }
 
-  .stat-label {
-    font-size: var(--text-caption);
-    line-height: var(--leading-caption);
-    color: var(--text-on-ink-2);
+  .now-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: var(--radius-full);
+    background: currentColor;
+  }
+
+  .now-text {
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+  }
+
+  @media (max-width: 920px) {
+    .portrait-wrap {
+      padding-top: 0;
+    }
   }
 
   @media (max-width: 600px) {
     .banner-copy {
-      padding: 48px 0 32px;
+      padding: 48px 0 16px;
       gap: var(--space-lg);
     }
 
-    .portrait-wrap {
-      padding-top: 0;
+    .now-card {
+      left: 12px;
+      bottom: 60px;
+      max-width: calc(100% - 24px);
+    }
+  }
+
+  /* Narrow screens: one figure per row, value beside its label. */
+  @media (max-width: 480px) {
+    .hero-stats {
+      grid-auto-flow: row;
     }
 
-    .stat-card {
-      left: 0;
-      bottom: 24px;
+    .hero-stat,
+    .hero-stat + .hero-stat {
+      flex-direction: row-reverse;
+      justify-content: flex-end;
+      align-items: baseline;
+      gap: var(--space-md);
+      padding: 14px 0;
+      border-left: 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .stat-value {
+      flex: 0 0 96px;
+      font-size: var(--text-figure);
     }
   }
 </style>

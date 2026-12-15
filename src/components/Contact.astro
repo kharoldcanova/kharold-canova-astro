@@ -1,5 +1,8 @@
 ---
-import { getProfile, getUi, type Locale } from '../lib/content';
+// Contact section (DESIGN.md 3.8): the invitation and the email button on the left, every channel on the right.
+import { getProfile, getSocialLinks, getUi, type Locale } from '../lib/content';
+import BrandIcon from './BrandIcon.astro';
+import StrokeIcon from './StrokeIcon.astro';
 
 interface Props {
   locale: Locale;
@@ -8,67 +11,107 @@ interface Props {
 const { locale } = Astro.props;
 const profile = getProfile(locale);
 const ui = getUi(locale);
-const year = new Date().getUTCFullYear();
 const mailto = `mailto:${profile.contact.email}?subject=${encodeURIComponent(profile.contact.mail.subject)}&body=${encodeURIComponent(profile.contact.mail.body)}`;
+/** The address as people read it: no protocol, no trailing slash. */
+const readable = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+const social = getSocialLinks(locale).map((link) => ({ ...link, value: readable(link.href) }));
 ---
 
-<footer class="contact-footer">
-  <div class="contact-band">
-    <div class="container contact-inner">
+<section id="contacto" class="contact">
+  <div class="container contact-inner">
+    <div class="contact-pitch">
       <h2 class="contact-title">{ui.sections.contactTitle}</h2>
-      <a class="btn-mail" href={mailto}>{ui.buttons.sendEmail}</a>
-      <span class="contact-response">{profile.contact.response}</span>
+      <p class="contact-response">{profile.contact.response}</p>
+      <a class="btn-mail" href={mailto}>
+        <StrokeIcon name="mail" size={22} />
+        {ui.buttons.sendEmail}
+      </a>
     </div>
+    <ul class="channels">
+      <li class="channel">
+        <span class="channel-circle"><StrokeIcon name="mail" size={22} /></span>
+        <span class="channel-text">
+          <span class="channel-label">{ui.buttons.email}</span>
+          <a class="channel-value" href={mailto}>{profile.contact.email}</a>
+        </span>
+        <span class="channel-arrow"><StrokeIcon name="arrow-up-right" size={20} /></span>
+      </li>
+      {
+        social.map((link) => (
+          <li class="channel">
+            <span class="channel-circle">
+              <BrandIcon name={link.id} size={20} />
+            </span>
+            <span class="channel-text">
+              <span class="channel-label">{link.label}</span>
+              <a class="channel-value" href={link.href}>
+                {link.value}
+              </a>
+            </span>
+            <span class="channel-arrow">
+              <StrokeIcon name="arrow-up-right" size={20} />
+            </span>
+          </li>
+        ))
+      }
+    </ul>
   </div>
-  <div class="container closure">
-    <div class="closure-block">
-      <strong class="closure-label">{ui.footer.emailLabel}</strong>
-      <span>{profile.contact.email}</span>
-    </div>
-    <div class="closure-block">
-      <strong class="closure-label">{ui.footer.locationLabel}</strong>
-      <span>{profile.contact.location}</span>
-    </div>
-    <p class="copyright">© {year} {profile.name}</p>
-  </div>
-</footer>
+</section>
 
 <style>
-  .contact-band {
+  .contact {
     background: var(--accent);
     color: var(--on-accent);
     transition: background var(--motion-duration) var(--motion-curve);
   }
 
   .contact-inner {
-    padding-block: 120px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-2xl) 64px;
+    padding-block: 112px;
+  }
+
+  .contact-pitch {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    text-align: center;
+    align-items: flex-start;
     gap: 28px;
+  }
+
+  .contact-pitch :focus-visible {
+    outline-color: var(--on-accent);
   }
 
   .contact-title {
     margin: 0;
-    max-width: 14ch;
+    max-width: 12ch;
     font-size: var(--text-contact-title);
-    font-weight: 900;
+    font-weight: 300;
     line-height: var(--leading-contact-title);
     letter-spacing: var(--tracking-contact-title);
+  }
+
+  .contact-response {
+    margin: 0;
+    font-size: var(--text-body-lg);
+    font-weight: 400;
+    line-height: var(--leading-body);
   }
 
   .btn-mail {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 12px;
     min-height: 64px;
-    padding: 0 36px;
+    padding: 0 36px 0 30px;
     border-radius: var(--radius-button);
     background: var(--ink);
     color: var(--text-on-ink);
     font-size: 18px;
-    font-weight: 700;
+    font-weight: 500;
     text-decoration: none;
   }
 
@@ -76,47 +119,108 @@ const mailto = `mailto:${profile.contact.email}?subject=${encodeURIComponent(pro
     text-decoration: underline;
   }
 
-  .contact-response {
-    font-size: var(--text-body);
-    line-height: var(--leading-body);
-  }
-
-  .closure {
-    padding-block: var(--space-xl);
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-xl) 64px;
-    font-size: var(--text-body);
-    line-height: var(--leading-body);
+  /* Channels: one panel, one row per channel. The address link covers the whole row. */
+  .channels {
+    margin: 0;
+    padding: var(--space-sm) var(--space-xl);
+    list-style: none;
+    border-radius: var(--radius-card);
+    background: var(--surface);
     color: var(--ink);
   }
 
-  .closure-block {
+  .channel {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding: 20px 0;
+  }
+
+  .channel + .channel {
+    border-top: 1px solid var(--line);
+  }
+
+  .channel-circle {
+    width: 48px;
+    height: 48px;
+    flex: none;
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .channel-text {
+    flex: 1;
+    min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 2px;
   }
 
-  .closure-label {
-    font-size: var(--text-body-lg);
-    font-weight: 700;
-    line-height: var(--leading-body);
-  }
-
-  .copyright {
-    margin: 0 0 0 auto;
-    align-self: flex-end;
+  .channel-label {
+    font-size: var(--text-label);
+    font-weight: 400;
+    line-height: var(--leading-label);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     color: var(--text-4);
+  }
+
+  .channel-value {
+    font-size: var(--text-body-lg);
+    line-height: var(--leading-body);
+    color: var(--ink);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .channel-value::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-md);
+  }
+
+  .channel-value:hover {
+    text-decoration: underline;
+  }
+
+  .channel-value:focus-visible {
+    outline: none;
+  }
+
+  .channel-value:focus-visible::after {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  .channel-arrow {
+    display: inline-flex;
+    flex: none;
+    color: var(--text-4);
+  }
+
+  .channel:hover .channel-arrow {
+    color: var(--ink);
+  }
+
+  @media (min-width: 1000px) {
+    .contact-inner {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    }
   }
 
   @media (max-width: 600px) {
     .contact-inner {
-      padding-block: 80px;
+      padding-block: 72px;
     }
 
-    .copyright {
-      margin-left: 0;
-      align-self: flex-start;
+    .channels {
+      padding-inline: var(--space-lg);
     }
   }
 </style>

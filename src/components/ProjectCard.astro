@@ -1,0 +1,194 @@
+---
+// Project card (DESIGN.md 3.6): everything in view, no interaction needed. Icon, name and roles, the
+// description, then the stack and the buttons at the bottom. Hover or focus only darkens the border
+// and fills the icon circle with the accent.
+import type { Project } from '../lib/content';
+import StrokeIcon from './StrokeIcon.astro';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+// `stack` mixes GitHub languages (capitalized) and topics (lowercase): the card shows languages.
+const stack = project.stack.filter((item) => /^[A-Z]/.test(item)).slice(0, 4);
+---
+
+<article class="project-card">
+  <header class="card-head">
+    <span class="project-circle"><StrokeIcon name={project.icon} size={20} /></span>
+    <div class="card-title">
+      <h3 class="project-name">{project.title}</h3>
+      {project.rolesLabel && <p class="project-roles">{project.rolesLabel}</p>}
+    </div>
+  </header>
+  <p class="project-summary">{project.summary}</p>
+  {
+    (stack.length > 0 || project.actions.length > 0) && (
+      <div class="card-foot">
+        {stack.length > 0 && (
+          <ul class="project-stack">
+            {stack.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        )}
+        {project.actions.length > 0 && (
+          <div class="project-actions">
+            {project.actions.map((action) => (
+              // The name starts with the visible label, then the project title.
+              <a class={`project-action is-${action.kind}`} href={action.href} aria-label={`${action.label}: ${project.title}`}>
+                {action.label}
+                <StrokeIcon name="arrow-up-right" size={16} />
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+    )
+  }
+</article>
+
+<style>
+  .project-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    background: var(--surface);
+    color: var(--ink);
+    transition: border-color var(--motion-duration) var(--motion-curve);
+  }
+
+  .card-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .project-circle {
+    width: 40px;
+    height: 40px;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-full);
+    color: var(--ink);
+    transition:
+      background var(--motion-duration) var(--motion-curve),
+      border-color var(--motion-duration) var(--motion-curve),
+      color var(--motion-duration) var(--motion-curve);
+  }
+
+  .card-title {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .project-name {
+    margin: 0;
+    overflow-wrap: anywhere;
+    font-size: var(--text-h3);
+    font-weight: 300;
+    line-height: var(--leading-heading);
+  }
+
+  .project-roles {
+    margin: 0;
+    font-size: var(--text-label);
+    font-weight: 400;
+    line-height: var(--leading-label);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-4);
+  }
+
+  .project-summary {
+    margin: 0;
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+    color: var(--text-2);
+  }
+
+  /* Pushed to the bottom, so stacks and buttons line up across a row of equal cards. */
+  .card-foot {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .project-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-label);
+    font-weight: 400;
+    line-height: var(--leading-label);
+    color: var(--text-4);
+  }
+
+  .project-stack li {
+    padding: 2px 10px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-full);
+  }
+
+  .project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
+  .project-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: var(--touch-min);
+    padding: 0 16px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-full);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 400;
+    text-decoration: none;
+    transition:
+      background var(--motion-duration) var(--motion-curve),
+      border-color var(--motion-duration) var(--motion-curve),
+      color var(--motion-duration) var(--motion-curve);
+  }
+
+  .project-action:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--text-on-ink);
+  }
+
+  .project-action:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  /* Hover or focus: only the border and the icon circle change. */
+  .project-card:hover,
+  .project-card:focus-within {
+    border-color: var(--ink);
+  }
+
+  .project-card:hover .project-circle,
+  .project-card:focus-within .project-circle {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+  }
+</style>

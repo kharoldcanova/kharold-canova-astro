@@ -23,20 +23,19 @@ const nameWords = name.toUpperCase().split(' ');
 const firstWord = nameWords[0] ?? '';
 
 const html = `<!DOCTYPE html>
-<html lang="es" data-accent="azul"><head><meta charset="utf-8"><style>
+<html lang="es" data-accent="azul" data-theme="light"><head><meta charset="utf-8"><style>
 ${tokens}
 @font-face { font-family: 'Poppins'; font-weight: 300; src: url('${font('@fontsource/poppins/files/poppins-latin-300-normal.woff2')}') format('woff2'); }
 @font-face { font-family: 'Poppins'; font-weight: 500; src: url('${font('@fontsource/poppins/files/poppins-latin-500-normal.woff2')}') format('woff2'); }
-@font-face { font-family: 'Poppins'; font-weight: 800; src: url('${font('@fontsource/poppins/files/poppins-latin-800-normal.woff2')}') format('woff2'); }
 * { margin: 0; box-sizing: border-box; }
 body { width: 1200px; height: 630px; background: var(--paper); color: var(--ink); font-family: var(--font-sans); }
 .card { position: relative; height: 100%; padding: 72px; display: flex; flex-direction: column; justify-content: space-between; border-bottom: 10px solid var(--accent); }
-.wordmark { font-size: 28px; font-weight: 800; letter-spacing: 0.02em; color: var(--ink); }
-.wordmark .dot { color: var(--accent-ink); }
+.wordmark { font-size: 28px; font-weight: 500; letter-spacing: 0.02em; color: var(--ink); }
+.wordmark .dot { color: var(--accent); }
 h1 { font-size: 84px; font-weight: 300; line-height: 0.92; letter-spacing: -0.035em; color: var(--accent); text-transform: uppercase; }
-.titles { margin-top: 28px; font-size: 22px; font-weight: 500; color: var(--text-4); }
+.titles { margin-top: 28px; font-size: 22px; font-weight: 300; color: var(--text-4); }
 .titles span { white-space: nowrap; }
-.domain { font-size: 22px; font-weight: 500; color: var(--accent); }
+.domain { font-size: 22px; font-weight: 300; color: var(--accent); }
 </style></head><body><div class="card">
 <div class="wordmark">${escape(firstWord)}<span class="dot">.</span></div>
 <div><h1>${nameWords.map(escape).join('<br>')}</h1><p class="titles">${jobTitles.map(titleSpan).join(' · ')}</p></div>
