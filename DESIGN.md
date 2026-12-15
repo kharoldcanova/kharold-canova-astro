@@ -199,7 +199,7 @@ Cualquier componente interactivo **debe** contemplar los siguientes estados visu
 * **Footer sobre `--paper`** (`<footer>`, fuera de `<main>`; padding 56px arriba, 24px abajo), en dos bloques:
   * **Arriba**, tres columnas desde 720px (1.4fr · 1fr · auto): (1) el wordmark `KHAROLD.` (22px, 500, punto en `--accent`, enlace a `#top`) y el correo con icono de sobre (17px, `mailto:`); (2) "Secciones": Qué hago, Proyectos, Trayectoria, Contacto y "Descargar CV" con icono, en columna; (3) "Encuéntrame en": las píldoras de LinkedIn, GitHub y Medium con su logo (3.1), una debajo de otra y todas del ancho de la más ancha. Los títulos de columna van en 12px, mayúsculas, tracking 0.08em, `--text-4`.
   * **Bajo 720px**, la columna (1) ocupa todo el ancho y debajo van (2) y (3) lado a lado, en dos columnas iguales (gap 24px), con la misma lista vertical que en escritorio. Nada se reparte en filas sueltas.
-  * **Abajo**, tras una línea `--line`: © (nombre y año generados al construir, 13px, `--text-4`) a la izquierda y "Volver arriba" con flecha a la derecha.
+  * **Abajo**, tras una línea `--line`: © (nombre y año generados al construir, 13px, `--text-4`) a la izquierda y "Volver arriba" con flecha a la derecha, siempre en una sola fila: si no caben, el © pasa a dos líneas y "Volver arriba" no se mueve.
   * Los enlaces del footer no van subrayados; se subrayan al pasar el cursor. Toda zona táctil mide 44px. Sin ubicación.
 
 ### 3.9. Imagen para redes (`public/social-preview.png`)
