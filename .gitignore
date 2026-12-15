@@ -18,3 +18,8 @@ coverage/
 
 # Local Playwright MCP snapshots
 .playwright-mcp/
+
+# Local tooling and planning folders: kept on disk, not in the repo
+.claude/
+openspec/
+docs/
