@@ -46,7 +46,8 @@ jobs:
       - name: Publish to kharoldcanova.github.io
         uses: peaceiris/actions-gh-pages@v4
         with:
-          github_token: ${{ secrets.TARGET_REPO_TOKEN }}
+          # An external repo needs personal_token: github_token cannot push to another repo.
+          personal_token: ${{ secrets.TARGET_REPO_TOKEN }}
           external_repository: kharoldcanova/kharoldcanova.github.io
           publish_branch: main
           publish_dir: ./dist

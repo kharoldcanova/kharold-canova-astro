@@ -158,7 +158,8 @@ No cambies ninguno de los dos sin revisar antes el destino del despliegue.
   No lo dejes como la plantilla que trae el framework.
 - Las imágenes van en src/assets/ y se usan con el componente Image de Astro. Los videos demo se alojan
   en GitHub (assets del repo) y se insertan con una imagen de portada; nunca se meten en el build.
-- public/ se sirve tal cual (PDFs del CV, favicon, imagen para redes sociales). No pasa por el build.
+- public/ se sirve tal cual (PDFs del CV, favicon, imagen para redes sociales y flutter_service_worker.js, que
+  borra el service worker que dejó el sitio anterior en Flutter). No pasa por el build.
 
 
 ## Límites
