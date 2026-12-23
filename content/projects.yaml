@@ -5,20 +5,21 @@
 - id: mm2
   title: { es: mm2, en: mm2 }
   summary:
-    es: "La app con la que clientes de un estudio legal de EE.UU. siguen su caso."
-    en: "The app US law firm clients use to follow their case."
+    es: "En producción · App Flutter para que clientes de un estudio legal de EE.UU. consulten su caso. Automaticé las publicaciones en ambas tiendas: de uno o más días de trabajo manual a un proceso automático."
+    en: "In production · Flutter app for US law firm clients to follow their cases. I automated releases to both stores, replacing one or more days of manual work with an automated process."
   big: "1 día → auto"
   bigLabel: { es: "para publicar en las dos tiendas", en: "to publish to both stores" }
   roles: [mobile, devops]
   icon: phone
   stack: [Flutter, BLoC, Firebase, GitHub Actions]
+  featured: true
   order: 0
 
 - id: kipu
   title: { es: Kipu, en: Kipu }
   summary:
-    es: "Mis finanzas personales, offline."
-    en: "My personal finances, offline."
+    es: "En pausa · App de finanzas personales offline, pendiente de completar las pruebas de publicación."
+    en: "Paused · Offline personal finance app, pending required release testing."
   roles: [mobile]
   stack: [Flutter, BLoC, Drift]
   order: 12

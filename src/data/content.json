@@ -13,8 +13,8 @@
     ],
     "hero": {
       "intro": {
-        "es": "Soy **full stack**, **AI Engineer** y **DevOps**, y me gusta terminar lo que empiezo. Empecé haciendo apps en Flutter con diseños propios; hoy construyo el producto completo, desde la app hasta la IA y el pipeline que la publica. Si algo se repite dos veces, lo automatizo.",
-        "en": "I am a **full stack developer**, **AI Engineer** and **DevOps** engineer, and I like to finish what I start. I started building Flutter apps with my own designs; today I build the whole product, from the app to the AI and the pipeline that ships it. If something happens twice, I automate it."
+        "es": "Soy **desarrollador full stack** especializado en **Flutter e IA aplicada**. Construyo apps y APIs, integro modelos de IA y automatizo su publicación. Tengo experiencia llevando productos a producción y trabajando con equipos remotos.",
+        "en": "I am a **full stack developer** specializing in **Flutter and applied AI**. I build apps and APIs, integrate AI models and automate releases. I have experience shipping products to production and working with remote teams."
       },
       "stats": [
         {
@@ -44,8 +44,8 @@
           "en": "Now"
         },
         "text": {
-          "es": "Entrenando un LLM pequeño desde cero.",
-          "en": "Training a small LLM from scratch."
+          "es": "Desarrollando una terminal para orquestar agentes de IA.",
+          "en": "Building a terminal for orchestrating AI agents."
         }
       }
     },
@@ -220,8 +220,8 @@
           "en": "Local AI"
         },
         "text": {
-          "es": "Kipu, mis finanzas personales, guardadas en el teléfono. LAIN y Alma siguen en progreso; Pandora enseña a crear tu propia IA desde cero. Ahora entreno un LLM pequeño.",
-          "en": "Kipu, my personal finances, stored on the phone. LAIN and Alma are still in progress; Pandora teaches you to build your own AI from scratch. Now I'm training a small LLM."
+          "es": "Trabajo con agentes de IA, RAG y modelos locales. LAIN y Alma son proyectos en desarrollo; Pandora es una guía educativa. Kipu está en pausa mientras completo las pruebas requeridas.",
+          "en": "I work with AI agents, RAG and local models. LAIN and Alma are in development; Pandora is an educational guide. Kipu is paused pending required testing."
         }
       }
     ],
@@ -247,8 +247,8 @@
     },
     "seo": {
       "title": {
-        "es": "Kharold Canova · Full stack, IA, DevOps y apps móviles",
-        "en": "Kharold Canova · Full stack, AI, DevOps and mobile"
+        "es": "Kharold Canova · Desarrollador Full Stack, Flutter e IA aplicada",
+        "en": "Kharold Canova · Full Stack Developer, Flutter and Applied AI"
       },
       "description": {
         "es": "Ingeniero de Sistemas. Hago apps Flutter, APIs con Laravel y FastAPI, IA aplicada que corre en local y pipelines de CI/CD.",
@@ -302,8 +302,8 @@
           "en": "Some of my projects"
         },
         "projectsSubtitle": {
-          "es": "Lo que tengo en producción y lo que construyo por mi cuenta.",
-          "en": "What I have in production and what I build on my own."
+          "es": "Trabajo en producción, proyectos personales y experimentos de IA. Primero, los ejemplos más relevantes de mi experiencia.",
+          "en": "Production work, personal projects and AI experiments. The most relevant examples of my experience come first."
         },
         "path": {
           "es": "Mi camino",
@@ -407,8 +407,8 @@
         "en": "mm2"
       },
       "summary": {
-        "es": "La app con la que clientes de un estudio legal de EE.UU. siguen su caso.",
-        "en": "The app US law firm clients use to follow their case."
+        "es": "En producción · App Flutter para que clientes de un estudio legal de EE.UU. consulten su caso. Automaticé las publicaciones en ambas tiendas: de uno o más días de trabajo manual a un proceso automático.",
+        "en": "In production · Flutter app for US law firm clients to follow their cases. I automated releases to both stores, replacing one or more days of manual work with an automated process."
       },
       "big": "1 día → auto",
       "bigLabel": {
@@ -425,10 +425,75 @@
         "Firebase",
         "GitHub Actions"
       ],
-      "featured": false,
+      "featured": true,
       "order": 0,
       "icon": "phone",
       "links": {}
+    },
+    {
+      "id": "ia-sql",
+      "source": "github",
+      "title": {
+        "es": "ia-sql",
+        "en": "ia-sql"
+      },
+      "summary": {
+        "es": "Proyecto aplicado · Desarrollé un RAG de lenguaje natural a SQL. Migré de una API comercial a Ollama local para reducir costos, con consultas de solo lectura.",
+        "en": "Applied AI project · I built natural-language-to-SQL RAG, moved from a commercial API to local Ollama models to reduce costs, and added read-only query safeguards."
+      },
+      "big": "NL → SQL",
+      "bigLabel": {
+        "es": "con modelos locales",
+        "en": "with local models"
+      },
+      "roles": [
+        "ai",
+        "fullstack"
+      ],
+      "stack": [
+        "Python",
+        "Ollama",
+        "MySQL",
+        "Streamlit"
+      ],
+      "featured": true,
+      "order": 1,
+      "icon": "db",
+      "links": {
+        "repo": "https://github.com/kharoldcanova/ia-sql"
+      },
+      "pushedAt": "2026-08-13T18:41:17Z",
+      "stars": 0
+    },
+    {
+      "id": "rag-chatbot",
+      "source": "github",
+      "title": {
+        "es": "rag-chatbot",
+        "en": "rag-chatbot"
+      },
+      "summary": {
+        "es": "Proyecto personal · Consulta documentos, hojas de cálculo y bases SQL con un backend FastAPI y respuestas de Claude, OpenAI u Ollama.",
+        "en": "Personal project · Query documents, spreadsheets and SQL databases through a FastAPI backend with Claude, OpenAI or Ollama."
+      },
+      "roles": [
+        "ai",
+        "fullstack"
+      ],
+      "stack": [
+        "Python",
+        "FastAPI",
+        "ChromaDB",
+        "Docker"
+      ],
+      "featured": true,
+      "order": 2,
+      "icon": "chat",
+      "links": {
+        "repo": "https://github.com/kharoldcanova/rag-chatbot"
+      },
+      "pushedAt": "2026-12-05T18:40:19Z",
+      "stars": 0
     },
     {
       "id": "pqc-flutter-demo",
@@ -471,8 +536,8 @@
         "en": "pandora"
       },
       "summary": {
-        "es": "Crea tu propia IA desde cero, en español y sin saber nada del tema: una guía paso a paso basada en MiniMind.",
-        "en": "Build your own AI from scratch, in Spanish, knowing nothing about it: a step-by-step guide based on MiniMind."
+        "es": "Guía educativa · Crea tu propia IA desde cero en español, paso a paso, basada en MiniMind.",
+        "en": "Educational guide · Build your own AI from scratch in Spanish, step by step, based on MiniMind."
       },
       "roles": [
         "ai"
@@ -488,36 +553,6 @@
         "repo": "https://github.com/kharoldcanova/pandora"
       },
       "pushedAt": "2026-12-06T18:37:03Z",
-      "stars": 0
-    },
-    {
-      "id": "rag-chatbot",
-      "source": "github",
-      "title": {
-        "es": "rag-chatbot",
-        "en": "rag-chatbot"
-      },
-      "summary": {
-        "es": "Le preguntas a tus documentos, hojas de cálculo y bases SQL, y responde con Claude, OpenAI u Ollama.",
-        "en": "Ask your documents, spreadsheets and SQL databases, and it answers with Claude, OpenAI or Ollama."
-      },
-      "roles": [
-        "ai",
-        "fullstack"
-      ],
-      "stack": [
-        "Python",
-        "FastAPI",
-        "ChromaDB",
-        "Docker"
-      ],
-      "featured": false,
-      "order": 3,
-      "icon": "chat",
-      "links": {
-        "repo": "https://github.com/kharoldcanova/rag-chatbot"
-      },
-      "pushedAt": "2026-12-05T18:40:19Z",
       "stars": 0
     },
     {
@@ -591,8 +626,8 @@
         "en": "myagent"
       },
       "summary": {
-        "es": "Un agente de IA en Python hecho con Strands Agents, que usa modelos locales de Ollama.",
-        "en": "A Python AI agent built with Strands Agents, running local Ollama models."
+        "es": "Prototipo · Agente de IA en Python con Strands Agents y modelos locales de Ollama.",
+        "en": "Prototype · Python AI agent built with Strands Agents and local Ollama models."
       },
       "roles": [
         "ai"
@@ -675,41 +710,6 @@
       "stars": 0
     },
     {
-      "id": "ia-sql",
-      "source": "github",
-      "title": {
-        "es": "ia-sql",
-        "en": "ia-sql"
-      },
-      "summary": {
-        "es": "Preguntas en español que se convierten en consultas a la base de datos.",
-        "en": "Questions in Spanish that turn into database queries."
-      },
-      "big": "NL → SQL",
-      "bigLabel": {
-        "es": "con modelos locales",
-        "en": "with local models"
-      },
-      "roles": [
-        "ai",
-        "fullstack"
-      ],
-      "stack": [
-        "Python",
-        "Ollama",
-        "MySQL",
-        "Streamlit"
-      ],
-      "featured": false,
-      "order": 9,
-      "icon": "db",
-      "links": {
-        "repo": "https://github.com/kharoldcanova/ia-sql"
-      },
-      "pushedAt": "2026-08-13T18:41:17Z",
-      "stars": 0
-    },
-    {
       "id": "asistente",
       "source": "github",
       "title": {
@@ -771,8 +771,8 @@
         "en": "Kipu"
       },
       "summary": {
-        "es": "Mis finanzas personales, offline.",
-        "en": "My personal finances, offline."
+        "es": "En pausa · App de finanzas personales offline, pendiente de completar las pruebas de publicación.",
+        "en": "Paused · Offline personal finance app, pending required release testing."
       },
       "roles": [
         "mobile"

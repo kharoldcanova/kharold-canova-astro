@@ -29,21 +29,22 @@ repos:
 
   - repo: pandora
     summary:
-      es: "Crea tu propia IA desde cero, en español y sin saber nada del tema: una guía paso a paso basada en MiniMind."
-      en: "Build your own AI from scratch, in Spanish, knowing nothing about it: a step-by-step guide based on MiniMind."
+      es: "Guía educativa · Crea tu propia IA desde cero en español, paso a paso, basada en MiniMind."
+      en: "Educational guide · Build your own AI from scratch in Spanish, step by step, based on MiniMind."
     roles: [ai]
     icon: ai
     stack: [Python, PyTorch]
     order: 2
 
   - repo: rag-chatbot
+    featured: true
     summary:
-      es: "Le preguntas a tus documentos, hojas de cálculo y bases SQL, y responde con Claude, OpenAI u Ollama."
-      en: "Ask your documents, spreadsheets and SQL databases, and it answers with Claude, OpenAI or Ollama."
+      es: "Proyecto personal · Consulta documentos, hojas de cálculo y bases SQL con un backend FastAPI y respuestas de Claude, OpenAI u Ollama."
+      en: "Personal project · Query documents, spreadsheets and SQL databases through a FastAPI backend with Claude, OpenAI or Ollama."
     roles: [ai, fullstack]
     icon: chat
     stack: [Python, FastAPI, ChromaDB, Docker]
-    order: 3
+    order: 2
 
   - repo: kharold-canova
     title: { es: kharold-canova-flutter, en: kharold-canova-flutter }
@@ -68,8 +69,8 @@ repos:
 
   - repo: myagent
     summary:
-      es: "Un agente de IA en Python hecho con Strands Agents, que usa modelos locales de Ollama."
-      en: "A Python AI agent built with Strands Agents, running local Ollama models."
+      es: "Prototipo · Agente de IA en Python con Strands Agents y modelos locales de Ollama."
+      en: "Prototype · Python AI agent built with Strands Agents and local Ollama models."
     roles: [ai]
     icon: ai
     stack: [Python, Strands, Ollama]
@@ -93,15 +94,16 @@ repos:
     order: 8
 
   - repo: ia-sql
+    featured: true
     summary:
-      es: "Preguntas en español que se convierten en consultas a la base de datos."
-      en: "Questions in Spanish that turn into database queries."
+      es: "Proyecto aplicado · Desarrollé un RAG de lenguaje natural a SQL. Migré de una API comercial a Ollama local para reducir costos, con consultas de solo lectura."
+      en: "Applied AI project · I built natural-language-to-SQL RAG, moved from a commercial API to local Ollama models to reduce costs, and added read-only query safeguards."
     big: "NL → SQL"
     bigLabel: { es: "con modelos locales", en: "with local models" }
     roles: [ai, fullstack]
     icon: db
     stack: [Python, Ollama, MySQL, Streamlit]
-    order: 9
+    order: 1
 
   - repo: asistente
     summary:

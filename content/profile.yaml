@@ -8,8 +8,8 @@ jobTitles: [Full Stack Developer, AI Engineer, DevOps Engineer, Mobile Developer
 
 hero:
   intro:
-    es: "Soy **full stack**, **AI Engineer** y **DevOps**, y me gusta terminar lo que empiezo. Empecé haciendo apps en Flutter con diseños propios; hoy construyo el producto completo, desde la app hasta la IA y el pipeline que la publica. Si algo se repite dos veces, lo automatizo."
-    en: "I am a **full stack developer**, **AI Engineer** and **DevOps** engineer, and I like to finish what I start. I started building Flutter apps with my own designs; today I build the whole product, from the app to the AI and the pipeline that ships it. If something happens twice, I automate it."
+    es: "Soy **desarrollador full stack** especializado en **Flutter e IA aplicada**. Construyo apps y APIs, integro modelos de IA y automatizo su publicación. Tengo experiencia llevando productos a producción y trabajando con equipos remotos."
+    en: "I am a **full stack developer** specializing in **Flutter and applied AI**. I build apps and APIs, integrate AI models and automate releases. I have experience shipping products to production and working with remote teams."
   # Up to four figures under the buttons. From the CV only: never invent a number.
   stats:
     - value: { es: "4 años", en: "4 years" }
@@ -19,7 +19,7 @@ hero:
   # Optional note on the portrait: what I am working on now.
   now:
     label: { es: "Ahora", en: "Now" }
-    text: { es: "Entrenando un LLM pequeño desde cero.", en: "Training a small LLM from scratch." }
+    text: { es: "Desarrollando una terminal para orquestar agentes de IA.", en: "Building a terminal for orchestrating AI agents." }
 
 skills:
   - icon: phone
@@ -76,8 +76,8 @@ path:
   - year: { es: "Hoy", en: "Today" }
     title: { es: "IA local", en: "Local AI" }
     text:
-      es: "Kipu, mis finanzas personales, guardadas en el teléfono. LAIN y Alma siguen en progreso; Pandora enseña a crear tu propia IA desde cero. Ahora entreno un LLM pequeño."
-      en: "Kipu, my personal finances, stored on the phone. LAIN and Alma are still in progress; Pandora teaches you to build your own AI from scratch. Now I'm training a small LLM."
+      es: "Trabajo con agentes de IA, RAG y modelos locales. LAIN y Alma son proyectos en desarrollo; Pandora es una guía educativa. Kipu está en pausa mientras completo las pruebas requeridas."
+      en: "I work with AI agents, RAG and local models. LAIN and Alma are in development; Pandora is an educational guide. Kipu is paused pending required testing."
 
 contact:
   email: kharoldcanova@gmail.com
@@ -95,7 +95,7 @@ contact:
 
 # Page title and description for search engines and link previews.
 seo:
-  title: { es: "Kharold Canova · Full stack, IA, DevOps y apps móviles", en: "Kharold Canova · Full stack, AI, DevOps and mobile" }
+  title: { es: "Kharold Canova · Desarrollador Full Stack, Flutter e IA aplicada", en: "Kharold Canova · Full Stack Developer, Flutter and Applied AI" }
   description:
     es: "Ingeniero de Sistemas. Hago apps Flutter, APIs con Laravel y FastAPI, IA aplicada que corre en local y pipelines de CI/CD."
     en: "Systems engineer. I build Flutter apps, Laravel and FastAPI APIs, applied AI that runs locally, and CI/CD pipelines."
@@ -116,8 +116,8 @@ ui:
     skills: { es: "¿Qué es lo que puedo hacer?", en: "What can I do?" }
     projects: { es: "Algunos de mis proyectos", en: "Some of my projects" }
     projectsSubtitle:
-      es: "Lo que tengo en producción y lo que construyo por mi cuenta."
-      en: "What I have in production and what I build on my own."
+      es: "Trabajo en producción, proyectos personales y experimentos de IA. Primero, los ejemplos más relevantes de mi experiencia."
+      en: "Production work, personal projects and AI experiments. The most relevant examples of my experience come first."
     path: { es: "Mi camino", en: "My path" }
     contactTitle: { es: "¿Te gustaría trabajar conmigo?", en: "Would you like to work with me?" }
   buttons:
