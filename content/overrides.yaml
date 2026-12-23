@@ -44,6 +44,8 @@ repos:
     roles: [ai, fullstack]
     icon: chat
     stack: [Python, FastAPI, ChromaDB, Docker]
+    big: "RAG"
+    bigLabel: { es: "documentos, hojas de cálculo y SQL", en: "documents, spreadsheets and SQL" }
     order: 2
 
   - repo: kharold-canova
@@ -99,7 +101,7 @@ repos:
       es: "Proyecto aplicado · Desarrollé un RAG de lenguaje natural a SQL. Migré de una API comercial a Ollama local para reducir costos, con consultas de solo lectura."
       en: "Applied AI project · I built natural-language-to-SQL RAG, moved from a commercial API to local Ollama models to reduce costs, and added read-only query safeguards."
     big: "NL → SQL"
-    bigLabel: { es: "con modelos locales", en: "with local models" }
+    bigLabel: { es: "consultas de solo lectura con Ollama", en: "read-only queries with Ollama" }
     roles: [ai, fullstack]
     icon: db
     stack: [Python, Ollama, MySQL, Streamlit]

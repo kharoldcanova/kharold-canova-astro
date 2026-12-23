@@ -14,15 +14,21 @@ const { project } = Astro.props;
 const stack = project.stack.filter((item) => /^[A-Z]/.test(item)).slice(0, 4);
 ---
 
-<article class="project-card">
+<article class:list={["project-card", { "is-featured": project.featured }]}>
   <header class="card-head">
     <span class="project-circle"><StrokeIcon name={project.icon} size={20} /></span>
     <div class="card-title">
-      <h3 class="project-name">{project.title}</h3>
+      <h4 class="project-name">{project.title}</h4>
       {project.rolesLabel && <p class="project-roles">{project.rolesLabel}</p>}
     </div>
   </header>
   <p class="project-summary">{project.summary}</p>
+  {project.featured && project.big && (
+    <div class="project-evidence">
+      <p class="evidence-value">{project.big}</p>
+      {project.bigLabel && <p class="evidence-label">{project.bigLabel}</p>}
+    </div>
+  )}
   {
     (stack.length > 0 || project.actions.length > 0) && (
       <div class="card-foot">
@@ -61,6 +67,31 @@ const stack = project.stack.filter((item) => /^[A-Z]/.test(item)).slice(0, 4);
     background: var(--surface);
     color: var(--ink);
     transition: border-color var(--motion-duration) var(--motion-curve);
+  }
+
+  .project-card.is-featured {
+    border-top: 3px solid var(--ink);
+  }
+
+  .project-evidence {
+    border-top: 1px solid var(--line-strong);
+    padding-top: var(--space-md);
+    color: var(--ink);
+  }
+
+  .evidence-value {
+    margin: 0;
+    font-size: var(--text-figure);
+    line-height: var(--leading-tight);
+    font-weight: 300;
+    letter-spacing: var(--tracking-figure);
+  }
+
+  .evidence-label {
+    margin: var(--space-xs) 0 0;
+    color: var(--text-3);
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
   }
 
   .card-head {

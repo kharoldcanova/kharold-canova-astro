@@ -305,6 +305,14 @@
           "es": "Trabajo en producción, proyectos personales y experimentos de IA. Primero, los ejemplos más relevantes de mi experiencia.",
           "en": "Production work, personal projects and AI experiments. The most relevant examples of my experience come first."
         },
+        "featuredProjects": {
+          "es": "Proyectos destacados",
+          "en": "Featured projects"
+        },
+        "otherProjects": {
+          "es": "Más proyectos",
+          "en": "More projects"
+        },
         "path": {
           "es": "Mi camino",
           "en": "My path"
@@ -410,10 +418,10 @@
         "es": "En producción · App Flutter para que clientes de un estudio legal de EE.UU. consulten su caso. Automaticé las publicaciones en ambas tiendas: de uno o más días de trabajo manual a un proceso automático.",
         "en": "In production · Flutter app for US law firm clients to follow their cases. I automated releases to both stores, replacing one or more days of manual work with an automated process."
       },
-      "big": "1 día → auto",
+      "big": "24 h+ → CI/CD",
       "bigLabel": {
-        "es": "para publicar en las dos tiendas",
-        "en": "to publish to both stores"
+        "es": "de trabajo manual por publicación a proceso automático",
+        "en": "from manual release work to an automated pipeline"
       },
       "roles": [
         "mobile",
@@ -443,8 +451,8 @@
       },
       "big": "NL → SQL",
       "bigLabel": {
-        "es": "con modelos locales",
-        "en": "with local models"
+        "es": "consultas de solo lectura con Ollama",
+        "en": "read-only queries with Ollama"
       },
       "roles": [
         "ai",
@@ -475,6 +483,11 @@
       "summary": {
         "es": "Proyecto personal · Consulta documentos, hojas de cálculo y bases SQL con un backend FastAPI y respuestas de Claude, OpenAI u Ollama.",
         "en": "Personal project · Query documents, spreadsheets and SQL databases through a FastAPI backend with Claude, OpenAI or Ollama."
+      },
+      "big": "RAG",
+      "bigLabel": {
+        "es": "documentos, hojas de cálculo y SQL",
+        "en": "documents, spreadsheets and SQL"
       },
       "roles": [
         "ai",

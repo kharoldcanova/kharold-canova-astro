@@ -116,7 +116,7 @@ No cambies ninguno de los dos sin revisar antes el destino del despliegue.
 - DESIGN.md es la referencia de diseño. Usa sus tokens (variables CSS en src/styles/tokens.css).
   No pongas colores, sombras ni radios nuevos directamente en los componentes.
 - La dirección visual aprobada es el concepto K "Origen" (base blanco y negro, un acento vívido por
-  visita), ahora con Poppins ligero, tema claro y oscuro y los proyectos en una rejilla de tarjetas iguales
+  visita), ahora con Poppins ligero, tema claro y oscuro y los proyectos en dos grupos de rejillas uniformes (destacados y demás)
   con todo a la vista. La sección de proyectos va en blanco y negro: el acento solo rellena el círculo del
   icono de la tarjeta bajo el cursor. El brief y el mockup de diseño son locales (no están en el repo):
   sirven solo como referencia de layout, textos, tamaños y colores; se reconstruye con componentes Astro y nunca
@@ -140,7 +140,7 @@ No cambies ninguno de los dos sin revisar antes el destino del despliegue.
 - Prueba rápida con Playwright contra npm run preview: la página carga en español y en inglés, el modo oscuro
   sigue al sistema, el botón lo cambia y el acento no cambia con el tema, el acento sale al azar y no hay
   selector de color, cada proyecto muestra su nombre, su descripción, su stack y sus botones (demo y GitHub)
-  sin interacción, las tarjetas miden lo mismo desde dos columnas, Contacto es una sección del menú,
+  sin interacción, las tarjetas de cada grupo miden lo mismo desde dos columnas, Contacto es una sección del menú,
   sin JavaScript el acento es azul, con reduced motion no hay transición, y no hay scroll horizontal en
   320, 390, 768, 1200 y 1440 px de ancho.
 - Antes de dar una tarea por terminada deben pasar npm run check, npm run test y npm run build.

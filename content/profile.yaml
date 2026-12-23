@@ -118,6 +118,8 @@ ui:
     projectsSubtitle:
       es: "Trabajo en producción, proyectos personales y experimentos de IA. Primero, los ejemplos más relevantes de mi experiencia."
       en: "Production work, personal projects and AI experiments. The most relevant examples of my experience come first."
+    featuredProjects: { es: "Proyectos destacados", en: "Featured projects" }
+    otherProjects: { es: "Más proyectos", en: "More projects" }
     path: { es: "Mi camino", en: "My path" }
     contactTitle: { es: "¿Te gustaría trabajar conmigo?", en: "Would you like to work with me?" }
   buttons:

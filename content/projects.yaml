@@ -7,8 +7,8 @@
   summary:
     es: "En producción · App Flutter para que clientes de un estudio legal de EE.UU. consulten su caso. Automaticé las publicaciones en ambas tiendas: de uno o más días de trabajo manual a un proceso automático."
     en: "In production · Flutter app for US law firm clients to follow their cases. I automated releases to both stores, replacing one or more days of manual work with an automated process."
-  big: "1 día → auto"
-  bigLabel: { es: "para publicar en las dos tiendas", en: "to publish to both stores" }
+  big: "24 h+ → CI/CD"
+  bigLabel: { es: "de trabajo manual por publicación a proceso automático", en: "from manual release work to an automated pipeline" }
   roles: [mobile, devops]
   icon: phone
   stack: [Flutter, BLoC, Firebase, GitHub Actions]
