@@ -114,7 +114,7 @@ test.describe('banner, skills, projects, path and contact (4.4–4.7)', () => {
     await expect(page.locator('.skill-circle svg')).toHaveCount(content.profile.skills.length);
   });
 
-  test('projects: one card per project in order, on paper, with nothing to flip', async ({ page }) => {
+  test('projects: featured group first, one card per project, on paper and nothing to flip', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('#proyectos h2')).toHaveText(content.profile.ui.sections.projects.es);
     // Black and white at rest: no accent band behind the projects.
@@ -122,6 +122,10 @@ test.describe('banner, skills, projects, path and contact (4.4–4.7)', () => {
     const cards = page.locator('.project-card');
     await expect(cards).toHaveCount(projects.length);
     await expect(cards.locator('.project-name')).toHaveText(projects.map((p) => p.title.es));
+    await expect(page.locator('.featured-group .project-name')).toHaveText(projects.filter((p) => p.featured).map((p) => p.title.es));
+    await expect(page.locator('.featured-group .project-evidence')).toHaveCount(projects.filter((p) => p.featured && p.big).length);
+    await expect(page.locator('.project-group:not(.featured-group) .project-evidence')).toHaveCount(0);
+    await expect(page.locator('.featured-group .project-group-title')).toHaveText(content.profile.ui.sections.featuredProjects.es);
     // No lead card, no back face, no overlay link, no figure: every card is the same plain card.
     for (const gone of ['.is-lead', '.face-back', '.card-inner', '.project-link', '.project-figure', '.mat']) {
       await expect(page.locator(gone)).toHaveCount(0);
@@ -203,8 +207,10 @@ test.describe('banner, skills, projects, path and contact (4.4–4.7)', () => {
       }
       // From two columns on, every card is the same size.
       if (columns > 1) {
-        const sizes = await page.locator('.project-card').evaluateAll((els: HTMLElement[]) => els.map((el) => `${el.offsetWidth}x${el.offsetHeight}`));
-        expect(new Set(sizes).size, sizes.join(', ')).toBe(1);
+        for (const group of await page.locator('.project-grid').all()) {
+          const sizes = await group.locator('.project-card').evaluateAll((els: HTMLElement[]) => els.map((el) => `${el.offsetWidth}x${el.offsetHeight}`));
+          expect(new Set(sizes).size, sizes.join(', ')).toBe(1);
+        }
       }
     });
   }

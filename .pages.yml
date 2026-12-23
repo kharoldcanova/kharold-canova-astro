@@ -125,6 +125,8 @@ content:
               - { name: skills, label: Qué puedo hacer, type: object, fields: *bi }
               - { name: projects, label: Proyectos, type: object, fields: *bi }
               - { name: projectsSubtitle, label: Subtítulo de proyectos, type: object, fields: *bitext }
+              - { name: featuredProjects, label: Proyectos destacados, type: object, fields: *bi }
+              - { name: otherProjects, label: Más proyectos, type: object, fields: *bi }
               - { name: path, label: Mi camino, type: object, fields: *bi }
               - { name: contactTitle, label: Título de contacto, type: object, fields: *bi }
           - name: buttons

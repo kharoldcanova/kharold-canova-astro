@@ -92,15 +92,15 @@ describe('accessors', () => {
   it('lists every project once, in the curated order', () => {
     expect(getProjects('es').map((p) => p.id)).toEqual([
       'mm2',
+      'ia-sql',
+      'rag-chatbot',
       'pqc-flutter-demo',
       'pandora',
-      'rag-chatbot',
       'kharold-canova',
       'llms-webbrowser',
       'myagent',
       'backup-glpi-drive',
       'design-md',
-      'ia-sql',
       'asistente',
       'telegram-ollama-bot',
       'kipu',

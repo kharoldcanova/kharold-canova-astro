@@ -11,6 +11,12 @@ interface Props {
 const { locale } = Astro.props;
 const ui = getUi(locale);
 const projects = getProjects(locale);
+const featured = projects.filter((project) => project.featured);
+const others = projects.filter((project) => !project.featured);
+const groups = [
+  { id: "destacados", label: ui.sections.featuredProjects, projects: featured, featured: true },
+  { id: "mas-proyectos", label: ui.sections.otherProjects, projects: others, featured: false },
+].filter((group) => group.projects.length);
 ---
 
 <section id="proyectos" class="projects">
@@ -19,15 +25,20 @@ const projects = getProjects(locale);
       <h2 class="projects-title">{ui.sections.projects}</h2>
       <p class="projects-subtitle">{ui.sections.projectsSubtitle}</p>
     </header>
-    <ul class="project-grid">
-      {
-        projects.map((project) => (
-          <li class="project-cell">
-            <ProjectCard project={project} />
-          </li>
-        ))
-      }
-    </ul>
+    {
+      groups.map((group) => (
+        <section aria-labelledby={group.id} class:list={["project-group", { "featured-group": group.featured }]}>
+          <h3 class="project-group-title" id={group.id}>{group.label}</h3>
+          <ul class="project-grid">
+            {group.projects.map((project) => (
+              <li class="project-cell">
+                <ProjectCard project={project} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
   </div>
 </section>
 
@@ -66,6 +77,23 @@ const projects = getProjects(locale);
     font-weight: 400;
     line-height: var(--leading-body);
     color: var(--text-3);
+  }
+
+  .project-group + .project-group {
+    margin-top: var(--space-2xl);
+  }
+
+  .project-group-title {
+    margin: 0 0 var(--space-md);
+    font-size: var(--text-h3);
+    line-height: var(--leading-heading);
+    font-weight: 400;
+    color: var(--ink);
+  }
+
+  .featured-group .project-group-title {
+    font-size: var(--text-figure);
+    letter-spacing: var(--tracking-figure);
   }
 
   .project-grid {

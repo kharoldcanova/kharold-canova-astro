@@ -130,7 +130,7 @@ sin revisar el destino del despliegue.
   `--accent` como texto solo a 24px o más (el nombre y los años de "Mi
   camino"), `--on-accent` sobre el relleno de acento y `--accent-on-dark`
   sobre las bandas oscuras.
-- Los proyectos van en una rejilla de tarjetas iguales sobre fondo blanco
+- Los proyectos van en dos grupos (destacados y demás) de tarjetas iguales dentro de cada rejilla sobre fondo blanco
   (tres columnas en escritorio, dos en tablet, una en el teléfono). Cada
   tarjeta muestra todo sin interacción: el nombre, los roles, la descripción,
   el stack y los botones "Ver demo" y "GitHub" cuando hay enlace real. Al

@@ -112,6 +112,8 @@ const uiSchema = z.strictObject({
     skills: bilingual,
     projects: bilingual,
     projectsSubtitle: bilingual,
+    featuredProjects: bilingual,
+    otherProjects: bilingual,
     path: bilingual,
     contactTitle: bilingual,
   }),

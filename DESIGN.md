@@ -176,16 +176,16 @@ Cualquier componente interactivo **debe** contemplar los siguientes estados visu
 * **Solo se muestran los proyectos marcados:** los de `projects.yaml` y los repos con una entrada en `overrides.yaml` (`autoInclude: false`). Pocos y relevantes: hoy trece.
 * **Todo a la vista:** cada tarjeta muestra siempre el icono, el nombre, los roles, la descripción, el stack y sus enlaces. No hay giro, ni capas, ni nada que aparezca solo al pasar el cursor.
 * **Cabecera:** título a la izquierda y subtítulo (17px, 400, `--text-3`, máx. 420px) a la derecha, alineados abajo; se apilan en móvil.
-* **Rejilla uniforme:** una sola rejilla, en el orden de los datos, con gap 16px. Tres columnas desde 1000px, dos de 720 a 999px y una bajo 720px.
-  * Desde 720px **todas las tarjetas miden lo mismo** (`grid-auto-rows: 1fr`): la más alta marca el alto de todas. Bajo 720px, una tarjeta por fila, cada una a su altura natural.
+* **Dos grupos de proyectos:** primero los marcados `featured`, bajo el título «Proyectos destacados», y después los demás. Cada grupo tiene una rejilla uniforme en el orden de los datos, con gap 16px. Tres columnas desde 1000px, dos de 720 a 999px y una bajo 720px.
+  * Desde 720px **todas las tarjetas de cada grupo miden lo mismo** (`grid-auto-rows: 1fr`): la más alta marca el alto de todas. Bajo 720px, una tarjeta por fila, cada una a su altura natural.
   * La última fila puede quedar incompleta: se alinea a la izquierda, sin estirar tarjetas.
-* **Tarjeta** (`--surface`, 1px `--line`, `radius-card`, padding 24px, columna con gap 16px). Todas iguales: no hay tarjeta principal.
+* **Tarjeta** (`--surface`, 1px `--line`, `radius-card`, padding 24px, columna con gap 16px). Iguales dentro de cada grupo. Las destacadas tienen un borde superior más marcado y muestran su evidencia cuando existe.
   * **Cabecera:** el icono de 20px en un círculo de 40px con borde 1px `--line-strong`, y a su lado el nombre (Heading 3, 22px, 300) con los roles debajo (12px, 400, mayúsculas, tracking 0.08em, `--text-4`).
   * **Descripción:** 15px, 300, `--text-2`.
   * **Pie** (alineado abajo, para que pies y botones queden a la misma altura en toda la fila): hasta cuatro lenguajes como chips (12px, 400, `--text-4`, borde 1px `--line-strong`, radio completo) y, debajo, los enlaces.
   * **Enlaces:** píldoras de 44px (borde 1px `--line-strong`, radio completo, padding 0 16px, 14px, 400, `--ink`, flecha ↗ de 16px). "Ver demo" si la entrada tiene `links.demo`; si no, "Ir al proyecto" para `links.site` o `links.caseStudy`; y "GitHub" si tiene `links.repo`. Hover: fondo `--ink`, texto `--text-on-ink`. Cada píldora lleva un `aria-label` que empieza por su texto visible y sigue con el nombre del proyecto ("GitHub: pandora"), para que los lectores de pantalla distingan un GitHub de otro. Sin enlace real no hay píldora: la tarjeta queda sin botones.
   * **Hover y foco:** al pasar el cursor sobre la tarjeta o al enfocar uno de sus enlaces, el borde pasa a `--ink` y el círculo del icono se rellena de `--accent` con el icono en `--on-accent`. Nada más cambia: ni tamaño, ni posición, ni contenido.
-  * La cifra (`big`, `bigLabel`) no se muestra en la tarjeta; sigue en los datos.
+  * La evidencia (`big`, `bigLabel`) se muestra únicamente en las tarjetas destacadas cuando está disponible, con `--text-figure` y `--text-3`. No se inventan cifras.
 * Los iconos de proyecto se eligen por clave: `phone`, `web`, `ai`, `ops`, `eye`, `db`, `server`, `bolt`, `lock`, `mic`, `chat`, `pen`.
 * Los roles son solo una etiqueta: no filtran, no ordenan ni atenúan nada.
 
